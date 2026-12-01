@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TroliFlow Pro • Tracking Troli Bahan Baku</title>
+  <title>TroliFlow • Tracking Pengiriman Troli Bahan Baku</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6fa;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --ink: #0f172a;
@@ -27,7 +27,7 @@
       --danger-ink: #991b1b;
       --radius: 14px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px -8px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.24);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,6 +40,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -51,7 +52,7 @@
     }
 
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 12px 18px;
       display: flex;
@@ -94,8 +95,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex: 1 1 260px;
-      max-width: 420px;
+      flex: 1 1 250px;
+      max-width: 410px;
       justify-content: flex-end;
     }
 
@@ -103,7 +104,7 @@
 
     .search-box input {
       width: 100%;
-      padding: 8px 12px 8px 32px;
+      padding: 8.5px 12px 8.5px 32px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.08);
@@ -161,22 +162,23 @@
     }
     .btn-danger-soft:hover:not(:disabled) { background: #fecaca; }
 
+    /* Container */
     .container {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 16px 18px 48px;
+      padding: 16px 18px 54px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Baris Atas: Pilihan Operator di Kiri Atas + Ringkasan KPI */
+    /* Kiri Atas: Pilihan Peran + KPI Ringkas */
     .top-control-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .role-switch-top {
@@ -209,11 +211,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .kpi-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .kpi-strip { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .kpi-chip {
       background: var(--surface);
@@ -226,6 +224,24 @@
       align-items: center;
       gap: 6px;
       box-shadow: var(--shadow-sm);
+    }
+
+    /* Bar Nama Operator Tunggal */
+    .operator-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 640px) {
+      .operator-bar { grid-template-columns: 1fr; align-items: stretch; }
     }
 
     .card {
@@ -245,25 +261,8 @@
       margin-bottom: 14px;
     }
 
-    .card-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    /* Bar Nama Operator Tunggal */
-    .operator-bar {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 12px;
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .operator-bar { grid-template-columns: 1fr; }
-    }
 
     .form-grid {
       display: grid;
@@ -290,6 +289,7 @@
       font-family: inherit;
       font-size: 13.5px;
       outline: none;
+      transition: border-color 0.15s, background 0.15s;
     }
 
     input:focus, select:focus { background: #fff; border-color: var(--primary); }
@@ -319,13 +319,13 @@
 
     .transit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 12px;
     }
 
     .transit-card {
       border: 1px solid var(--amber-line);
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%);
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%);
       border-radius: 13px;
       padding: 14px;
       display: flex;
@@ -398,7 +398,7 @@
     }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
 
     th {
       background: var(--surface-soft);
@@ -426,27 +426,89 @@
       border: 1px dashed #cbd5e1;
     }
 
-    .toast {
+    /* Pop-up Notifikasi Canggih */
+    .popup-host {
       position: fixed;
-      bottom: 18px;
+      top: 72px;
       right: 18px;
-      z-index: 99;
-      max-width: 360px;
-      background: #0f172a;
-      color: #fff;
-      padding: 11px 15px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      display: none;
-      align-items: center;
-      gap: 8px;
+      z-index: 120;
+      width: min(390px, calc(100vw - 36px));
+      pointer-events: none;
     }
 
-    .toast.show { display: flex; }
-    .toast.error { background: #991b1b; }
-    .toast.success { background: #14532d; }
+    .popup-card {
+      pointer-events: auto;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: translateY(-14px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      display: none;
+    }
+
+    .popup-card.show {
+      display: block;
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .popup-body {
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .popup-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .popup-card.success .popup-icon { background: var(--emerald-bg); color: var(--emerald-ink); }
+    .popup-card.error .popup-icon { background: var(--danger-bg); color: var(--danger-ink); }
+    .popup-card.info .popup-icon { background: var(--primary-soft); color: var(--primary); }
+
+    .popup-content { flex: 1; min-width: 0; }
+    .popup-title { font-size: 13px; font-weight: 800; line-height: 1.25; }
+    .popup-msg { font-size: 12px; color: var(--muted); margin-top: 2px; word-wrap: break-word; }
+
+    .popup-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+    }
+    .popup-close:hover { background: var(--surface-soft); color: var(--ink); }
+
+    .popup-progress-wrap {
+      height: 3px;
+      width: 100%;
+      background: #f1f5f9;
+    }
+
+    .popup-progress-bar {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transition: transform linear;
+    }
+
+    .popup-card.success .popup-progress-bar { background: #16a34a; }
+    .popup-card.error .popup-progress-bar { background: #dc2626; }
+    .popup-card.info .popup-progress-bar { background: #2563eb; }
   </style>
 </head>
 <body>
@@ -473,8 +535,25 @@
     </div>
   </header>
 
+  <!-- Pop-up Notifikasi -->
+  <div class="popup-host">
+    <div class="popup-card info" id="popupNotif" role="status" aria-live="polite">
+      <div class="popup-body">
+        <div class="popup-icon" id="popupIcon">ℹ️</div>
+        <div class="popup-content">
+          <div class="popup-title" id="popupTitle">Informasi</div>
+          <div class="popup-msg" id="popupMsg">-</div>
+        </div>
+        <button type="button" class="popup-close" onclick="hidePopup()" aria-label="Tutup">×</button>
+      </div>
+      <div class="popup-progress-wrap">
+        <div class="popup-progress-bar" id="popupProgress"></div>
+      </div>
+    </div>
+  </div>
+
   <main class="container">
-    <!-- Pilihan Operator di Kiri Atas + KPI -->
+    <!-- Kiri Atas: Pilihan Peran + KPI Ringkas -->
     <div class="top-control-row">
       <div class="role-switch-top" role="tablist">
         <button class="role-btn active" id="tabPengirim" onclick="setRole('pengirim')">
@@ -492,22 +571,23 @@
       </div>
     </div>
 
-    <!-- Satu Input Nama Operator Aktif (Dipakai Pengirim & Penerima) -->
+    <!-- Satu Input Nama Operator Aktif -->
     <section class="operator-bar">
       <div class="field">
-        <label for="operatorNameInput">Nama Operator</label>
+        <label for="operatorNameInput">Nama Operator Aktif (1x isi untuk Pengirim & Penerima)</label>
         <input
           type="text"
           id="operatorNameInput"
-          placeholder="Nama Operator"
+          placeholder="Ketik nama operator..."
           oninput="saveOperatorName()"
         />
       </div>
-      <div id="activeRoleHint" style="font-size: 12px; color: #1e40af; font-weight: 600;">
+      <div id="activeRoleHint" style="font-size: 12px; color: var(--primary); font-weight: 700;">
+        Mode: Pengirim
       </div>
     </section>
 
-    <!-- Form Kirim Troli (Hanya di Tab Operator Pengirim) -->
+    <!-- Form Kirim Troli (Hanya Tab Operator Pengirim) -->
     <section class="card" id="sectionKirim">
       <div class="card-header">
         <div>
@@ -554,7 +634,7 @@
 
         <div class="form-footer">
           <span style="font-size: 12px; color: var(--muted);">
-            Waktu kirim tercatat otomatis (WIB) saat klik kirim.
+            Waktu kirim tercatat otomatis (WIB) saat dikirim.
           </span>
           <button type="submit" class="btn btn-primary" id="btnSubmitKirim">
             🚀 Kirim Troli Sekarang
@@ -569,7 +649,7 @@
         <div>
           <div class="card-title">⚡ Troli Dalam Perjalanan</div>
           <div class="card-sub" id="transitHelperText">
-            Pantau troli yang sedang dikirim menuju tujuan
+            Pantau troli aktif yang sedang dikirim menuju tujuan
           </div>
         </div>
         <span class="badge badge-transit" id="transitCountBadge">0 Aktif</span>
@@ -579,12 +659,12 @@
       </div>
     </section>
 
-    <!-- Riwayat Pengiriman (Hanya Tampil di Tab Operator Penerima) -->
+    <!-- Riwayat Pengiriman (Hanya di Tab Operator Penerima, Tanpa Kolom Durasi) -->
     <section class="card" id="sectionHistory" style="display: none;">
       <div class="card-header">
         <div>
           <div class="card-title">📋 Riwayat Pengiriman Troli</div>
-          <div class="card-sub">Hapus hanya aktif untuk data yang sudah berstatus <strong>Diterima</strong></div>
+          <div class="card-sub">Tombol hapus hanya aktif jika status sudah <strong>Diterima</strong></div>
         </div>
         <select id="statusFilter" style="width: auto; min-width: 155px;" onchange="renderHistory()">
           <option value="ALL">Semua Status</option>
@@ -616,12 +696,10 @@
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
-
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbztkUhcUA-ucpiSN1q6xY2YIQjMRjf0I56Ef-u9XY-OuiA2tp0VwPIehzWDLT2Encpg/exec';
-    const CACHE_KEY = 'troliflow_cache_v2';
-    const OP_KEY = 'troliflow_operator_v2';
+    const CACHE_KEY = 'troliflow_cache_v3';
+    const OP_KEY = 'troliflow_operator_v3';
 
     let state = {
       records: [],
@@ -630,17 +708,51 @@
       operator: ''
     };
 
+    function hidePopup() {
+      const card = document.getElementById('popupNotif');
+      card.classList.remove('show');
+      clearTimeout(window.__popupTimer);
+    }
+
+    function showPopup(message, type = 'info', title = '', duration = 3600) {
+      const card = document.getElementById('popupNotif');
+      const icon = document.getElementById('popupIcon');
+      const titleEl = document.getElementById('popupTitle');
+      const msgEl = document.getElementById('popupMsg');
+      const bar = document.getElementById('popupProgress');
+
+      const mapType = {
+        success: { icon: '✅', defaultTitle: 'Berhasil' },
+        error: { icon: '⚠️', defaultTitle: 'Perhatian' },
+        info: { icon: '🔄', defaultTitle: 'Informasi' }
+      };
+      const cfg = mapType[type] || mapType.info;
+
+      card.className = `popup-card ${type}`;
+      icon.textContent = cfg.icon;
+      titleEl.textContent = title || cfg.defaultTitle;
+      msgEl.textContent = message;
+
+      // Reset & jalankan progress bar
+      bar.style.transition = 'none';
+      bar.style.transform = 'scaleX(1)';
+      void card.offsetWidth;
+      card.classList.add('show');
+
+      requestAnimationFrame(() => {
+        bar.style.transition = `transform ${duration}ms linear`;
+        bar.style.transform = 'scaleX(0)';
+      });
+
+      clearTimeout(window.__popupTimer);
+      window.__popupTimer = setTimeout(() => {
+        hidePopup();
+      }, duration);
+    }
+
     function setBusy(busy) {
       const dot = document.getElementById('syncDot');
       if (dot) dot.className = busy ? 'sync-dot busy' : 'sync-dot';
-    }
-
-    function showToast(msg, type = 'info') {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = 'toast show ' + type;
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
     }
 
     function saveOperatorName() {
@@ -722,10 +834,12 @@
       document.getElementById('sectionHistory').style.display = isPengirim ? 'none' : 'block';
 
       document.getElementById('activeRoleHint').textContent = isPengirim
+        ? 'Mode: Pengirim'
+        : 'Mode: Penerima + Riwayat';
 
       document.getElementById('transitHelperText').textContent = isPengirim
         ? 'Pantau troli aktif yang sedang dikirim menuju tujuan'
-        : 'Klik ✓ Tiba untuk mengonfirmasi kedatangan memakai Nama Operator Aktif di atas';
+        : 'Klik ✓ Tiba untuk konfirmasi kedatangan sesuai Nama Operator Aktif';
 
       renderTransit();
       if (!isPengirim) renderHistory();
@@ -797,7 +911,7 @@
 
           ${showConfirm ? `
             <div class="confirm-action-row">
-              <span>Penerima: <strong>${escapeHtml(state.operator || '(Belum diisi)')}</strong></span>
+              <span>Penerima: <strong>${escapeHtml(state.operator || '(Isi nama di atas)')}</strong></span>
               <button type="button" class="btn btn-success" onclick="confirmArrival(${item.rowIndex}, '${escapeJs(item.id)}', this)">
                 ✓ Tiba
               </button>
@@ -866,9 +980,9 @@
         saveCache(res);
         document.getElementById('lastSyncText').textContent = `Live: ${res.serverTime || '-'}`;
         renderAll();
-        if (showNotify) showToast('Data tersinkronisasi.', 'info');
+        if (showNotify) showPopup('Data troli & riwayat sudah sinkron dengan Sheet.', 'info', 'Sinkronisasi Selesai');
       } catch (err) {
-        showToast(err.message || 'Gagal sinkronisasi data.', 'error');
+        showPopup(err.message || 'Gagal sinkronisasi data.', 'error', 'Gagal Memuat');
       } finally {
         setBusy(false);
         if (btn) btn.disabled = false;
@@ -879,7 +993,7 @@
       e.preventDefault();
       const opNama = document.getElementById('operatorNameInput').value.trim();
       if (!opNama) {
-        showToast('Isi Nama Operator Aktif di kolom atas terlebih dahulu.', 'error');
+        showPopup('Masukkan Nama Operator Aktif terlebih dahulu sebelum mengirim troli.', 'error', 'Nama Operator Kosong');
         document.getElementById('operatorNameInput').focus();
         return;
       }
@@ -906,7 +1020,6 @@
       btn.textContent = 'Mengirim...';
       setBusy(true);
 
-      // Optimistic update agar langsung muncul cepat
       const tempItem = {
         rowIndex: (state.records.length ? Math.max(...state.records.map(x => x.rowIndex || 1)) + 1 : 2),
         id: 'PENDING',
@@ -927,7 +1040,7 @@
 
       try {
         const res = await apiPost(payload);
-        showToast(res.message || 'Troli berhasil dikirim.', 'success');
+        showPopup(res.message || `Troli ${troliKe}/${totalTroli} PO ${processOrder} berhasil dikirim.`, 'success', 'Troli Dikirim');
         document.getElementById('poInput').value = '';
         if (troliKe < totalTroli) {
           document.getElementById('troliKeInput').value = troliKe + 1;
@@ -937,7 +1050,7 @@
         }
         await loadData(false);
       } catch (err) {
-        showToast(err.message || 'Gagal mengirim troli.', 'error');
+        showPopup(err.message || 'Gagal mengirim troli.', 'error', 'Pengiriman Gagal');
         await loadData(false);
       } finally {
         setBusy(false);
@@ -949,7 +1062,7 @@
     async function confirmArrival(rowIndex, id, btn) {
       const opPenerima = document.getElementById('operatorNameInput').value.trim();
       if (!opPenerima) {
-        showToast('Isi Nama Operator Aktif di kolom atas terlebih dahulu.', 'error');
+        showPopup('Masukkan Nama Operator Aktif terlebih dahulu untuk konfirmasi kedatangan.', 'error', 'Nama Operator Kosong');
         document.getElementById('operatorNameInput').focus();
         return;
       }
@@ -959,7 +1072,6 @@
       btn.textContent = '...';
       setBusy(true);
 
-      // Optimistic update
       const target = state.records.find(r => r.rowIndex === rowIndex && r.id === id);
       if (target) {
         target.status = 'Diterima';
@@ -970,10 +1082,10 @@
 
       try {
         const res = await apiPost({ action: 'terima', rowIndex, id, opPenerima });
-        showToast(res.message || 'Troli dikonfirmasi diterima.', 'success');
+        showPopup(res.message || `Troli ${id} diterima oleh ${opPenerima}.`, 'success', 'Kedatangan Dikonfirmasi');
         await loadData(false);
       } catch (err) {
-        showToast(err.message || 'Gagal konfirmasi penerimaan.', 'error');
+        showPopup(err.message || 'Gagal konfirmasi penerimaan.', 'error', 'Konfirmasi Gagal');
         await loadData(false);
       } finally {
         setBusy(false);
@@ -993,12 +1105,12 @@
 
       try {
         const res = await apiPost({ action: 'hapus', rowIndex, id });
-        showToast(res.message || 'Riwayat dihapus.', 'success');
+        showPopup(res.message || `Riwayat ${id} dihapus.`, 'success', 'Data Dihapus');
         await loadData(false);
       } catch (err) {
         state.records = prevRecords;
         renderAll();
-        showToast(err.message || 'Gagal menghapus data.', 'error');
+        showPopup(err.message || 'Gagal menghapus data.', 'error', 'Gagal Menghapus');
       } finally {
         setBusy(false);
         btn.disabled = false;
