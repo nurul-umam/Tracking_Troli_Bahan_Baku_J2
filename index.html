@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TroliFlow • Tracking Pengiriman Troli Bahan Baku</title>
+  <title>TroliFlow Pro • Tracking Troli Bahan Baku</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --ink: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
       --primary-soft: #eff6ff;
       --amber-bg: #fef3c7;
       --amber-ink: #92400e;
@@ -25,9 +25,9 @@
       --emerald-ink: #166534;
       --danger-bg: #fee2e2;
       --danger-ink: #991b1b;
+      --radius: 14px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
-      --radius: 16px;
+      --shadow-md: 0 10px 25px -8px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,44 +45,57 @@
       top: 0;
       z-index: 30;
       background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       color: #fff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 18px;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
 
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       display: grid;
       place-items: center;
-      font-size: 19px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      font-size: 18px;
     }
 
-    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 12px; color: #94a3b8; }
+    .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11.5px; color: #94a3b8; display: flex; align-items: center; gap: 6px; }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      display: inline-block;
+    }
+    .sync-dot.busy { background: #f59e0b; animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
 
     .toolbar {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex: 1 1 280px;
-      max-width: 440px;
+      flex: 1 1 260px;
+      max-width: 420px;
       justify-content: flex-end;
     }
 
@@ -90,7 +103,7 @@
 
     .search-box input {
       width: 100%;
-      padding: 9px 12px 9px 34px;
+      padding: 8px 12px 8px 32px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.08);
@@ -98,21 +111,17 @@
       font-size: 13px;
       font-family: inherit;
       outline: none;
-      transition: all 0.2s;
     }
 
     .search-box input::placeholder { color: #94a3b8; }
-    .search-box input:focus {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: #60a5fa;
-    }
+    .search-box input:focus { background: rgba(255, 255, 255, 0.14); border-color: #60a5fa; }
 
     .search-icon {
       position: absolute;
-      left: 11px;
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 13px;
+      font-size: 12.5px;
       opacity: 0.75;
       pointer-events: none;
     }
@@ -124,12 +133,12 @@
       gap: 6px;
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
+      padding: 8.5px 13px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
@@ -140,11 +149,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-success { background: #15803d; color: #fff; }
     .btn-success:hover:not(:disabled) { background: #166534; }
@@ -157,72 +162,45 @@
     .btn-danger-soft:hover:not(:disabled) { background: #fecaca; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 16px 18px 48px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    /* Baris Atas: Pilihan Operator di Kiri Atas + Ringkasan KPI */
+    .top-control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    @media (max-width: 640px) {
-      .stats-grid { grid-template-columns: 1fr; }
-      .toolbar { max-width: 100%; }
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 26px; font-weight: 800; margin-top: 2px; letter-spacing: -0.02em; }
-
-    .stat-pill {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-    }
-
-    .role-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .role-switch-top {
+      display: inline-flex;
       background: #e2e8f0;
-      padding: 5px;
-      border-radius: 14px;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
     }
 
     .role-btn {
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 9px 14px;
+      border-radius: 9px;
       border: none;
       background: transparent;
       color: #475569;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
+      transition: all 0.15s;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .role-btn.active {
@@ -231,11 +209,30 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -245,17 +242,39 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .card-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .card-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .card-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    /* Bar Nama Operator Tunggal */
+    .operator-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .operator-bar { grid-template-columns: 1fr; }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
     @media (max-width: 860px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
 
-    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
     .field.span-2 { grid-column: span 2; }
     @media (max-width: 520px) { .field.span-2 { grid-column: span 1; } }
 
@@ -263,7 +282,7 @@
 
     input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9.5px 12px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
@@ -271,19 +290,18 @@
       font-family: inherit;
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
     }
 
     input:focus, select:focus { background: #fff; border-color: var(--primary); }
 
     .form-footer {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
+      gap: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
     }
 
@@ -293,49 +311,47 @@
       gap: 6px;
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
     .transit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
     }
 
     .transit-card {
       border: 1px solid var(--amber-line);
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%);
-      border-radius: 14px;
-      padding: 15px;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%);
+      border-radius: 13px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      gap: 10px;
     }
 
-    .transit-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .transit-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .po-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       background: #0f172a;
       color: #fff;
-      padding: 4px 9px;
-      border-radius: 7px;
+      padding: 3.5px 8px;
+      border-radius: 6px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3.5px 9px;
       border-radius: 999px;
     }
 
@@ -349,9 +365,9 @@
       gap: 8px;
       background: var(--surface-soft);
       border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -370,37 +386,39 @@
       color: var(--muted);
     }
 
-    .confirm-box {
+    .confirm-action-row {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
       padding-top: 8px;
       border-top: 1px solid #f1f5f9;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .confirm-box input { padding: 8px 10px; font-size: 12.5px; background: #fff; }
-
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
 
     th {
       background: var(--surface-soft);
       color: #475569;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-bottom: 1px solid var(--line);
     }
 
-    td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    td { padding: 11px 13px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #fafbfd; }
 
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 24px 16px;
       color: var(--muted);
       font-size: 13px;
       background: var(--surface-soft);
@@ -410,15 +428,15 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 18px;
+      right: 18px;
       z-index: 99;
-      max-width: 380px;
+      max-width: 360px;
       background: #0f172a;
       color: #fff;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 11px 15px;
+      border-radius: 11px;
+      font-size: 12.5px;
       font-weight: 600;
       box-shadow: var(--shadow-md);
       display: none;
@@ -429,8 +447,6 @@
     .toast.show { display: flex; }
     .toast.error { background: #991b1b; }
     .toast.success { background: #14532d; }
-
-    .footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 6px; }
   </style>
 </head>
 <body>
@@ -439,60 +455,65 @@
       <div class="brand">
         <div class="brand-badge">🛒</div>
         <div>
-          <div class="brand-title">Tracking Pengiriman Troli Bahan Baku</div>
-          <div class="brand-sub" id="lastSyncText">Menghubungkan ke database...</div>
+          <div class="brand-title">Tracking Pengiriman Troli</div>
+          <div class="brand-sub">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="lastSyncText">Memuat cache...</span>
+          </div>
         </div>
       </div>
 
       <div class="toolbar">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Cari Process Order, ID, operator..." oninput="renderAll()" />
+          <input type="text" id="searchInput" placeholder="Cari PO, ID, operator..." oninput="renderAll()" />
         </div>
-        <button class="btn btn-ghost" id="btnRefresh" onclick="loadData(true)">↻ Refresh</button>
+        <button class="btn btn-ghost" id="btnRefresh" onclick="loadData(true)">↻ Sync</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div>
-          <div class="stat-label">Sedang Dikirim</div>
-          <div class="stat-val" id="kpiTransit">0</div>
-        </div>
-        <div class="stat-pill" style="background: var(--amber-bg); color: var(--amber-ink);">🚚</div>
+    <!-- Pilihan Operator di Kiri Atas + KPI -->
+    <div class="top-control-row">
+      <div class="role-switch-top" role="tablist">
+        <button class="role-btn active" id="tabPengirim" onclick="setRole('pengirim')">
+          📤 Operator Pengirim
+        </button>
+        <button class="role-btn" id="tabPenerima" onclick="setRole('penerima')">
+          📥 Operator Penerima
+        </button>
       </div>
-      <div class="stat-card">
-        <div>
-          <div class="stat-label">Sudah Diterima</div>
-          <div class="stat-val" id="kpiReceived">0</div>
-        </div>
-        <div class="stat-pill" style="background: var(--emerald-bg); color: var(--emerald-ink);">✅</div>
+
+      <div class="kpi-strip">
+        <div class="kpi-chip">🚚 Dikirim: <span id="kpiTransit">0</span></div>
+        <div class="kpi-chip">✅ Diterima: <span id="kpiReceived">0</span></div>
+        <div class="kpi-chip">📦 Total: <span id="kpiTotal">0</span></div>
       </div>
-      <div class="stat-card">
-        <div>
-          <div class="stat-label">Total Tercatat</div>
-          <div class="stat-val" id="kpiTotal">0</div>
-        </div>
-        <div class="stat-pill" style="background: var(--primary-soft); color: var(--primary);">📦</div>
+    </div>
+
+    <!-- Satu Input Nama Operator Aktif (Dipakai Pengirim & Penerima) -->
+    <section class="operator-bar">
+      <div class="field">
+        <label for="operatorNameInput">Nama Operator Aktif (Otomatis dipakai Pengirim & Penerima)</label>
+        <input
+          type="text"
+          id="operatorNameInput"
+          placeholder="Ketik nama operator sekali saja..."
+          oninput="saveOperatorName()"
+        />
+      </div>
+      <div id="activeRoleHint" style="font-size: 12px; color: #1e40af; font-weight: 600;">
+        Mode aktif: Pengirim
       </div>
     </section>
 
-    <section class="role-switch" role="tablist">
-      <button class="role-btn active" id="tabPengirim" onclick="setRole('pengirim')">
-        📤 Operator Pengirim (Kirim Troli)
-      </button>
-      <button class="role-btn" id="tabPenerima" onclick="setRole('penerima')">
-        📥 Operator Penerima (Konfirmasi Tiba)
-      </button>
-    </section>
-
+    <!-- Form Kirim Troli (Hanya di Tab Operator Pengirim) -->
     <section class="card" id="sectionKirim">
       <div class="card-header">
         <div>
-          <div class="card-title">🚚 Form Kirim Troli Bahan Baku</div>
-          <div class="card-sub">Catat keberangkatan troli beserta nomor Process Order dan urutan batch troli</div>
+          <div class="card-title">🚚 Kirim Troli Bahan Baku</div>
+          <div class="card-sub">Catat keberangkatan troli berdasarkan Process Order & urutan batch</div>
         </div>
         <div class="route-pill" id="activeRouteBadge">Jatake 6 → Jatake 2</div>
       </div>
@@ -517,7 +538,8 @@
 
           <div class="field span-2">
             <label for="poInput">Process Order</label>
-            <input type="text" id="poInput" placeholder="Contoh: 210000086994" required />
+            <input type="text" id="poInput" list="poSuggestions" placeholder="Contoh: 210000086994" required />
+            <datalist id="poSuggestions"></datalist>
           </div>
 
           <div class="field">
@@ -529,16 +551,11 @@
             <label for="totalTroliInput">Dari Total Troli</label>
             <input type="number" id="totalTroliInput" min="1" value="1" required />
           </div>
-
-          <div class="field span-2">
-            <label for="opPengirimInput">Nama Operator Pengirim</label>
-            <input type="text" id="opPengirimInput" placeholder="Masukkan nama operator pengirim..." required />
-          </div>
         </div>
 
         <div class="form-footer">
           <span style="font-size: 12px; color: var(--muted);">
-            Waktu kirim tercatat otomatis (WIB) saat klik tombol kirim.
+            Waktu kirim tercatat otomatis (WIB) saat klik kirim.
           </span>
           <button type="submit" class="btn btn-primary" id="btnSubmitKirim">
             🚀 Kirim Troli Sekarang
@@ -547,28 +564,30 @@
       </form>
     </section>
 
+    <!-- Troli Sedang Dikirim -->
     <section class="card" id="sectionTransit">
       <div class="card-header">
         <div>
-          <div class="card-title">⚡ Troli Dalam Perjalanan (Live Monitoring)</div>
+          <div class="card-title">⚡ Troli Dalam Perjalanan</div>
           <div class="card-sub" id="transitHelperText">
-            Pantau troli aktif dan konfirmasi kedatangan saat troli fisik tiba di tujuan
+            Pantau troli yang sedang dikirim menuju tujuan
           </div>
         </div>
         <span class="badge badge-transit" id="transitCountBadge">0 Aktif</span>
       </div>
       <div class="transit-grid" id="transitContainer">
-        <div class="empty-state">Memuat data troli dalam perjalanan...</div>
+        <div class="empty-state">Tidak ada troli dalam perjalanan.</div>
       </div>
     </section>
 
-    <section class="card">
+    <!-- Riwayat Pengiriman (Hanya Tampil di Tab Operator Penerima) -->
+    <section class="card" id="sectionHistory" style="display: none;">
       <div class="card-header">
         <div>
           <div class="card-title">📋 Riwayat Pengiriman Troli</div>
-          <div class="card-sub">Tombol hapus hanya aktif untuk data yang sudah berstatus <strong>Diterima</strong></div>
+          <div class="card-sub">Hapus hanya aktif untuk data yang sudah berstatus <strong>Diterima</strong></div>
         </div>
-        <select id="statusFilter" style="width: auto; min-width: 165px;" onchange="renderHistory()">
+        <select id="statusFilter" style="width: auto; min-width: 155px;" onchange="renderHistory()">
           <option value="ALL">Semua Status</option>
           <option value="Sedang Dikirim">Sedang Dikirim</option>
           <option value="Diterima">Diterima</option>
@@ -587,32 +606,84 @@
               <th>Status</th>
               <th>Op. Penerima</th>
               <th>Waktu Terima</th>
-              <th>Durasi</th>
               <th>Aksi</th>
             </tr>
           </thead>
           <tbody id="historyBody">
-            <tr><td colspan="10" style="text-align:center; padding:24px; color:var(--muted);">Memuat riwayat...</td></tr>
+            <tr><td colspan="9" style="text-align:center; padding:22px; color:var(--muted);">Belum ada riwayat.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
-
-    <div class="footer">
-      Tracking Pengiriman Troli Bahan Baku • Vercel + Google Apps Script + Google Sheets
-    </div>
   </main>
 
   <div class="toast" id="toast"></div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbztkUhcUA-ucpiSN1q6xY2YIQjMRjf0I56Ef-u9XY-OuiA2tp0VwPIehzWDLT2Encpg/exec';
+    const CACHE_KEY = 'troliflow_cache_v2';
+    const OP_KEY = 'troliflow_operator_v2';
 
     let state = {
       records: [],
       routes: [],
-      role: 'pengirim'
+      role: 'pengirim',
+      operator: ''
     };
+
+    function setBusy(busy) {
+      const dot = document.getElementById('syncDot');
+      if (dot) dot.className = busy ? 'sync-dot busy' : 'sync-dot';
+    }
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show ' + type;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
+    }
+
+    function saveOperatorName() {
+      const val = document.getElementById('operatorNameInput').value.trim();
+      state.operator = val;
+      try { localStorage.setItem(OP_KEY, val); } catch (e) {}
+    }
+
+    function loadSavedOperator() {
+      try {
+        const saved = localStorage.getItem(OP_KEY) || '';
+        state.operator = saved;
+        document.getElementById('operatorNameInput').value = saved;
+      } catch (e) {}
+    }
+
+    function saveCache(data) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          records: data.records || [],
+          routes: data.routes || [],
+          serverTime: data.serverTime || ''
+        }));
+      } catch (e) {}
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        state.records = parsed.records || [];
+        state.routes = parsed.routes || [];
+        if (parsed.serverTime) {
+          document.getElementById('lastSyncText').textContent = `Cache: ${parsed.serverTime}`;
+        }
+        renderAll();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
 
     async function apiGet(action = 'dashboard') {
       const url = `${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`;
@@ -635,16 +706,6 @@
       return data;
     }
 
-    function showToast(msg, type = 'info') {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = 'toast show ' + type;
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.className = 'toast';
-      }, 3400);
-    }
-
     function updateRouteBadge() {
       const asal = document.getElementById('asalInput').value;
       const tujuan = document.getElementById('tujuanInput').value;
@@ -653,13 +714,24 @@
 
     function setRole(role) {
       state.role = role;
-      document.getElementById('tabPengirim').classList.toggle('active', role === 'pengirim');
-      document.getElementById('tabPenerima').classList.toggle('active', role === 'penerima');
-      document.getElementById('sectionKirim').style.display = role === 'pengirim' ? 'block' : 'none';
-      document.getElementById('transitHelperText').textContent = role === 'penerima'
-        ? 'Mode Penerima: Isi nama operator lalu klik Konfirmasi Tiba untuk troli yang sudah sampai'
-        : 'Pantau troli aktif dan konfirmasi kedatangan saat troli fisik tiba di tujuan';
+      const isPengirim = role === 'pengirim';
+
+      document.getElementById('tabPengirim').classList.toggle('active', isPengirim);
+      document.getElementById('tabPenerima').classList.toggle('active', !isPengirim);
+
+      document.getElementById('sectionKirim').style.display = isPengirim ? 'block' : 'none';
+      document.getElementById('sectionHistory').style.display = isPengirim ? 'none' : 'block';
+
+      document.getElementById('activeRoleHint').textContent = isPengirim
+        ? 'Mode aktif: Pengirim (Form Kirim + Live Troli)'
+        : 'Mode aktif: Penerima (Konfirmasi Tiba + Riwayat)';
+
+      document.getElementById('transitHelperText').textContent = isPengirim
+        ? 'Pantau troli aktif yang sedang dikirim menuju tujuan'
+        : 'Klik ✓ Tiba untuk mengonfirmasi kedatangan memakai Nama Operator Aktif di atas';
+
       renderTransit();
+      if (!isPengirim) renderHistory();
     }
 
     function getFilteredRecords() {
@@ -673,6 +745,13 @@
         r.asal.toLowerCase().includes(q) ||
         r.tujuan.toLowerCase().includes(q)
       );
+    }
+
+    function renderPOSuggestions() {
+      const dl = document.getElementById('poSuggestions');
+      if (!dl) return;
+      const uniquePOs = [...new Set(state.records.map(r => r.processOrder).filter(Boolean))].slice(0, 25);
+      dl.innerHTML = uniquePOs.map(po => `<option value="${escapeHtml(po)}"></option>`).join('');
     }
 
     function renderKPIs() {
@@ -694,6 +773,8 @@
         return;
       }
 
+      const showConfirm = state.role === 'penerima';
+
       container.innerHTML = inTransit.map(item => `
         <div class="transit-card">
           <div class="transit-top">
@@ -714,20 +795,23 @@
 
           <div class="meta-row">
             <span>🕒 Kirim: ${escapeHtml(item.waktuKirim)}</span>
-            <span>ID: ${escapeHtml(item.id)}</span>
+            <span>${escapeHtml(item.id)}</span>
           </div>
 
-          <div class="confirm-box">
-            <input type="text" id="rec_${item.rowIndex}" placeholder="Nama operator penerima..." />
-            <button type="button" class="btn btn-success" onclick="confirmArrival(${item.rowIndex}, '${escapeJs(item.id)}', this)">
-              ✓ Tiba
-            </button>
-          </div>
+          ${showConfirm ? `
+            <div class="confirm-action-row">
+              <span>Penerima: <strong>${escapeHtml(state.operator || '(Belum diisi)')}</strong></span>
+              <button type="button" class="btn btn-success" onclick="confirmArrival(${item.rowIndex}, '${escapeJs(item.id)}', this)">
+                ✓ Tiba
+              </button>
+            </div>
+          ` : ''}
         </div>
       `).join('');
     }
 
     function renderHistory() {
+      if (state.role !== 'penerima') return;
       const tbody = document.getElementById('historyBody');
       const statusFilter = document.getElementById('statusFilter').value;
       const rows = getFilteredRecords().filter(r => {
@@ -736,7 +820,7 @@
       });
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:var(--muted);">Belum ada data yang sesuai filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:22px; color:var(--muted);">Belum ada data riwayat.</td></tr>`;
         return;
       }
 
@@ -745,10 +829,6 @@
         const statusBadge = isDone
           ? `<span class="badge badge-done">✓ Diterima</span>`
           : `<span class="badge badge-transit">● Sedang Dikirim</span>`;
-
-        const durText = (r.durasiMenit !== null && r.durasiMenit !== '')
-          ? `${r.durasiMenit} mnt`
-          : '-';
 
         const actionBtn = isDone
           ? `<button type="button" class="btn btn-danger-soft" onclick="deleteRow(${r.rowIndex}, '${escapeJs(r.id)}', this)">Hapus</button>`
@@ -764,7 +844,6 @@
             <td>${statusBadge}</td>
             <td>${escapeHtml(r.opPenerima)}</td>
             <td>${escapeHtml(r.waktuTerima)}</td>
-            <td>${escapeHtml(String(durText))}</td>
             <td>${actionBtn}</td>
           </tr>
         `;
@@ -775,50 +854,86 @@
       renderKPIs();
       renderTransit();
       renderHistory();
+      renderPOSuggestions();
     }
 
     async function loadData(showNotify = false) {
       const btn = document.getElementById('btnRefresh');
       if (btn) btn.disabled = true;
+      setBusy(true);
 
       try {
         const res = await apiGet('dashboard');
         state.records = res.records || [];
         state.routes = res.routes || [];
-        document.getElementById('lastSyncText').textContent = `Update terakhir: ${res.serverTime || '-'}`;
+        saveCache(res);
+        document.getElementById('lastSyncText').textContent = `Live: ${res.serverTime || '-'}`;
         renderAll();
-        if (showNotify) showToast('Data berhasil diperbarui.', 'info');
+        if (showNotify) showToast('Data tersinkronisasi.', 'info');
       } catch (err) {
-        showToast(err.message || 'Gagal memuat data.', 'error');
+        showToast(err.message || 'Gagal sinkronisasi data.', 'error');
       } finally {
+        setBusy(false);
         if (btn) btn.disabled = false;
       }
     }
 
     async function handleKirimSubmit(e) {
       e.preventDefault();
+      const opNama = document.getElementById('operatorNameInput').value.trim();
+      if (!opNama) {
+        showToast('Isi Nama Operator Aktif di kolom atas terlebih dahulu.', 'error');
+        document.getElementById('operatorNameInput').focus();
+        return;
+      }
+      saveOperatorName();
+
       const btn = document.getElementById('btnSubmitKirim');
+      const asal = document.getElementById('asalInput').value;
+      const tujuan = document.getElementById('tujuanInput').value;
+      const processOrder = document.getElementById('poInput').value.trim();
+      const troliKe = Math.max(1, parseInt(document.getElementById('troliKeInput').value, 10) || 1);
+      const totalTroli = Math.max(troliKe, parseInt(document.getElementById('totalTroliInput').value, 10) || troliKe);
+
       const payload = {
         action: 'kirim',
-        asal: document.getElementById('asalInput').value,
-        tujuan: document.getElementById('tujuanInput').value,
-        processOrder: document.getElementById('poInput').value.trim(),
-        troliKe: document.getElementById('troliKeInput').value,
-        totalTroli: document.getElementById('totalTroliInput').value,
-        opPengirim: document.getElementById('opPengirimInput').value.trim()
+        asal,
+        tujuan,
+        processOrder,
+        troliKe,
+        totalTroli,
+        opPengirim: opNama
       };
 
       btn.disabled = true;
       btn.textContent = 'Mengirim...';
+      setBusy(true);
+
+      // Optimistic update agar langsung muncul cepat
+      const tempItem = {
+        rowIndex: (state.records.length ? Math.max(...state.records.map(x => x.rowIndex || 1)) + 1 : 2),
+        id: 'PENDING',
+        waktuKirimRaw: new Date().toISOString(),
+        waktuKirim: 'Baru saja',
+        asal,
+        tujuan,
+        processOrder,
+        troliKe,
+        totalTroli,
+        opPengirim: opNama,
+        status: 'Sedang Dikirim',
+        opPenerima: '-',
+        waktuTerima: '-'
+      };
+      state.records.unshift(tempItem);
+      renderAll();
 
       try {
         const res = await apiPost(payload);
         showToast(res.message || 'Troli berhasil dikirim.', 'success');
         document.getElementById('poInput').value = '';
-        const keVal = parseInt(document.getElementById('troliKeInput').value, 10) || 1;
-        const totVal = parseInt(document.getElementById('totalTroliInput').value, 10) || 1;
-        if (keVal < totVal) {
-          document.getElementById('troliKeInput').value = keVal + 1;
+        if (troliKe < totalTroli) {
+          document.getElementById('troliKeInput').value = troliKe + 1;
         } else {
           document.getElementById('troliKeInput').value = 1;
           document.getElementById('totalTroliInput').value = 1;
@@ -826,46 +941,69 @@
         await loadData(false);
       } catch (err) {
         showToast(err.message || 'Gagal mengirim troli.', 'error');
+        await loadData(false);
       } finally {
+        setBusy(false);
         btn.disabled = false;
         btn.textContent = '🚀 Kirim Troli Sekarang';
       }
     }
 
     async function confirmArrival(rowIndex, id, btn) {
-      const inputEl = document.getElementById(`rec_${rowIndex}`);
-      const opPenerima = inputEl ? inputEl.value.trim() : '';
+      const opPenerima = document.getElementById('operatorNameInput').value.trim();
       if (!opPenerima) {
-        showToast('Masukkan nama operator penerima terlebih dahulu.', 'error');
-        if (inputEl) inputEl.focus();
+        showToast('Isi Nama Operator Aktif di kolom atas terlebih dahulu.', 'error');
+        document.getElementById('operatorNameInput').focus();
         return;
       }
+      saveOperatorName();
 
       btn.disabled = true;
       btn.textContent = '...';
+      setBusy(true);
+
+      // Optimistic update
+      const target = state.records.find(r => r.rowIndex === rowIndex && r.id === id);
+      if (target) {
+        target.status = 'Diterima';
+        target.opPenerima = opPenerima;
+        target.waktuTerima = 'Baru saja';
+        renderAll();
+      }
 
       try {
         const res = await apiPost({ action: 'terima', rowIndex, id, opPenerima });
-        showToast(res.message || 'Penerimaan dikonfirmasi.', 'success');
+        showToast(res.message || 'Troli dikonfirmasi diterima.', 'success');
         await loadData(false);
       } catch (err) {
         showToast(err.message || 'Gagal konfirmasi penerimaan.', 'error');
+        await loadData(false);
       } finally {
+        setBusy(false);
         btn.disabled = false;
         btn.textContent = '✓ Tiba';
       }
     }
 
     async function deleteRow(rowIndex, id, btn) {
-      if (!confirm(`Hapus riwayat pengiriman ${id}?`)) return;
+      if (!confirm(`Hapus riwayat ${id}?`)) return;
       btn.disabled = true;
+      setBusy(true);
+
+      const prevRecords = [...state.records];
+      state.records = state.records.filter(r => !(r.rowIndex === rowIndex && r.id === id));
+      renderAll();
 
       try {
         const res = await apiPost({ action: 'hapus', rowIndex, id });
         showToast(res.message || 'Riwayat dihapus.', 'success');
         await loadData(false);
       } catch (err) {
+        state.records = prevRecords;
+        renderAll();
         showToast(err.message || 'Gagal menghapus data.', 'error');
+      } finally {
+        setBusy(false);
         btn.disabled = false;
       }
     }
@@ -881,7 +1019,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      loadSavedOperator();
       updateRouteBadge();
+      loadCache();
       loadData(false);
     });
   </script>
