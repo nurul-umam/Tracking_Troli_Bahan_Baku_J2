@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TroliFlow Pro • Tracking Troli Bahan Baku</title>
+  <title>TroliFlow Pro • Pengiriman & Penerimaan Troli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f3f5f8;
+      --bg: #f4f6f9;
       --surface: #ffffff;
       --surface-2: #f8fafc;
-      --surface-3: #f1f5f9;
       --ink: #0f172a;
       --ink-2: #334155;
       --muted: #64748b;
@@ -35,14 +34,9 @@
       --danger-pill: #fee2e2;
       --danger-ink: #991b1b;
 
-      --radius-xl: 16px;
       --radius-lg: 12px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
-
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 6px 18px -6px rgba(15, 23, 42, 0.07);
-      --shadow-md: 0 14px 30px -10px rgba(15, 23, 42, 0.14);
+      --radius-md: 9px;
+      --radius-sm: 7px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,7 +45,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       font-variant-numeric: tabular-nums;
       min-height: 100vh;
@@ -62,118 +56,115 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Shell Layout with Left Rail & Workspace */
-    .app-shell {
+    /* Full Width Shell */
+    .shell {
       display: flex;
       min-height: 100vh;
+      width: 100%;
     }
 
-    .icon-rail {
-      width: 60px;
+    .left-rail {
+      width: 58px;
       background: var(--surface);
       border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px 0;
+      padding: 12px 0;
       gap: 10px;
       position: sticky;
       top: 0;
       height: 100vh;
-      z-index: 30;
       flex-shrink: 0;
+      z-index: 30;
     }
 
     .rail-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
 
-    .rail-btn:hover {
-      background: var(--surface-2);
-      color: var(--ink);
-    }
-
+    .rail-btn:hover { background: var(--surface-2); color: var(--ink); }
     .rail-btn.active {
       background: var(--blue-soft);
       color: var(--blue);
       border-color: var(--blue-tint);
     }
 
-    .rail-divider {
-      width: 26px;
+    .rail-sep {
+      width: 24px;
       height: 1px;
       background: var(--line);
-      margin: 2px 0;
     }
 
-    .main-area {
+    .main-col {
       flex: 1;
       min-width: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
     }
 
-    /* Top Header */
+    /* Topbar Full Width */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
-      padding: 12px 24px;
+      padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      width: 100%;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-title {
       font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--ink);
     }
 
-    .sync-pill {
+    .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--ink-2);
       background: var(--surface-2);
       border: 1px solid var(--line);
       padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .sync-dot {
+    .dot {
       width: 7px;
       height: 7px;
       border-radius: 999px;
       background: var(--emerald-line);
     }
-    .sync-dot.busy { background: var(--amber-line); animation: pulse 1s infinite; }
-    .sync-dot.offline { background: #ef4444; }
+    .dot.busy { background: var(--amber-line); animation: blink 1s infinite; }
+    .dot.warn { background: #ef4444; }
 
-    @keyframes pulse {
+    @keyframes blink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
     }
@@ -183,75 +174,67 @@
       align-items: center;
       gap: 8px;
       flex: 1 1 280px;
-      max-width: 440px;
-      justify-content: flex-end;
+      max-width: 460px;
     }
 
-    .search-wrap {
+    .search-box {
       position: relative;
       flex: 1;
     }
 
-    .search-wrap svg {
+    .search-box svg {
       position: absolute;
-      left: 11px;
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
       pointer-events: none;
     }
 
-    .search-wrap input {
+    .search-box input {
       width: 100%;
-      padding: 8px 12px 8px 33px;
+      padding: 7.5px 12px 7.5px 32px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line-strong);
       background: var(--surface-2);
       color: var(--ink);
       font-size: 12.5px;
-      font-family: inherit;
       outline: none;
-      transition: all 0.15s ease;
     }
 
-    .search-wrap input:focus {
+    .search-box input:focus {
       background: var(--surface);
       border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
-    /* Workspace Container */
-    .workspace {
-      max-width: 1160px;
+    /* Full Width Content Container */
+    .content {
       width: 100%;
-      margin: 0 auto;
-      padding: 20px 24px 56px;
+      padding: 16px 20px 44px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
-    /* Breadcrumb & Page Title (Styled like Screenshot) */
-    .page-header-card {
+    /* Header Card with Breadcrumb: Beranda > Operator Pengirim / Penerima */
+    .header-box {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-xs);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
     }
 
     .breadcrumb {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
-    .crumb-link {
+    .crumb-btn {
       background: none;
       border: none;
       font: inherit;
@@ -259,218 +242,194 @@
       cursor: pointer;
       padding: 0;
     }
+    .crumb-btn:hover { color: var(--ink); text-decoration: underline; }
+    .crumb-active { color: var(--blue); font-weight: 700; }
 
-    .crumb-link:hover { color: var(--ink); text-decoration: underline; }
-
-    .crumb-current {
-      color: var(--blue);
-      font-weight: 700;
-    }
-
-    .page-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .page-heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .heading-icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-tint);
-      color: var(--blue);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .page-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .page-subtitle {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .kpi-inline {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .kpi-pill {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-2);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .kpi-pill strong {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    /* Two Big Module Tiles (Matching Screenshot Card Style) */
-    .module-grid {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    @media (max-width: 680px) {
-      .module-grid { grid-template-columns: 1fr; }
-    }
-
-    .module-card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 26px 22px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .module-card:hover {
-      border-color: #93c5fd;
-      background: #fcfdff;
-      box-shadow: var(--shadow-sm);
-      transform: translateY(-1px);
-    }
-
-    .module-card.active {
-      border-color: var(--blue);
-      background: var(--blue-soft);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
-    }
-
-    .blue-tile {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--blue);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 14px -4px rgba(29, 78, 216, 0.45);
-    }
-
-    .module-name {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-    }
-
-    .module-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      max-width: 320px;
-    }
-
-    .module-op-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--blue);
-      background: var(--surface);
-      border: 1px solid var(--blue-tint);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* Section Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .card-head {
+    .title-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 14px;
-      margin-bottom: 18px;
       border-bottom: 1px solid var(--line);
     }
 
-    .card-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--ink);
+    .title-left {
       display: flex;
       align-items: center;
+      gap: 11px;
+    }
+
+    .title-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-tint);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+    }
+
+    .page-h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .page-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    .card-sub {
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
+      font-weight: 700;
+      color: var(--ink-2);
     }
 
-    /* Separate Operator Identity Strip */
-    .operator-split {
+    .kpi-box strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Two Module Cards */
+    .mod-grid {
+      margin-top: 14px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
-      margin-bottom: 18px;
     }
 
-    @media (max-width: 720px) {
-      .operator-split { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .mod-grid { grid-template-columns: 1fr; }
     }
 
-    .op-box {
-      border: 1px solid var(--line-strong);
-      background: var(--surface-2);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
+    .mod-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      text-align: center;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.14s ease;
     }
 
-    .op-box.focused-role {
+    .mod-card:hover {
+      border-color: #93c5fd;
+      background: #fcfdff;
+    }
+
+    .mod-card.active {
       border-color: var(--blue);
       background: var(--blue-soft);
     }
 
-    .op-label-row {
+    .blue-sq {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .mod-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .mod-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mod-op {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--surface);
+      border: 1px solid var(--blue-tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Section Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .panel-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Separate Operator Inputs */
+    .op-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .op-row { grid-template-columns: 1fr; }
+    }
+
+    .op-field {
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .op-field.active-op {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .op-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -478,24 +437,24 @@
     }
 
     label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--ink-2);
     }
 
-    .role-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
+    .pill-role {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--line-strong);
       color: var(--ink-2);
     }
 
-    .op-box.focused-role .role-tag {
+    .op-field.active-op .pill-role {
       background: var(--blue);
       border-color: var(--blue);
       color: #fff;
@@ -503,222 +462,121 @@
 
     input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line-strong);
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       outline: none;
-      transition: all 0.15s ease;
-    }
-
-    input.mono-input {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 13px;
     }
 
     input:focus, select:focus {
       border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 14px;
+      gap: 12px;
       align-items: end;
     }
 
     .col-3 { grid-column: span 3; }
     .col-6 { grid-column: span 6; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 860px) {
       .col-3, .col-6 { grid-column: span 6; }
     }
-
-    @media (max-width: 560px) {
+    @media (max-width: 540px) {
       .col-3, .col-6 { grid-column: span 12; }
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
 
-    .label-action {
+    .label-flex {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
     }
 
-    .link-btn {
+    .mini-btn {
       background: none;
       border: none;
       color: var(--blue);
-      font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      padding: 0;
     }
+    .mini-btn:hover { text-decoration: underline; }
 
-    .link-btn:hover { text-decoration: underline; }
-
-    .form-footer {
-      margin-top: 18px;
-      padding-top: 14px;
+    .form-foot {
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
-      padding: 9px 14px;
+      padding: 8.5px 14px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
-    .btn-success { background: #059669; color: #fff; }
+    .btn-success { background: #059669; color: #fff; padding: 6px 11px; font-size: 12px; }
     .btn-success:hover:not(:disabled) { background: #047857; }
     .btn-outline { background: var(--surface); color: var(--ink-2); border-color: var(--line-strong); }
     .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
-    .btn-danger-soft { background: var(--danger-pill); color: var(--danger-ink); border-color: #fecaca; padding: 6px 10px; font-size: 11.5px; }
-    .btn-danger-soft:hover:not(:disabled) { background: #fecaca; }
-
-    /* Transit Cards */
-    .transit-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
-    }
-
-    .transit-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--amber-line);
-      border-radius: var(--radius-lg);
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .transit-card.is-pending {
-      border-top-color: var(--blue);
-      background: #fafcff;
-    }
-
-    .transit-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .po-chip {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--ink);
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
+    .btn-danger-soft { background: var(--danger-pill); color: var(--danger-ink); padding: 5px 9px; font-size: 11.5px; }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
+      white-space: nowrap;
     }
-
     .badge-transit { background: var(--amber-pill); color: var(--amber-ink); }
-    .badge-syncing { background: var(--blue-tint); color: var(--blue); }
+    .badge-sync { background: var(--blue-tint); color: var(--blue); }
     .badge-done { background: var(--emerald-pill); color: var(--emerald-ink); }
 
-    .route-box {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .route-arrow {
-      height: 2px;
-      background: #cbd5e1;
-      position: relative;
-    }
-
-    .route-arrow::after {
-      content: "▸";
-      position: absolute;
-      right: -4px;
-      top: 50%;
-      transform: translateY(-54%);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 12px;
-      font-size: 12px;
-    }
-
-    .meta-k { font-size: 10.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .meta-v { font-weight: 700; color: var(--ink-2); }
-
-    .transit-foot {
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Table */
+    /* Text/Row List for Troli Dalam Perjalanan (No Card Boxes) */
     .table-wrap {
+      width: 100%;
       overflow-x: auto;
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
+      background: var(--surface);
     }
 
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 780px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
     th {
       background: var(--surface-2);
       color: var(--ink-2);
@@ -727,202 +585,188 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       text-align: left;
-      padding: 11px 14px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
     }
-    td { padding: 11px 14px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover td { background: var(--surface-2); }
 
-    .empty-state {
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-2);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #f8fafc; }
+
+    .empty-row {
       text-align: center;
-      padding: 30px 18px;
+      padding: 20px 12px;
       color: var(--muted);
-      font-size: 13px;
-      background: var(--surface-2);
-      border: 1px dashed var(--line-strong);
-      border-radius: var(--radius-md);
+      font-size: 12.5px;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 16px;
+      right: 16px;
       z-index: 99;
-      max-width: 380px;
+      max-width: 360px;
       background: var(--ink);
       color: #fff;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
+      padding: 11px 15px;
+      border-radius: var(--radius-sm);
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: var(--shadow-md);
       display: none;
-      align-items: center;
-      gap: 8px;
     }
-
-    .toast.show { display: flex; }
+    .toast.show { display: block; }
     .toast.error { background: #7f1d1d; }
     .toast.success { background: #064e3b; }
 
     @media (max-width: 640px) {
-      .icon-rail { display: none; }
-      .topbar { padding: 10px 14px; }
-      .workspace { padding: 14px 14px 48px; }
-      .page-header-card, .card { padding: 16px; }
+      .left-rail { display: none; }
+      .topbar, .content { padding-left: 12px; padding-right: 12px; }
+      .header-box, .panel { padding: 14px; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Left Icon Rail (Styled like Screenshot) -->
-    <aside class="icon-rail" aria-label="Navigasi Cepat">
-      <button type="button" class="rail-btn active" id="railHome" title="Beranda Modul" onclick="selectRole('pengirim')">
+  <div class="shell">
+    <!-- Left Navigation Rail -->
+    <aside class="left-rail" aria-label="Navigasi Utama">
+      <button type="button" class="rail-btn active" id="railHome" title="Beranda" onclick="selectRole('pengirim')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
         </svg>
       </button>
-      <div class="rail-divider"></div>
+      <div class="rail-sep"></div>
       <button type="button" class="rail-btn" id="railPengirim" title="Operator Pengirim" onclick="selectRole('pengirim')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
         </svg>
       </button>
       <button type="button" class="rail-btn" id="railPenerima" title="Operator Penerima" onclick="selectRole('penerima')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
         </svg>
       </button>
     </aside>
 
-    <div class="main-area">
+    <div class="main-col">
       <!-- Top Bar -->
       <header class="topbar">
         <div class="topbar-left">
           <span class="brand-title">TroliFlow Pro</span>
-          <span class="sync-pill">
-            <span class="sync-dot" id="syncDot"></span>
-            <span id="lastSyncText">Memuat cache...</span>
+          <span class="live-badge">
+            <span class="dot" id="syncDot"></span>
+            <span id="lastSyncText">Real-Time Ready</span>
           </span>
         </div>
 
         <div class="topbar-right">
-          <div class="search-wrap">
+          <div class="search-box">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
             </svg>
             <input type="text" id="searchInput" placeholder="Cari Process Order, ID, operator..." oninput="renderAll()" />
           </div>
-          <button type="button" class="btn btn-outline" id="btnRefresh" onclick="loadData(true)">
-            ↻ Sync
-          </button>
+          <button type="button" class="btn btn-outline" id="btnRefresh" onclick="syncNow(true)">↻ Sync</button>
         </div>
       </header>
 
-      <main class="workspace">
-        <!-- Breadcrumb + Title + Two Distinct Operator Module Cards -->
-        <section class="page-header-card">
+      <main class="content">
+        <!-- Header & Breadcrumb: Beranda > Operator Pengirim / Operator Penerima -->
+        <section class="header-box">
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            <button type="button" class="crumb-link" onclick="selectRole('pengirim')">Beranda</button>
+            <button type="button" class="crumb-btn" onclick="selectRole('pengirim')">Beranda</button>
             <span>›</span>
-            <span>Tracking Troli</span>
-            <span>›</span>
-            <span class="crumb-current" id="crumbCurrent">Operator Pengirim</span>
+            <span class="crumb-active" id="crumbRole">Operator Pengirim</span>
           </nav>
 
-          <div class="page-title-row">
-            <div class="page-heading">
-              <div class="heading-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="title-strip">
+            <div class="title-left">
+              <div class="title-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 17h14v-5l-1.5-4.5h-11L5 12v5z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>
                 </svg>
               </div>
               <div>
-                <h1 class="page-title" id="mainPageTitle">Tracking Pengiriman Troli</h1>
-                <p class="page-subtitle">Identitas Operator Pengirim & Operator Penerima dipisahkan agar tidak tertukar</p>
+                <h1 class="page-h1" id="headingRole">Operator Pengirim</h1>
+                <p class="page-sub" id="subRole">Catat keberangkatan troli bahan baku & pantau troli dalam perjalanan</p>
               </div>
             </div>
 
-            <div class="kpi-inline">
-              <div class="kpi-pill">Dalam Perjalanan: <strong id="kpiTransit">0</strong></div>
-              <div class="kpi-pill">Diterima: <strong id="kpiReceived">0</strong></div>
-              <div class="kpi-pill">Total: <strong id="kpiTotal">0</strong></div>
+            <div class="kpi-row">
+              <div class="kpi-box">Dalam Perjalanan: <strong id="kpiTransit">0</strong></div>
+              <div class="kpi-box">Diterima: <strong id="kpiReceived">0</strong></div>
+              <div class="kpi-box">Total: <strong id="kpiTotal">0</strong></div>
             </div>
           </div>
 
-          <!-- 2 Kartu Modul Utama (Gaya Kartu Foto) -->
-          <div class="module-grid">
-            <button type="button" class="module-card active" id="cardModPengirim" onclick="selectRole('pengirim')">
-              <div class="blue-tile" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 2 Kartu Pilihan Operator (Terpisah) -->
+          <div class="mod-grid">
+            <button type="button" class="mod-card active" id="modPengirim" onclick="selectRole('pengirim')">
+              <div class="blue-sq" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
                 </svg>
               </div>
-              <div class="module-name">Operator Pengirim</div>
-              <div class="module-desc">Catat keberangkatan troli bahan baku & pantau troli dalam perjalanan</div>
-              <span class="module-op-tag" id="badgeOpPengirim">Pengirim: -</span>
+              <div class="mod-title">Operator Pengirim</div>
+              <div class="mod-desc">Input pengiriman troli baru & pantau daftar troli aktif</div>
+              <span class="mod-op" id="tagOpPengirim">Pengirim: -</span>
             </button>
 
-            <button type="button" class="module-card" id="cardModPenerima" onclick="selectRole('penerima')">
-              <div class="blue-tile" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="mod-card" id="modPenerima" onclick="selectRole('penerima')">
+              <div class="blue-sq" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
                 </svg>
               </div>
-              <div class="module-name">Operator Penerima</div>
-              <div class="module-desc">Konfirmasi kedatangan troli di lokasi tujuan & kelola riwayat penerimaan</div>
-              <span class="module-op-tag" id="badgeOpPenerima">Penerima: -</span>
+              <div class="mod-title">Operator Penerima</div>
+              <div class="mod-desc">Konfirmasi troli tiba & kelola riwayat penerimaan</div>
+              <span class="mod-op" id="tagOpPenerima">Penerima: -</span>
             </button>
           </div>
         </section>
 
-        <!-- Form Kirim Troli (Hanya di Operator Pengirim) -->
-        <section class="card" id="sectionKirim">
-          <div class="card-head">
+        <!-- Form Kirim (Operator Pengirim) -->
+        <section class="panel" id="panelPengirim">
+          <div class="panel-head">
             <div>
-              <div class="card-title">Form Kirim Troli Bahan Baku</div>
-              <div class="card-sub">Isi nama Operator Pengirim dan detail batch Process Order</div>
+              <div class="panel-title">Kirim Troli Bahan Baku</div>
+              <div class="panel-desc">Isi nama Operator Pengirim dan detail batch Process Order</div>
             </div>
-            <span class="badge badge-syncing" id="activeRouteBadge">Jatake 6 → Jatake 2</span>
+            <span class="badge badge-sync" id="routeLabel">Jatake 6 → Jatake 2</span>
           </div>
 
-          <div class="operator-split">
-            <div class="op-box focused-role">
-              <div class="op-label-row">
+          <div class="op-row">
+            <div class="op-field active-op">
+              <div class="op-top">
                 <label for="opPengirimInput">Nama Operator Pengirim</label>
-                <span class="role-tag">PENGIRIM</span>
+                <span class="pill-role">PENGIRIM</span>
               </div>
-              <input
-                type="text"
-                id="opPengirimInput"
-                placeholder="Nama operator yang mengirim troli..."
-                oninput="saveOperators()"
-              />
+              <input type="text" id="opPengirimInput" placeholder="Masukkan nama operator pengirim..." oninput="saveOpPengirim()" />
             </div>
 
-            <div class="op-box">
-              <div class="op-label-row">
-                <label for="opPenerimaInputPengirimView">Nama Operator Penerima (Default)</label>
-                <span class="role-tag">PENERIMA</span>
+            <div class="op-field">
+              <div class="op-top">
+                <label for="opPenerimaMirror">Nama Operator Penerima (Terpisah)</label>
+                <span class="pill-role">PENERIMA</span>
               </div>
-              <input
-                type="text"
-                id="opPenerimaInputPengirimView"
-                placeholder="Bisa diisi di tab Operator Penerima..."
-                oninput="syncPenerimaFrom(this.value)"
-              />
+              <input type="text" id="opPenerimaMirror" placeholder="Diisi di menu Operator Penerima..." oninput="saveOpPenerima(this.value)" />
             </div>
           </div>
 
           <form id="formKirim" onsubmit="handleKirimSubmit(event)">
             <div class="form-grid">
               <div class="field col-3">
-                <div class="label-action">
+                <div class="label-flex">
                   <label for="asalInput">Lokasi Asal</label>
-                  <button type="button" class="link-btn" onclick="swapLocations()">⇄ Tukar</button>
+                  <button type="button" class="mini-btn" onclick="swapRoute()">⇄ Tukar</button>
                 </div>
-                <select id="asalInput" onchange="updateRouteBadge()">
+                <select id="asalInput" onchange="updateRouteLabel()">
                   <option value="Jatake 6" selected>Jatake 6</option>
                   <option value="Jatake 2">Jatake 2</option>
                 </select>
@@ -930,7 +774,7 @@
 
               <div class="field col-3">
                 <label for="tujuanInput">Lokasi Tujuan</label>
-                <select id="tujuanInput" onchange="updateRouteBadge()">
+                <select id="tujuanInput" onchange="updateRouteLabel()">
                   <option value="Jatake 2" selected>Jatake 2</option>
                   <option value="Jatake 6">Jatake 6</option>
                 </select>
@@ -938,100 +782,96 @@
 
               <div class="field col-6">
                 <label for="poInput">Process Order</label>
-                <input
-                  type="text"
-                  id="poInput"
-                  class="mono-input"
-                  list="poSuggestions"
-                  placeholder="Contoh: 210000086994"
-                  required
-                />
-                <datalist id="poSuggestions"></datalist>
+                <input type="text" id="poInput" class="mono" list="poList" placeholder="Contoh: 210000086994" required />
+                <datalist id="poList"></datalist>
               </div>
 
               <div class="field col-3">
                 <label for="troliKeInput">Troli Ke-</label>
-                <input type="number" id="troliKeInput" class="mono-input" min="1" value="1" required />
+                <input type="number" id="troliKeInput" class="mono" min="1" value="1" required />
               </div>
 
               <div class="field col-3">
                 <label for="totalTroliInput">Dari Total Troli</label>
-                <input type="number" id="totalTroliInput" class="mono-input" min="1" value="1" required />
+                <input type="number" id="totalTroliInput" class="mono" min="1" value="1" required />
               </div>
             </div>
 
-            <div class="form-footer">
-              <span class="card-sub">Data akan langsung tampil di <strong>Troli Dalam Perjalanan</strong> dan tersinkronisasi dengan server.</span>
-              <button type="submit" class="btn btn-primary" id="btnSubmitKirim">
-                Kirim Troli Sekarang
-              </button>
+            <div class="form-foot">
+              <span class="panel-desc">Tersimpan langsung ke database real-time tanpa hilang saat sinkronisasi.</span>
+              <button type="submit" class="btn btn-primary" id="btnKirim">Kirim Troli Sekarang</button>
             </div>
           </form>
         </section>
 
-        <!-- Panel Operator Penerima (Hanya Tampil di Operator Penerima) -->
-        <section class="card" id="sectionPenerimaBar" style="display: none;">
-          <div class="card-head">
+        <!-- Panel Operator Penerima -->
+        <section class="panel" id="panelPenerima" style="display: none;">
+          <div class="panel-head">
             <div>
-              <div class="card-title">Identitas Operator Penerima</div>
-              <div class="card-sub">Nama ini akan dicatat sebagai <strong>Op. Penerima</strong> saat menekan tombol Konfirmasi Tiba</div>
+              <div class="panel-title">Identitas Operator Penerima</div>
+              <div class="panel-desc">Nama ini digunakan saat menekan tombol <strong>✓ Tiba</strong></div>
             </div>
             <span class="badge badge-done">Mode Penerima</span>
           </div>
 
-          <div class="operator-split" style="margin-bottom: 0;">
-            <div class="op-box focused-role">
-              <div class="op-label-row">
+          <div class="op-row" style="margin-bottom: 0;">
+            <div class="op-field active-op">
+              <div class="op-top">
                 <label for="opPenerimaInput">Nama Operator Penerima</label>
-                <span class="role-tag">PENERIMA</span>
+                <span class="pill-role">PENERIMA</span>
               </div>
-              <input
-                type="text"
-                id="opPenerimaInput"
-                placeholder="Ketik nama operator penerima..."
-                oninput="syncPenerimaFrom(this.value)"
-              />
+              <input type="text" id="opPenerimaInput" placeholder="Masukkan nama operator penerima..." oninput="saveOpPenerima(this.value)" />
             </div>
 
-            <div class="op-box">
-              <div class="op-label-row">
-                <label for="opPengirimInputPenerimaView">Operator Pengirim Terakhir</label>
-                <span class="role-tag">PENGIRIM</span>
+            <div class="op-field">
+              <div class="op-top">
+                <label for="opPengirimMirror">Nama Operator Pengirim (Terpisah)</label>
+                <span class="pill-role">PENGIRIM</span>
               </div>
-              <input
-                type="text"
-                id="opPengirimInputPenerimaView"
-                placeholder="Nama operator pengirim..."
-                oninput="syncPengirimFrom(this.value)"
-              />
+              <input type="text" id="opPengirimMirror" placeholder="Nama operator pengirim..." oninput="syncPengirimMirror(this.value)" />
             </div>
           </div>
         </section>
 
-        <!-- Troli Dalam Perjalanan -->
-        <section class="card" id="sectionTransit">
-          <div class="card-head">
+        <!-- Troli Dalam Perjalanan (Format Tulisan / Tabel Ringkas, Bukan Card) -->
+        <section class="panel">
+          <div class="panel-head">
             <div>
-              <div class="card-title">Troli Dalam Perjalanan</div>
-              <div class="card-desc" id="transitSubtext">
-                Daftar troli aktif yang sedang dikirim menuju tujuan
-              </div>
+              <div class="panel-title">Troli Dalam Perjalanan</div>
+              <div class="panel-desc" id="transitNote">Daftar baris troli aktif (ringkas untuk banyak pengiriman sekaligus)</div>
             </div>
-            <span class="badge badge-transit" id="transitCountBadge">0 Aktif</span>
+            <span class="badge badge-transit" id="transitBadge">0 Aktif</span>
           </div>
-          <div class="transit-grid" id="transitContainer">
-            <div class="empty-state">Tidak ada troli dalam perjalanan.</div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Process Order</th>
+                  <th>Rute</th>
+                  <th>Troli</th>
+                  <th>Op. Pengirim</th>
+                  <th>Waktu Kirim</th>
+                  <th>Status</th>
+                  <th id="thConfirm" style="display: none;">Konfirmasi</th>
+                </tr>
+              </thead>
+              <tbody id="transitRows">
+                <tr><td colspan="8" class="empty-row">Tidak ada troli dalam perjalanan.</td></tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
-        <!-- Riwayat Pengiriman (Operator Penerima) -->
-        <section class="card" id="sectionHistory" style="display: none;">
-          <div class="card-head">
+        <!-- Riwayat Pengiriman (Hanya di Operator Penerima) -->
+        <section class="panel" id="panelHistory" style="display: none;">
+          <div class="panel-head">
             <div>
-              <div class="card-title">Riwayat Pengiriman Troli</div>
-              <div class="card-sub">Hapus hanya aktif untuk data yang berstatus <strong>Diterima</strong></div>
+              <div class="panel-title">Riwayat Pengiriman Troli</div>
+              <div class="panel-desc">Tombol Hapus hanya aktif untuk status <strong>Diterima</strong></div>
             </div>
-            <select id="statusFilter" style="width: auto; min-width: 165px;" onchange="renderHistory()">
+            <select id="filterStatus" style="width: auto; min-width: 155px;" onchange="renderHistory()">
               <option value="ALL">Semua Status</option>
               <option value="Sedang Dikirim">Sedang Dikirim</option>
               <option value="Diterima">Diterima</option>
@@ -1053,8 +893,8 @@
                   <th>Aksi</th>
                 </tr>
               </thead>
-              <tbody id="historyBody">
-                <tr><td colspan="9" style="text-align:center; padding:22px; color:var(--muted);">Belum ada riwayat.</td></tr>
+              <tbody id="historyRows">
+                <tr><td colspan="9" class="empty-row">Belum ada riwayat.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1066,29 +906,43 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbztkUhcUA-ucpiSN1q6xY2YIQjMRjf0I56Ef-u9XY-OuiA2tp0VwPIehzWDLT2Encpg/exec';
-    const CACHE_KEY = 'troliflow_cache_v3';
-    const OP_SENDER_KEY = 'troliflow_op_pengirim_v1';
-    const OP_RECEIVER_KEY = 'troliflow_op_penerima_v1';
-    const PENDING_KEY = 'troliflow_pending_v1';
+    // Isi URL Firebase Realtime Database Anda di bawah ini, contoh:
+    // const FIREBASE_DB_URL = 'https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const FIREBASE_DB_URL = '';
+
+    // Opsional backup ke Google Apps Script (tetap berjalan jika diisi)
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbztkUhcUA-ucpiSN1q6xY2YIQjMRjf0I56Ef-u9XY-OuiA2tp0VwPIehzWDLT2Encpg/exec';
+
+    const STORE_KEY = 'troliflow_rt_records_v1';
+    const OP_SEND_KEY = 'troliflow_rt_op_send_v1';
+    const OP_RECV_KEY = 'troliflow_rt_op_recv_v1';
 
     let state = {
-      records: [],
-      routes: [],
-      pending: [],
       role: 'pengirim',
       opPengirim: '',
-      opPenerima: ''
+      opPenerima: '',
+      records: [],
+      inflightKeys: new Set()
     };
 
-    let isMutating = false;
-    let loadSeq = 0;
+    let eventSource = null;
+    let pollTimer = null;
 
-    function setSyncStatus(mode, text) {
+    function hasFirebase() {
+      return /^https:\/\/.+/i.test(FIREBASE_DB_URL.trim());
+    }
+
+    function getFirebaseUrl(path = '') {
+      const base = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+      const cleanPath = path.replace(/^\/+/, '');
+      return cleanPath ? `${base}/${cleanPath}.json` : `${base}/troliflow/records.json`;
+    }
+
+    function setSyncState(mode, text) {
       const dot = document.getElementById('syncDot');
-      const label = document.getElementById('lastSyncText');
-      if (dot) dot.className = 'sync-dot' + (mode === 'busy' ? ' busy' : mode === 'offline' ? ' offline' : '');
-      if (label && text) label.textContent = text;
+      const lbl = document.getElementById('lastSyncText');
+      if (dot) dot.className = 'dot' + (mode === 'busy' ? ' busy' : mode === 'warn' ? ' warn' : '');
+      if (lbl && text) lbl.textContent = text;
     }
 
     function showToast(msg, type = 'info') {
@@ -1096,214 +950,245 @@
       el.textContent = msg;
       el.className = 'toast show ' + type;
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 3200);
+      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
     }
 
-    function updateOperatorBadges() {
-      document.getElementById('badgeOpPengirim').textContent = `Pengirim: ${state.opPengirim || '-'}`;
-      document.getElementById('badgeOpPenerima').textContent = `Penerima: ${state.opPenerima || '-'}`;
-    }
-
-    function saveOperators() {
-      state.opPengirim = document.getElementById('opPengirimInput').value.trim();
-      const v2 = document.getElementById('opPengirimInputPenerimaView');
-      if (v2 && v2.value !== document.getElementById('opPengirimInput').value) {
-        v2.value = document.getElementById('opPengirimInput').value;
+    function nowWibString() {
+      try {
+        return new Date().toLocaleString('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+      } catch (e) {
+        return new Date().toLocaleTimeString('id-ID');
       }
-      try { localStorage.setItem(OP_SENDER_KEY, state.opPengirim); } catch (e) {}
-      updateOperatorBadges();
     }
 
-    function syncPengirimFrom(val) {
-      document.getElementById('opPengirimInput').value = val;
-      saveOperators();
+    function saveLocalRecords() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state.records)); } catch (e) {}
     }
 
-    function syncPenerimaFrom(val) {
-      state.opPenerima = val.trim();
+    function loadLocalRecords() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) state.records = JSON.parse(raw) || [];
+      } catch (e) {
+        state.records = [];
+      }
+    }
+
+    function updateOpTags() {
+      document.getElementById('tagOpPengirim').textContent = `Pengirim: ${state.opPengirim || '-'}`;
+      document.getElementById('tagOpPenerima').textContent = `Penerima: ${state.opPenerima || '-'}`;
+    }
+
+    function saveOpPengirim() {
+      const val = document.getElementById('opPengirimInput').value.trim();
+      state.opPengirim = val;
+      const mirror = document.getElementById('opPengirimMirror');
+      if (mirror && mirror.value !== document.getElementById('opPengirimInput').value) {
+        mirror.value = document.getElementById('opPengirimInput').value;
+      }
+      try { localStorage.setItem(OP_SEND_KEY, val); } catch (e) {}
+      updateOpTags();
+    }
+
+    function syncPengirimMirror(rawVal) {
+      document.getElementById('opPengirimInput').value = rawVal;
+      saveOpPengirim();
+    }
+
+    function saveOpPenerima(rawVal) {
+      const val = String(rawVal || '').trim();
+      state.opPenerima = val;
       const a = document.getElementById('opPenerimaInput');
-      const b = document.getElementById('opPenerimaInputPengirimView');
-      if (a && a.value !== val) a.value = val;
-      if (b && b.value !== val) b.value = val;
-      try { localStorage.setItem(OP_RECEIVER_KEY, state.opPenerima); } catch (e) {}
-      updateOperatorBadges();
+      const b = document.getElementById('opPenerimaMirror');
+      if (a && a.value !== rawVal) a.value = rawVal;
+      if (b && b.value !== rawVal) b.value = rawVal;
+      try { localStorage.setItem(OP_RECV_KEY, val); } catch (e) {}
+      updateOpTags();
       if (state.role === 'penerima') renderTransit();
     }
 
-    function loadSavedOperators() {
+    function loadOperators() {
       try {
-        state.opPengirim = localStorage.getItem(OP_SENDER_KEY) || '';
-        state.opPenerima = localStorage.getItem(OP_RECEIVER_KEY) || '';
+        state.opPengirim = localStorage.getItem(OP_SEND_KEY) || '';
+        state.opPenerima = localStorage.getItem(OP_RECV_KEY) || '';
       } catch (e) {}
       document.getElementById('opPengirimInput').value = state.opPengirim;
-      document.getElementById('opPengirimInputPenerimaView').value = state.opPengirim;
+      document.getElementById('opPengirimMirror').value = state.opPengirim;
       document.getElementById('opPenerimaInput').value = state.opPenerima;
-      document.getElementById('opPenerimaInputPengirimView').value = state.opPenerima;
-      updateOperatorBadges();
+      document.getElementById('opPenerimaMirror').value = state.opPenerima;
+      updateOpTags();
     }
 
-    function savePending() {
-      try { localStorage.setItem(PENDING_KEY, JSON.stringify(state.pending)); } catch (e) {}
-    }
-
-    function loadPending() {
-      try {
-        const raw = localStorage.getItem(PENDING_KEY);
-        if (raw) state.pending = JSON.parse(raw) || [];
-      } catch (e) {
-        state.pending = [];
-      }
-    }
-
-    // Reconcile pending items against server records so newly sent items never disappear prematurely
-    function reconcilePendingWithServer() {
-      const now = Date.now();
-      state.pending = state.pending.filter(p => {
-        // Expire stale pending entries after 2 minutes
-        if (now - (p.createdAt || 0) > 120000) return false;
-
-        const alreadyOnServer = state.records.some(r =>
-          String(r.processOrder).trim() === String(p.processOrder).trim() &&
-          Number(r.troliKe) === Number(p.troliKe) &&
-          Number(r.totalTroli) === Number(p.totalTroli) &&
-          String(r.asal).trim() === String(p.asal).trim() &&
-          String(r.tujuan).trim() === String(p.tujuan).trim() &&
-          (now - (p.createdAt || 0) > 1500 || r.status === 'Sedang Dikirim' || r.status === 'Diterima')
-        );
-
-        // Keep pending item for at least 4 seconds after submit so sheet write/read settles
-        if ((now - (p.createdAt || 0)) < 4000) return true;
-        return !alreadyOnServer;
-      });
-      savePending();
-    }
-
-    function getMergedRecords() {
-      const activePendingAsRecords = state.pending.map((p, idx) => ({
-        rowIndex: p.rowIndex || (900000 + idx),
-        id: p.id || 'SYNCING',
-        waktuKirimRaw: p.waktuKirimRaw || new Date(p.createdAt || Date.now()).toISOString(),
-        waktuKirim: p.waktuKirim || 'Baru saja',
-        asal: p.asal,
-        tujuan: p.tujuan,
-        processOrder: p.processOrder,
-        troliKe: p.troliKe,
-        totalTroli: p.totalTroli,
-        opPengirim: p.opPengirim,
-        status: p.status || 'Sedang Dikirim',
-        opPenerima: p.opPenerima || '-',
-        waktuTerima: p.waktuTerima || '-',
-        _isPending: true
-      }));
-
-      // Avoid duplicating if server already has exact match
-      const filteredPending = activePendingAsRecords.filter(p =>
-        !state.records.some(r =>
-          String(r.processOrder).trim() === String(p.processOrder).trim() &&
-          Number(r.troliKe) === Number(p.troliKe) &&
-          Number(r.totalTroli) === Number(p.totalTroli) &&
-          String(r.asal).trim() === String(p.asal).trim() &&
-          String(r.tujuan).trim() === String(p.tujuan).trim()
-        )
-      );
-
-      return [...filteredPending, ...state.records];
-    }
-
-    function saveCache(data) {
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({
-          records: data.records || [],
-          routes: data.routes || [],
-          serverTime: data.serverTime || ''
-        }));
-      } catch (e) {}
-    }
-
-    function loadCache() {
-      try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        state.records = parsed.records || [];
-        state.routes = parsed.routes || [];
-        reconcilePendingWithServer();
-        if (parsed.serverTime) setSyncStatus('idle', `Cache · ${parsed.serverTime}`);
-        renderAll();
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function apiGet(action = 'dashboard') {
-      const url = `${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`;
-      const res = await fetch(url, { method: 'GET' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (data && data.success === false) throw new Error(data.message || 'Gagal mengambil data.');
-      return data;
-    }
-
-    async function apiPost(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (data && data.success === false) throw new Error(data.message || 'Gagal menyimpan data.');
-      return data;
-    }
-
-    function updateRouteBadge() {
+    function updateRouteLabel() {
       const asal = document.getElementById('asalInput').value;
       const tujuan = document.getElementById('tujuanInput').value;
-      document.getElementById('activeRouteBadge').textContent = `${asal} → ${tujuan}`;
+      document.getElementById('routeLabel').textContent = `${asal} → ${tujuan}`;
     }
 
-    function swapLocations() {
-      const asalEl = document.getElementById('asalInput');
-      const tujuanEl = document.getElementById('tujuanInput');
-      const temp = asalEl.value;
-      asalEl.value = tujuanEl.value;
-      tujuanEl.value = temp;
-      updateRouteBadge();
+    function swapRoute() {
+      const a = document.getElementById('asalInput');
+      const b = document.getElementById('tujuanInput');
+      const tmp = a.value;
+      a.value = b.value;
+      b.value = tmp;
+      updateRouteLabel();
     }
 
     function selectRole(role) {
       state.role = role;
-      const isPengirim = role === 'pengirim';
+      const isSend = role === 'pengirim';
 
-      document.getElementById('cardModPengirim').classList.toggle('active', isPengirim);
-      document.getElementById('cardModPenerima').classList.toggle('active', !isPengirim);
+      document.getElementById('modPengirim').classList.toggle('active', isSend);
+      document.getElementById('modPenerima').classList.toggle('active', !isSend);
+      document.getElementById('railPengirim').classList.toggle('active', isSend);
+      document.getElementById('railPenerima').classList.toggle('active', !isSend);
 
-      document.getElementById('railPengirim').classList.toggle('active', isPengirim);
-      document.getElementById('railPenerima').classList.toggle('active', !isPengirim);
-      document.getElementById('railHome').classList.toggle('active', isPengirim);
+      document.getElementById('crumbRole').textContent = isSend ? 'Operator Pengirim' : 'Operator Penerima';
+      document.getElementById('headingRole').textContent = isSend ? 'Operator Pengirim' : 'Operator Penerima';
+      document.getElementById('subRole').textContent = isSend
+        ? 'Catat keberangkatan troli bahan baku & pantau troli dalam perjalanan'
+        : 'Konfirmasi kedatangan troli di lokasi tujuan & kelola riwayat penerimaan';
 
-      document.getElementById('crumbCurrent').textContent = isPengirim
-        ? 'Operator Pengirim'
-        : 'Operator Penerima';
-
-      document.getElementById('sectionKirim').style.display = isPengirim ? 'block' : 'none';
-      document.getElementById('sectionPenerimaBar').style.display = isPengirim ? 'none' : 'block';
-      document.getElementById('sectionHistory').style.display = isPengirim ? 'none' : 'block';
-
-      document.getElementById('transitSubtext').textContent = isPengirim
-        ? 'Pantau troli yang baru dikirim dan sedang dalam perjalanan'
-        : 'Klik Konfirmasi Tiba menggunakan Nama Operator Penerima yang aktif';
+      document.getElementById('panelPengirim').style.display = isSend ? 'block' : 'none';
+      document.getElementById('panelPenerima').style.display = isSend ? 'none' : 'block';
+      document.getElementById('panelHistory').style.display = isSend ? 'none' : 'block';
+      document.getElementById('thConfirm').style.display = isSend ? 'none' : '';
 
       renderTransit();
-      if (!isPengirim) renderHistory();
+      if (!isSend) renderHistory();
     }
 
-    function getFilteredRecords() {
-      const merged = getMergedRecords();
+    function normalizeFirebaseRecords(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object') return [];
+      const arr = Object.entries(rawObj).map(([key, val]) => ({
+        id: (val && val.id) || key,
+        recordKey: key,
+        processOrder: String((val && val.processOrder) || ''),
+        asal: String((val && val.asal) || ''),
+        tujuan: String((val && val.tujuan) || ''),
+        troliKe: Number((val && val.troliKe) || 1),
+        totalTroli: Number((val && val.totalTroli) || 1),
+        opPengirim: String((val && val.opPengirim) || '-'),
+        waktuKirim: String((val && val.waktuKirim) || '-'),
+        createdAt: Number((val && val.createdAt) || 0),
+        status: String((val && val.status) || 'Sedang Dikirim'),
+        opPenerima: String((val && val.opPenerima) || '-'),
+        waktuTerima: String((val && val.waktuTerima) || '-')
+      }));
+      return arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    async function fbPutRecord(record) {
+      const url = getFirebaseUrl(`troliflow/records/${encodeURIComponent(record.recordKey)}`);
+      const res = await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
+      });
+      if (!res.ok) throw new Error(`Firebase HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function fbDeleteRecord(recordKey) {
+      const url = getFirebaseUrl(`troliflow/records/${encodeURIComponent(recordKey)}`);
+      const res = await fetch(url, { method: 'DELETE' });
+      if (!res.ok) throw new Error(`Firebase HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function fbFetchAll() {
+      const url = getFirebaseUrl('troliflow/records');
+      const res = await fetch(`${url}?_t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Firebase HTTP ${res.status}`);
+      const json = await res.json();
+      return normalizeFirebaseRecords(json);
+    }
+
+    // Best-effort mirror to Google Apps Script without ever dropping local/Firebase state
+    function mirrorToGas(payload) {
+      if (!GAS_API_URL) return;
+      fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function startRealtimeStream() {
+      if (!hasFirebase()) {
+        setSyncState('idle', 'Lokal + Real-Time Ready');
+        return;
+      }
+
+      // Initial pull
+      syncNow(false, true);
+
+      // SSE stream for instant real-time updates across devices
+      try {
+        if (eventSource) eventSource.close();
+        const streamUrl = `${getFirebaseUrl('troliflow/records')}?accept=text/event-stream`;
+        eventSource = new EventSource(streamUrl);
+        eventSource.addEventListener('put', () => {
+          if (state.inflightKeys.size === 0) {
+            syncNow(false, true);
+          }
+        });
+        eventSource.addEventListener('patch', () => {
+          if (state.inflightKeys.size === 0) {
+            syncNow(false, true);
+          }
+        });
+        eventSource.onerror = () => {
+          setSyncState('warn', 'Reconnecting...');
+        };
+      } catch (e) {}
+
+      // Light backup interval every 12s
+      clearInterval(pollTimer);
+      pollTimer = setInterval(() => {
+        if (!document.hidden && state.inflightKeys.size === 0) {
+          syncNow(false, true);
+        }
+      }, 12000);
+    }
+
+    async function syncNow(notify = false, silent = false) {
+      if (!hasFirebase()) {
+        renderAll();
+        if (notify) showToast('Data lokal tersinkronisasi.', 'info');
+        return;
+      }
+
+      if (!silent) setSyncState('busy', 'Sinkronisasi...');
+      try {
+        const remote = await fbFetchAll();
+        // Keep any in-flight record so it never vanishes mid-request
+        const activeInflight = state.records.filter(r => state.inflightKeys.has(r.recordKey));
+        const mergedMap = new Map();
+        remote.forEach(r => mergedMap.set(r.recordKey, r));
+        activeInflight.forEach(r => mergedMap.set(r.recordKey, r));
+
+        state.records = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        saveLocalRecords();
+        setSyncState('idle', `Live · ${nowWibString()}`);
+        renderAll();
+        if (notify) showToast('Data real-time diperbarui.', 'info');
+      } catch (err) {
+        if (!silent) {
+          setSyncState('warn', 'Mode Offline/Cache');
+          showToast('Menggunakan data tersimpan sementara.', 'error');
+        }
+      }
+    }
+
+    function getFiltered() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      if (!q) return merged;
-      return merged.filter(r =>
+      if (!q) return state.records;
+      return state.records.filter(r =>
         (r.id || '').toLowerCase().includes(q) ||
         (r.processOrder || '').toLowerCase().includes(q) ||
         (r.opPengirim || '').toLowerCase().includes(q) ||
@@ -1313,128 +1198,102 @@
       );
     }
 
-    function renderPOSuggestions() {
-      const dl = document.getElementById('poSuggestions');
-      if (!dl) return;
-      const uniquePOs = [...new Set(getMergedRecords().map(r => r.processOrder).filter(Boolean))].slice(0, 25);
-      dl.innerHTML = uniquePOs.map(po => `<option value="${escapeHtml(po)}"></option>`).join('');
-    }
-
     function renderKPIs() {
-      const merged = getMergedRecords();
-      const active = merged.filter(r => r.status === 'Sedang Dikirim').length;
-      const done = merged.filter(r => r.status === 'Diterima').length;
-      document.getElementById('kpiTransit').textContent = active;
+      const transit = state.records.filter(r => r.status === 'Sedang Dikirim').length;
+      const done = state.records.filter(r => r.status === 'Diterima').length;
+      document.getElementById('kpiTransit').textContent = transit;
       document.getElementById('kpiReceived').textContent = done;
-      document.getElementById('kpiTotal').textContent = merged.length;
+      document.getElementById('kpiTotal').textContent = state.records.length;
     }
 
-    function renderTransit() {
-      const container = document.getElementById('transitContainer');
-      const badge = document.getElementById('transitCountBadge');
-      const inTransit = getFilteredRecords().filter(r => r.status === 'Sedang Dikirim');
-      badge.textContent = `${inTransit.length} Aktif`;
+    function renderPOList() {
+      const dl = document.getElementById('poList');
+      if (!dl) return;
+      const pos = [...new Set(state.records.map(r => r.processOrder).filter(Boolean))].slice(0, 25);
+      dl.innerHTML = pos.map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
+    }
 
-      if (!inTransit.length) {
-        container.innerHTML = `<div class="empty-state">Tidak ada troli yang sedang dikirim saat ini.</div>`;
+    // Rendered as clean text rows inside table (not cards) for high-volume shipping
+    function renderTransit() {
+      const tbody = document.getElementById('transitRows');
+      const badge = document.getElementById('transitBadge');
+      const showConfirm = state.role === 'penerima';
+      document.getElementById('thConfirm').style.display = showConfirm ? '' : 'none';
+
+      const rows = getFiltered().filter(r => r.status === 'Sedang Dikirim');
+      badge.textContent = `${rows.length} Aktif`;
+
+      if (!rows.length) {
+        const cols = showConfirm ? 8 : 7;
+        tbody.innerHTML = `<tr><td colspan="${cols}" class="empty-row">Tidak ada troli dalam perjalanan.</td></tr>`;
         return;
       }
 
-      const showConfirm = state.role === 'penerima';
-      const receiverName = state.opPenerima || '(Belum diisi)';
-
-      container.innerHTML = inTransit.map(item => {
-        const statusBadge = item._isPending
-          ? `<span class="badge badge-syncing">Menyimpan...</span>`
+      tbody.innerHTML = rows.map(item => {
+        const isSaving = state.inflightKeys.has(item.recordKey);
+        const statusCell = isSaving
+          ? `<span class="badge badge-sync">Menyimpan...</span>`
           : `<span class="badge badge-transit">Sedang Dikirim</span>`;
 
+        const confirmCell = showConfirm
+          ? `<td>
+               <button
+                 type="button"
+                 class="btn btn-success"
+                 ${isSaving ? 'disabled' : ''}
+                 onclick="confirmArrival('${escapeJs(item.recordKey)}', this)"
+               >✓ Tiba</button>
+             </td>`
+          : '';
+
         return `
-          <div class="transit-card ${item._isPending ? 'is-pending' : ''}">
-            <div class="transit-top">
-              <span class="po-chip">PO ${escapeHtml(item.processOrder)}</span>
-              ${statusBadge}
-            </div>
-
-            <div class="route-box">
-              <span>${escapeHtml(item.asal)}</span>
-              <div class="route-arrow"></div>
-              <span>${escapeHtml(item.tujuan)}</span>
-            </div>
-
-            <div class="meta-grid">
-              <div>
-                <div class="meta-k">Troli</div>
-                <div class="meta-v mono">${escapeHtml(item.troliKe)} dari ${escapeHtml(item.totalTroli)}</div>
-              </div>
-              <div>
-                <div class="meta-k">Op. Pengirim</div>
-                <div class="meta-v">${escapeHtml(item.opPengirim)}</div>
-              </div>
-              <div>
-                <div class="meta-k">Waktu Kirim</div>
-                <div class="meta-v mono">${escapeHtml(item.waktuKirim)}</div>
-              </div>
-              <div>
-                <div class="meta-k">ID</div>
-                <div class="meta-v mono">${escapeHtml(item.id)}</div>
-              </div>
-            </div>
-
-            ${showConfirm ? `
-              <div class="transit-foot">
-                <span>Penerima: <strong>${escapeHtml(receiverName)}</strong></span>
-                <button
-                  type="button"
-                  class="btn btn-success"
-                  ${item._isPending ? 'disabled title="Menunggu ID server..."' : ''}
-                  onclick="confirmArrival(${item.rowIndex}, '${escapeJs(item.id)}', this)"
-                >
-                  ✓ Tiba
-                </button>
-              </div>
-            ` : ''}
-          </div>
+          <tr>
+            <td class="mono">${escapeHtml(item.id)}</td>
+            <td class="mono"><strong>${escapeHtml(item.processOrder)}</strong></td>
+            <td>${escapeHtml(item.asal)} → ${escapeHtml(item.tujuan)}</td>
+            <td class="mono"><strong>${escapeHtml(item.troliKe)}</strong> / ${escapeHtml(item.totalTroli)}</td>
+            <td>${escapeHtml(item.opPengirim)}</td>
+            <td class="mono">${escapeHtml(item.waktuKirim)}</td>
+            <td>${statusCell}</td>
+            ${confirmCell}
+          </tr>
         `;
       }).join('');
     }
 
     function renderHistory() {
       if (state.role !== 'penerima') return;
-      const tbody = document.getElementById('historyBody');
-      const statusFilter = document.getElementById('statusFilter').value;
-      const rows = getFilteredRecords().filter(r => {
-        if (statusFilter === 'ALL') return true;
-        return r.status === statusFilter;
-      });
+      const tbody = document.getElementById('historyRows');
+      const f = document.getElementById('filterStatus').value;
+      const rows = getFiltered().filter(r => f === 'ALL' ? true : r.status === f);
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:22px; color:var(--muted);">Belum ada data riwayat.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-row">Belum ada data riwayat.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = rows.map(r => {
         const isDone = r.status === 'Diterima';
-        const statusBadge = isDone
+        const isSaving = state.inflightKeys.has(r.recordKey);
+        const badge = isDone
           ? `<span class="badge badge-done">✓ Diterima</span>`
-          : r._isPending
-            ? `<span class="badge badge-syncing">Menyimpan...</span>`
-            : `<span class="badge badge-transit">Sedang Dikirim</span>`;
+          : `<span class="badge badge-transit">Sedang Dikirim</span>`;
 
-        const actionBtn = isDone && !r._isPending
-          ? `<button type="button" class="btn btn-danger-soft" onclick="deleteRow(${r.rowIndex}, '${escapeJs(r.id)}', this)">Hapus</button>`
-          : `<span style="font-size:11.5px; color:var(--muted); font-weight:600;">Terkunci</span>`;
+        const action = (isDone && !isSaving)
+          ? `<button type="button" class="btn btn-danger-soft" onclick="deleteRecord('${escapeJs(r.recordKey)}', '${escapeJs(r.id)}', this)">Hapus</button>`
+          : `<span style="font-size:11px; color:var(--muted); font-weight:600;">Terkunci</span>`;
 
         return `
           <tr>
             <td class="mono">${escapeHtml(r.waktuKirim)}</td>
-            <td><strong>${escapeHtml(r.asal)}</strong> → <strong>${escapeHtml(r.tujuan)}</strong></td>
-            <td><span class="po-chip">${escapeHtml(r.processOrder)}</span></td>
+            <td>${escapeHtml(r.asal)} → ${escapeHtml(r.tujuan)}</td>
+            <td class="mono"><strong>${escapeHtml(r.processOrder)}</strong></td>
             <td class="mono"><strong>${escapeHtml(r.troliKe)}</strong> / ${escapeHtml(r.totalTroli)}</td>
-            <td><strong>${escapeHtml(r.opPengirim)}</strong></td>
-            <td>${statusBadge}</td>
+            <td>${escapeHtml(r.opPengirim)}</td>
+            <td>${badge}</td>
             <td>${escapeHtml(r.opPenerima)}</td>
             <td class="mono">${escapeHtml(r.waktuTerima)}</td>
-            <td>${actionBtn}</td>
+            <td>${action}</td>
           </tr>
         `;
       }).join('');
@@ -1444,189 +1303,159 @@
       renderKPIs();
       renderTransit();
       renderHistory();
-      renderPOSuggestions();
-    }
-
-    async function loadData(showNotify = false, silent = false) {
-      if (silent && isMutating) return;
-      const seq = ++loadSeq;
-      const btn = document.getElementById('btnRefresh');
-      if (btn && !silent) btn.disabled = true;
-      if (!silent) setSyncStatus('busy', 'Sinkronisasi...');
-
-      try {
-        const res = await apiGet('dashboard');
-        // Ignore stale out-of-order responses
-        if (seq !== loadSeq) return;
-
-        const incoming = res.records || [];
-        // Guard against empty array glitch if we already had records unless truly empty
-        if (incoming.length > 0 || state.records.length === 0 || showNotify) {
-          state.records = incoming;
-        }
-        state.routes = res.routes || state.routes;
-        reconcilePendingWithServer();
-        saveCache({ records: state.records, routes: state.routes, serverTime: res.serverTime || '' });
-        setSyncStatus('idle', `Live · ${res.serverTime || '-'}`);
-        renderAll();
-        if (showNotify) showToast('Data tersinkronisasi.', 'info');
-      } catch (err) {
-        if (!silent) {
-          setSyncStatus('offline', 'Gagal sinkronisasi');
-          showToast(err.message || 'Gagal sinkronisasi data.', 'error');
-        }
-      } finally {
-        if (btn && !silent) btn.disabled = false;
-      }
+      renderPOList();
     }
 
     async function handleKirimSubmit(e) {
       e.preventDefault();
-      saveOperators();
-      const opNama = state.opPengirim;
-      if (!opNama) {
+      saveOpPengirim();
+      if (!state.opPengirim) {
         showToast('Isi Nama Operator Pengirim terlebih dahulu.', 'error');
         document.getElementById('opPengirimInput').focus();
         return;
       }
 
-      const btn = document.getElementById('btnSubmitKirim');
       const asal = document.getElementById('asalInput').value;
       const tujuan = document.getElementById('tujuanInput').value;
       const processOrder = document.getElementById('poInput').value.trim();
       const troliKe = Math.max(1, parseInt(document.getElementById('troliKeInput').value, 10) || 1);
       const totalTroli = Math.max(troliKe, parseInt(document.getElementById('totalTroliInput').value, 10) || troliKe);
 
-      const pendingId = 'PENDING_' + Date.now();
-      const pendingEntry = {
-        id: pendingId,
-        createdAt: Date.now(),
-        waktuKirimRaw: new Date().toISOString(),
-        waktuKirim: 'Baru saja',
+      const ts = Date.now();
+      const id = `TRL-${ts.toString().slice(-6)}`;
+      const recordKey = `rec_${ts}_${Math.random().toString(36).slice(2, 6)}`;
+
+      const record = {
+        id,
+        recordKey,
+        processOrder,
         asal,
         tujuan,
-        processOrder,
         troliKe,
         totalTroli,
-        opPengirim: opNama,
+        opPengirim: state.opPengirim,
+        waktuKirim: nowWibString(),
+        createdAt: ts,
         status: 'Sedang Dikirim',
         opPenerima: '-',
         waktuTerima: '-'
       };
 
-      isMutating = true;
+      const btn = document.getElementById('btnKirim');
       btn.disabled = true;
-      const origText = btn.textContent;
-      btn.textContent = 'Mengirim...';
-      setSyncStatus('busy', 'Mengirim troli...');
+      state.inflightKeys.add(recordKey);
+      setSyncState('busy', 'Menyimpan...');
 
-      state.pending.unshift(pendingEntry);
-      savePending();
+      state.records.unshift(record);
+      saveLocalRecords();
       renderAll();
 
+      document.getElementById('poInput').value = '';
+      if (troliKe < totalTroli) {
+        document.getElementById('troliKeInput').value = troliKe + 1;
+      } else {
+        document.getElementById('troliKeInput').value = 1;
+        document.getElementById('totalTroliInput').value = 1;
+      }
+
       try {
-        const res = await apiPost({
+        if (hasFirebase()) {
+          await fbPutRecord(record);
+        }
+        mirrorToGas({
           action: 'kirim',
+          id,
           asal,
           tujuan,
           processOrder,
           troliKe,
           totalTroli,
-          opPengirim: opNama
+          opPengirim: state.opPengirim
         });
-
-        showToast(res.message || 'Troli berhasil dikirim.', 'success');
-        document.getElementById('poInput').value = '';
-        if (troliKe < totalTroli) {
-          document.getElementById('troliKeInput').value = troliKe + 1;
-        } else {
-          document.getElementById('troliKeInput').value = 1;
-          document.getElementById('totalTroliInput').value = 1;
-        }
-
-        // Brief delay so Apps Script spreadsheet commit is readable on GET
-        setTimeout(() => {
-          isMutating = false;
-          loadData(false);
-        }, 1200);
+        setSyncState('idle', `Live · ${nowWibString()}`);
+        showToast(`Troli ${troliKe}/${totalTroli} (PO ${processOrder}) terkirim.`, 'success');
       } catch (err) {
-        isMutating = false;
-        state.pending = state.pending.filter(p => p.id !== pendingId);
-        savePending();
-        renderAll();
-        showToast(err.message || 'Gagal mengirim troli.', 'error');
+        setSyncState('warn', 'Tersimpan Lokal');
+        showToast('Tersimpan di cache lokal; sinkron ulang otomatis.', 'error');
       } finally {
+        state.inflightKeys.delete(recordKey);
         btn.disabled = false;
-        btn.textContent = origText;
+        renderAll();
       }
     }
 
-    async function confirmArrival(rowIndex, id, btn) {
-      const opPenerima = document.getElementById('opPenerimaInput').value.trim();
-      syncPenerimaFrom(opPenerima);
-      if (!opPenerima) {
+    async function confirmArrival(recordKey, btn) {
+      const recvInput = document.getElementById('opPenerimaInput').value;
+      saveOpPenerima(recvInput);
+      if (!state.opPenerima) {
         showToast('Isi Nama Operator Penerima terlebih dahulu.', 'error');
         document.getElementById('opPenerimaInput').focus();
         return;
       }
 
-      isMutating = true;
+      const target = state.records.find(r => r.recordKey === recordKey);
+      if (!target) return;
+
+      const prev = { ...target };
+      target.status = 'Diterima';
+      target.opPenerima = state.opPenerima;
+      target.waktuTerima = nowWibString();
+
       btn.disabled = true;
-      const prevLabel = btn.textContent;
-      btn.textContent = '...';
-      setSyncStatus('busy', 'Konfirmasi tiba...');
-
-      const target = state.records.find(r => r.rowIndex === rowIndex && r.id === id);
-      const prevSnapshot = target ? { ...target } : null;
-      if (target) {
-        target.status = 'Diterima';
-        target.opPenerima = opPenerima;
-        target.waktuTerima = 'Baru saja';
-        renderAll();
-      }
-
-      try {
-        const res = await apiPost({ action: 'terima', rowIndex, id, opPenerima });
-        showToast(res.message || 'Troli dikonfirmasi diterima.', 'success');
-        setTimeout(() => {
-          isMutating = false;
-          loadData(false);
-        }, 900);
-      } catch (err) {
-        isMutating = false;
-        if (target && prevSnapshot) Object.assign(target, prevSnapshot);
-        renderAll();
-        showToast(err.message || 'Gagal konfirmasi penerimaan.', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prevLabel;
-      }
-    }
-
-    async function deleteRow(rowIndex, id, btn) {
-      if (!confirm(`Hapus riwayat ${id}?`)) return;
-      isMutating = true;
-      btn.disabled = true;
-      setSyncStatus('busy', 'Menghapus...');
-
-      const prevRecords = [...state.records];
-      state.records = state.records.filter(r => !(r.rowIndex === rowIndex && r.id === id));
+      state.inflightKeys.add(recordKey);
+      setSyncState('busy', 'Konfirmasi tiba...');
+      saveLocalRecords();
       renderAll();
 
       try {
-        const res = await apiPost({ action: 'hapus', rowIndex, id });
-        showToast(res.message || 'Riwayat dihapus.', 'success');
-        setTimeout(() => {
-          isMutating = false;
-          loadData(false);
-        }, 900);
+        if (hasFirebase()) {
+          await fbPutRecord(target);
+        }
+        mirrorToGas({
+          action: 'terima',
+          id: target.id,
+          opPenerima: target.opPenerima
+        });
+        setSyncState('idle', `Live · ${nowWibString()}`);
+        showToast(`PO ${target.processOrder} dikonfirmasi diterima.`, 'success');
       } catch (err) {
-        isMutating = false;
-        state.records = prevRecords;
-        renderAll();
-        showToast(err.message || 'Gagal menghapus data.', 'error');
+        Object.assign(target, prev);
+        saveLocalRecords();
+        setSyncState('warn', 'Gagal konfirmasi');
+        showToast('Gagal menyimpan konfirmasi tiba.', 'error');
       } finally {
+        state.inflightKeys.delete(recordKey);
         btn.disabled = false;
+        renderAll();
+      }
+    }
+
+    async function deleteRecord(recordKey, id, btn) {
+      if (!confirm(`Hapus riwayat ${id}?`)) return;
+      const backup = [...state.records];
+      state.records = state.records.filter(r => r.recordKey !== recordKey);
+      state.inflightKeys.add(recordKey);
+      btn.disabled = true;
+      setSyncState('busy', 'Menghapus...');
+      saveLocalRecords();
+      renderAll();
+
+      try {
+        if (hasFirebase()) {
+          await fbDeleteRecord(recordKey);
+        }
+        mirrorToGas({ action: 'hapus', id });
+        setSyncState('idle', `Live · ${nowWibString()}`);
+        showToast(`Riwayat ${id} dihapus.`, 'success');
+      } catch (err) {
+        state.records = backup;
+        saveLocalRecords();
+        setSyncState('warn', 'Gagal hapus');
+        showToast('Gagal menghapus data.', 'error');
+      } finally {
+        state.inflightKeys.delete(recordKey);
+        btn.disabled = false;
+        renderAll();
       }
     }
 
@@ -1641,17 +1470,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadSavedOperators();
-      loadPending();
-      updateRouteBadge();
-      loadCache();
-      loadData(false);
-
-      setInterval(() => {
-        if (!document.hidden && !isMutating) {
-          loadData(false, true);
-        }
-      }, 30000);
+      loadOperators();
+      loadLocalRecords();
+      updateRouteLabel();
+      renderAll();
+      startRealtimeStream();
     });
   </script>
 </body>
