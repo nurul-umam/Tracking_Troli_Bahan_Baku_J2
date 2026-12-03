@@ -3,532 +3,988 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TroliFlow Pro • Tracking Troli Bahan Baku</title>
+  <title>TroliFlow Pro • Material Trolley Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --ink: #0f172a;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --ink: #0b1324;
+      --ink-2: #334155;
       --muted: #64748b;
       --line: #e2e8f0;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --amber-bg: #fef3c7;
+      --line-strong: #cbd5e1;
+
+      --navy: #0b1324;
+      --navy-2: #162238;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-line: #bfdbfe;
+
+      --amber-bg: #fffbeb;
+      --amber-pill: #fef3c7;
       --amber-ink: #92400e;
-      --amber-line: #fcd34d;
-      --emerald-bg: #dcfce7;
-      --emerald-ink: #166534;
-      --danger-bg: #fee2e2;
+      --amber-line: #f59e0b;
+
+      --emerald-bg: #ecfdf5;
+      --emerald-pill: #d1fae5;
+      --emerald-ink: #065f46;
+      --emerald-line: #10b981;
+
+      --danger-bg: #fef2f2;
+      --danger-pill: #fee2e2;
       --danger-ink: #991b1b;
-      --radius: 14px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px -8px rgba(15, 23, 42, 0.08);
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+
+      --shadow-xs: 0 1px 2px rgba(11, 19, 36, 0.04);
+      --shadow-sm: 0 4px 12px -4px rgba(11, 19, 36, 0.06);
+      --shadow-lg: 0 16px 32px -12px rgba(11, 19, 36, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
+    html, body {
+      height: 100%;
     }
 
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Navigation Bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(12px);
-      color: #fff;
+      z-index: 40;
+      background: rgba(11, 19, 36, 0.96);
+      backdrop-filter: blur(14px);
+      color: #ffffff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 11px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-    .brand-badge {
+    .brand-mark {
       width: 38px;
       height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 10px;
+      background: linear-gradient(145deg, #2563eb, #1d4ed8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: grid;
       place-items: center;
-      font-size: 18px;
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
     }
 
-    .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 11.5px; color: #94a3b8; display: flex; align-items: center; gap: 6px; }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-    .sync-dot {
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .env-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 1px;
+    }
+
+    .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: #22c55e;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
       display: inline-block;
+      flex-shrink: 0;
     }
-    .sync-dot.busy { background: #f59e0b; animation: pulse 1s infinite; }
+
+    .status-dot.busy {
+      background: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+      animation: pulse 1.1s infinite;
+    }
+
+    .status-dot.offline {
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+    }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+      50% { opacity: 0.4; }
     }
 
     .toolbar {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex: 1 1 260px;
-      max-width: 420px;
+      flex: 1 1 300px;
+      max-width: 460px;
       justify-content: flex-end;
     }
 
-    .search-box { position: relative; flex: 1; }
-
-    .search-box input {
-      width: 100%;
-      padding: 8px 12px 8px 32px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
+    .search-box {
+      position: relative;
+      flex: 1;
     }
 
-    .search-box input::placeholder { color: #94a3b8; }
-    .search-box input:focus { background: rgba(255, 255, 255, 0.14); border-color: #60a5fa; }
-
-    .search-icon {
+    .search-box svg {
       position: absolute;
-      left: 10px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 12.5px;
-      opacity: 0.75;
+      color: #94a3b8;
       pointer-events: none;
     }
 
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .search-box input::placeholder { color: #94a3b8; }
+    .search-box input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 10px;
-      padding: 8.5px 13px;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8.5px 14px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
+      user-select: none;
     }
 
+    .btn:active:not(:disabled) { transform: translateY(0.5px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.14);
     }
-    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
-    .btn-success { background: #15803d; color: #fff; }
-    .btn-success:hover:not(:disabled) { background: #166534; }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(29, 78, 216, 0.35);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-success {
+      background: #059669;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(5, 150, 105, 0.3);
+    }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink-2);
+      border-color: var(--line-strong);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: #94a3b8;
+    }
+
     .btn-danger-soft {
-      background: var(--danger-bg);
+      background: var(--danger-pill);
       color: var(--danger-ink);
+      border-color: #fecaca;
       padding: 6px 10px;
-      font-size: 12px;
+      font-size: 11.5px;
     }
     .btn-danger-soft:hover:not(:disabled) { background: #fecaca; }
 
+    /* Main Layout */
     .container {
-      max-width: 1160px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 16px 18px 48px;
+      padding: 18px 20px 56px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* Baris Atas: Pilihan Operator di Kiri Atas + Ringkasan KPI */
-    .top-control-row {
+    /* Control Strip: Role Switch + KPI Cards */
+    .control-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .role-switch-top {
+    .segmented-role {
       display: inline-flex;
       background: #e2e8f0;
       padding: 4px;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       gap: 4px;
+      align-self: center;
     }
 
-    .role-btn {
-      padding: 9px 14px;
-      border-radius: 9px;
+    .role-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 8px;
       border: none;
       background: transparent;
       color: #475569;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .role-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .kpi-chip {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 7px 12px;
       font-size: 12.5px;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .card {
+    .role-tab:hover:not(.active) { color: var(--ink); }
+
+    .role-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 10px;
+      flex: 1 1 420px;
+      max-width: 620px;
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; max-width: none; }
+      .segmented-role { width: 100%; }
+      .role-tab { flex: 1; justify-content: center; }
+    }
+
+    .kpi-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-header {
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-xs);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
     }
 
-    .card-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
 
-    /* Bar Nama Operator Tunggal */
-    .operator-bar {
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .kpi-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.transit { background: var(--amber-pill); color: var(--amber-ink); }
+    .kpi-icon.done { background: var(--emerald-pill); color: var(--emerald-ink); }
+    .kpi-icon.total { background: var(--accent-soft); color: var(--accent); }
+
+    /* Operator Context Bar */
+    .operator-banner {
+      background: var(--surface);
+      border: 1px solid var(--accent-line);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-xs);
       display: grid;
       grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 12px;
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .operator-bar { grid-template-columns: 1fr; }
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 860px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
-
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field.span-2 { grid-column: span 2; }
-    @media (max-width: 520px) { .field.span-2 { grid-column: span 1; } }
-
-    label { font-size: 12px; font-weight: 700; color: #334155; }
-
-    input, select {
-      width: 100%;
-      padding: 9.5px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    input:focus, select:focus { background: #fff; border-color: var(--primary); }
-
-    .form-footer {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+      gap: 14px;
     }
 
-    .route-pill {
+    @media (max-width: 720px) {
+      .operator-banner { grid-template-columns: 1fr; }
+    }
+
+    .operator-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      text-align: right;
+    }
+
+    @media (max-width: 720px) {
+      .operator-meta { align-items: flex-start; text-align: left; }
+    }
+
+    .mode-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .transit-grid {
+    .operator-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .route-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Form Controls */
+    .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      align-items: end;
+    }
+
+    .col-3 { grid-column: span 3; }
+    .col-4 { grid-column: span 4; }
+    .col-2 { grid-column: span 2; }
+
+    @media (max-width: 920px) {
+      .col-3, .col-4 { grid-column: span 6; }
+      .col-2 { grid-column: span 3; }
+    }
+
+    @media (max-width: 580px) {
+      .col-3, .col-4, .col-2 { grid-column: span 12; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .swap-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .swap-link:hover { text-decoration: underline; }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    input.mono-input {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 13px;
+    }
+
+    input:hover, select:hover { border-color: #94a3b8; }
+
+    input:focus, select:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .form-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    .transit-card {
-      border: 1px solid var(--amber-line);
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%);
-      border-radius: 13px;
-      padding: 14px;
+    .form-note {
+      font-size: 12px;
+      color: var(--muted);
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 6px;
     }
 
-    .transit-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    /* Transit Cards */
+    .transit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
 
-    .po-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    .transit-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--amber-line);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .transit-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .transit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .po-chip {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 12px;
       font-weight: 700;
-      background: #0f172a;
-      color: #fff;
-      padding: 3.5px 8px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 4px 9px;
       border-radius: 6px;
+      letter-spacing: 0.01em;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 11px;
       font-weight: 700;
-      padding: 3.5px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .badge-transit { background: var(--amber-bg); color: var(--amber-ink); }
-    .badge-done { background: var(--emerald-bg); color: var(--emerald-ink); }
+    .badge-transit {
+      background: var(--amber-pill);
+      color: var(--amber-ink);
+    }
 
-    .route-visual {
+    .badge-transit::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber-line);
+    }
+
+    .badge-done {
+      background: var(--emerald-pill);
+      color: var(--emerald-ink);
+    }
+
+    .badge-done::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--emerald-line);
+    }
+
+    .route-track {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .track-line {
+      position: relative;
+      height: 2px;
+      background: #cbd5e1;
+    }
+
+    .track-line::after {
+      content: "▸";
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-54%);
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+      font-size: 12px;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .spec-k {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .spec-v {
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .transit-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: var(--surface-soft);
-      border: 1px dashed #cbd5e1;
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 12px;
-      font-weight: 700;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
-    .route-line {
-      flex: 1;
-      height: 2px;
-      background: repeating-linear-gradient(90deg, #f59e0b 0, #f59e0b 5px, transparent 5px, transparent 10px);
-    }
-
-    .meta-row {
+    /* Data Table */
+    .table-controls {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .confirm-action-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 12px;
-      color: var(--muted);
     }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 780px;
+    }
 
     th {
-      background: var(--surface-soft);
+      background: var(--surface-2);
       color: #475569;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-align: left;
-      padding: 11px 13px;
-      border-bottom: 1px solid var(--line);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
     }
 
-    td { padding: 11px 13px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #fafbfd; }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-2);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #f8fafc; }
 
     .empty-state {
       text-align: center;
-      padding: 24px 16px;
+      padding: 32px 18px;
       color: var(--muted);
       font-size: 13px;
-      background: var(--surface-soft);
-      border-radius: 12px;
-      border: 1px dashed #cbd5e1;
+      background: var(--surface-2);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-md);
     }
 
+    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 99;
-      max-width: 360px;
-      background: #0f172a;
-      color: #fff;
-      padding: 11px 15px;
-      border-radius: 11px;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      max-width: 380px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-lg);
       display: none;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .toast.show { display: flex; }
-    .toast.error { background: #991b1b; }
-    .toast.success { background: #14532d; }
+    .toast.error { background: #7f1d1d; border-color: rgba(254, 202, 202, 0.25); }
+    .toast.success { background: #064e3b; border-color: rgba(167, 243, 208, 0.25); }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 14px 14px 48px; }
+      .card { padding: 16px; }
+      .toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+    }
   </style>
 </head>
 <body>
+  <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-badge">🛒</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14v-5l-1.5-4.5h-11L5 12v5z"/>
+            <circle cx="7.5" cy="17.5" r="2"/>
+            <circle cx="16.5" cy="17.5" r="2"/>
+            <path d="M3 5h3l1 2.5"/>
+          </svg>
+        </div>
         <div>
-          <div class="brand-title">Tracking Pengiriman Troli</div>
+          <div class="brand-title-row">
+            <span class="brand-title">TroliFlow Pro</span>
+            <span class="env-tag">OPS</span>
+          </div>
           <div class="brand-sub">
-            <span class="sync-dot" id="syncDot"></span>
-            <span id="lastSyncText">Memuat cache...</span>
+            <span class="status-dot" id="syncDot"></span>
+            <span id="lastSyncText">Memuat cache lokal...</span>
           </div>
         </div>
       </div>
 
       <div class="toolbar">
         <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Cari PO, ID, operator..." oninput="renderAll()" />
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari Process Order, ID, operator, rute..."
+            oninput="renderAll()"
+          />
+          <span class="kbd-hint">/</span>
         </div>
-        <button class="btn btn-ghost" id="btnRefresh" onclick="loadData(true)">↻ Sync</button>
+        <button type="button" class="btn btn-ghost" id="btnRefresh" onclick="loadData(true)" title="Sinkronisasi ulang">
+          <svg id="refreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+          <span>Sync</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Pilihan Operator di Kiri Atas + KPI -->
-    <div class="top-control-row">
-      <div class="role-switch-top" role="tablist">
-        <button class="role-btn active" id="tabPengirim" onclick="setRole('pengirim')">
-          📤 Operator Pengirim
+    <!-- Role Switcher & KPI Metrics -->
+    <div class="control-bar">
+      <div class="segmented-role" role="tablist" aria-label="Mode Peran Operator">
+        <button type="button" class="role-tab active" id="tabPengirim" role="tab" aria-selected="true" onclick="setRole('pengirim')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+          </svg>
+          Operator Pengirim
         </button>
-        <button class="role-btn" id="tabPenerima" onclick="setRole('penerima')">
-          📥 Operator Penerima
+        <button type="button" class="role-tab" id="tabPenerima" role="tab" aria-selected="false" onclick="setRole('penerima')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+          </svg>
+          Operator Penerima
         </button>
       </div>
 
-      <div class="kpi-strip">
-        <div class="kpi-chip">🚚 Dikirim: <span id="kpiTransit">0</span></div>
-        <div class="kpi-chip">✅ Diterima: <span id="kpiReceived">0</span></div>
-        <div class="kpi-chip">📦 Total: <span id="kpiTotal">0</span></div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Dalam Perjalanan</div>
+            <div class="kpi-value" id="kpiTransit">0</div>
+          </div>
+          <div class="kpi-icon transit" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 17h14v-5l-1.5-4.5h-11L5 12v5z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Diterima</div>
+            <div class="kpi-value" id="kpiReceived">0</div>
+          </div>
+          <div class="kpi-icon done" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Total Tercatat</div>
+            <div class="kpi-value" id="kpiTotal">0</div>
+          </div>
+          <div class="kpi-icon total" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+            </svg>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Satu Input Nama Operator Aktif (Dipakai Pengirim & Penerima) -->
-    <section class="operator-bar">
+    <!-- Active Operator Context -->
+    <section class="operator-banner" aria-label="Identitas Operator Aktif">
       <div class="field">
         <label for="operatorNameInput">Nama Operator Aktif (Otomatis dipakai Pengirim & Penerima)</label>
         <input
           type="text"
           id="operatorNameInput"
-          placeholder="Ketik nama operator sekali saja..."
+          placeholder="Masukkan nama operator aktif..."
+          autocomplete="name"
           oninput="saveOperatorName()"
         />
       </div>
-      <div id="activeRoleHint" style="font-size: 12px; color: #1e40af; font-weight: 600;">
-        Mode aktif: Pengirim
+      <div class="operator-meta">
+        <span class="mode-chip" id="activeRoleBadge">Mode: Operator Pengirim</span>
+        <span class="operator-sub" id="activeRoleHint">Input keberangkatan troli & pantau pengiriman aktif</span>
       </div>
     </section>
 
-    <!-- Form Kirim Troli (Hanya di Tab Operator Pengirim) -->
+    <!-- Dispatch Form (Operator Pengirim) -->
     <section class="card" id="sectionKirim">
-      <div class="card-header">
+      <div class="card-head">
         <div>
-          <div class="card-title">🚚 Kirim Troli Bahan Baku</div>
-          <div class="card-sub">Catat keberangkatan troli berdasarkan Process Order & urutan batch</div>
+          <div class="card-title">Dispatch Troli Bahan Baku</div>
+          <div class="card-desc">Catat keberangkatan troli berdasarkan Process Order & urutan batch</div>
         </div>
-        <div class="route-pill" id="activeRouteBadge">Jatake 6 → Jatake 2</div>
+        <div class="route-badge" id="activeRouteBadge">Jatake 6 → Jatake 2</div>
       </div>
 
       <form id="formKirim" onsubmit="handleKirimSubmit(event)">
         <div class="form-grid">
-          <div class="field">
-            <label for="asalInput">Lokasi Asal</label>
+          <div class="field col-3">
+            <div class="label-row">
+              <label for="asalInput">Lokasi Asal</label>
+              <button type="button" class="swap-link" onclick="swapLocations()" title="Tukar lokasi asal & tujuan">
+                ⇄ Tukar Rute
+              </button>
+            </div>
             <select id="asalInput" onchange="updateRouteBadge()">
               <option value="Jatake 6" selected>Jatake 6</option>
               <option value="Jatake 2">Jatake 2</option>
             </select>
           </div>
 
-          <div class="field">
+          <div class="field col-3">
             <label for="tujuanInput">Lokasi Tujuan</label>
             <select id="tujuanInput" onchange="updateRouteBadge()">
               <option value="Jatake 2" selected>Jatake 2</option>
@@ -536,62 +992,77 @@
             </select>
           </div>
 
-          <div class="field span-2">
+          <div class="field col-6" style="grid-column: span 6;">
             <label for="poInput">Process Order</label>
-            <input type="text" id="poInput" list="poSuggestions" placeholder="Contoh: 210000086994" required />
+            <input
+              type="text"
+              id="poInput"
+              class="mono-input"
+              list="poSuggestions"
+              placeholder="Contoh: 210000086994"
+              required
+            />
             <datalist id="poSuggestions"></datalist>
           </div>
 
-          <div class="field">
+          <div class="field col-3">
             <label for="troliKeInput">Troli Ke-</label>
-            <input type="number" id="troliKeInput" min="1" value="1" required />
+            <input type="number" id="troliKeInput" class="mono-input" min="1" value="1" required />
           </div>
 
-          <div class="field">
+          <div class="field col-3">
             <label for="totalTroliInput">Dari Total Troli</label>
-            <input type="number" id="totalTroliInput" min="1" value="1" required />
+            <input type="number" id="totalTroliInput" class="mono-input" min="1" value="1" required />
           </div>
         </div>
 
         <div class="form-footer">
-          <span style="font-size: 12px; color: var(--muted);">
-            Waktu kirim tercatat otomatis (WIB) saat klik kirim.
-          </span>
+          <div class="form-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Timestamp keberangkatan (WIB) tercatat otomatis saat pengiriman disimpan.</span>
+          </div>
           <button type="submit" class="btn btn-primary" id="btnSubmitKirim">
-            🚀 Kirim Troli Sekarang
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+            <span>Kirim Troli</span>
           </button>
         </div>
       </form>
     </section>
 
-    <!-- Troli Sedang Dikirim -->
+    <!-- Live Transit Section -->
     <section class="card" id="sectionTransit">
-      <div class="card-header">
+      <div class="card-head">
         <div>
-          <div class="card-title">⚡ Troli Dalam Perjalanan</div>
-          <div class="card-sub" id="transitHelperText">
-            Pantau troli yang sedang dikirim menuju tujuan
+          <div class="card-title">Troli Dalam Perjalanan</div>
+          <div class="card-desc" id="transitHelperText">
+            Pantau troli aktif yang sedang dikirim menuju tujuan
           </div>
         </div>
         <span class="badge badge-transit" id="transitCountBadge">0 Aktif</span>
       </div>
       <div class="transit-grid" id="transitContainer">
-        <div class="empty-state">Tidak ada troli dalam perjalanan.</div>
+        <div class="empty-state">Tidak ada troli yang sedang dikirim saat ini.</div>
       </div>
     </section>
 
-    <!-- Riwayat Pengiriman (Hanya Tampil di Tab Operator Penerima) -->
+    <!-- History Section (Operator Penerima) -->
     <section class="card" id="sectionHistory" style="display: none;">
-      <div class="card-header">
+      <div class="card-head">
         <div>
-          <div class="card-title">📋 Riwayat Pengiriman Troli</div>
-          <div class="card-sub">Hapus hanya aktif untuk data yang sudah berstatus <strong>Diterima</strong></div>
+          <div class="card-title">Riwayat Pengiriman Troli</div>
+          <div class="card-desc">Aksi hapus hanya tersedia untuk entri yang sudah berstatus <strong>Diterima</strong></div>
         </div>
-        <select id="statusFilter" style="width: auto; min-width: 155px;" onchange="renderHistory()">
-          <option value="ALL">Semua Status</option>
-          <option value="Sedang Dikirim">Sedang Dikirim</option>
-          <option value="Diterima">Diterima</option>
-        </select>
+        <div class="table-controls">
+          <select id="statusFilter" style="width: auto; min-width: 165px;" onchange="renderHistory()">
+            <option value="ALL">Semua Status</option>
+            <option value="Sedang Dikirim">Sedang Dikirim</option>
+            <option value="Diterima">Diterima</option>
+          </select>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -601,7 +1072,7 @@
               <th>Waktu Kirim</th>
               <th>Rute</th>
               <th>Process Order</th>
-              <th>Troli</th>
+              <th>Batch Troli</th>
               <th>Op. Pengirim</th>
               <th>Status</th>
               <th>Op. Penerima</th>
@@ -610,14 +1081,14 @@
             </tr>
           </thead>
           <tbody id="historyBody">
-            <tr><td colspan="9" style="text-align:center; padding:22px; color:var(--muted);">Belum ada riwayat.</td></tr>
+            <tr><td colspan="9" style="text-align:center; padding:24px; color:var(--muted);">Belum ada riwayat.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbztkUhcUA-ucpiSN1q6xY2YIQjMRjf0I56Ef-u9XY-OuiA2tp0VwPIehzWDLT2Encpg/exec';
@@ -631,9 +1102,17 @@
       operator: ''
     };
 
-    function setBusy(busy) {
+    let isMutating = false;
+
+    function setSyncStatus(mode, labelText) {
       const dot = document.getElementById('syncDot');
-      if (dot) dot.className = busy ? 'sync-dot busy' : 'sync-dot';
+      const textEl = document.getElementById('lastSyncText');
+      if (dot) {
+        dot.className = 'status-dot' + (mode === 'busy' ? ' busy' : mode === 'offline' ? ' offline' : '');
+      }
+      if (textEl && labelText) {
+        textEl.textContent = labelText;
+      }
     }
 
     function showToast(msg, type = 'info') {
@@ -641,13 +1120,14 @@
       el.textContent = msg;
       el.className = 'toast show ' + type;
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
+      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 3200);
     }
 
     function saveOperatorName() {
       const val = document.getElementById('operatorNameInput').value.trim();
       state.operator = val;
       try { localStorage.setItem(OP_KEY, val); } catch (e) {}
+      if (state.role === 'penerima') renderTransit();
     }
 
     function loadSavedOperator() {
@@ -676,7 +1156,7 @@
         state.records = parsed.records || [];
         state.routes = parsed.routes || [];
         if (parsed.serverTime) {
-          document.getElementById('lastSyncText').textContent = `Cache: ${parsed.serverTime}`;
+          setSyncStatus('idle', `Cache · ${parsed.serverTime}`);
         }
         renderAll();
         return true;
@@ -712,23 +1192,40 @@
       document.getElementById('activeRouteBadge').textContent = `${asal} → ${tujuan}`;
     }
 
+    function swapLocations() {
+      const asalEl = document.getElementById('asalInput');
+      const tujuanEl = document.getElementById('tujuanInput');
+      const temp = asalEl.value;
+      asalEl.value = tujuanEl.value;
+      tujuanEl.value = temp;
+      updateRouteBadge();
+    }
+
     function setRole(role) {
       state.role = role;
       const isPengirim = role === 'pengirim';
 
-      document.getElementById('tabPengirim').classList.toggle('active', isPengirim);
-      document.getElementById('tabPenerima').classList.toggle('active', !isPengirim);
+      const tabPengirim = document.getElementById('tabPengirim');
+      const tabPenerima = document.getElementById('tabPenerima');
+      tabPengirim.classList.toggle('active', isPengirim);
+      tabPenerima.classList.toggle('active', !isPengirim);
+      tabPengirim.setAttribute('aria-selected', String(isPengirim));
+      tabPenerima.setAttribute('aria-selected', String(!isPengirim));
 
       document.getElementById('sectionKirim').style.display = isPengirim ? 'block' : 'none';
       document.getElementById('sectionHistory').style.display = isPengirim ? 'none' : 'block';
 
+      document.getElementById('activeRoleBadge').textContent = isPengirim
+        ? 'Mode: Operator Pengirim'
+        : 'Mode: Operator Penerima';
+
       document.getElementById('activeRoleHint').textContent = isPengirim
-        ? 'Mode aktif: Pengirim (Form Kirim + Live Troli)'
-        : 'Mode aktif: Penerima (Konfirmasi Tiba + Riwayat)';
+        ? 'Input keberangkatan troli & pantau pengiriman aktif'
+        : 'Konfirmasi kedatangan troli & kelola riwayat';
 
       document.getElementById('transitHelperText').textContent = isPengirim
         ? 'Pantau troli aktif yang sedang dikirim menuju tujuan'
-        : 'Klik ✓ Tiba untuk mengonfirmasi kedatangan memakai Nama Operator Aktif di atas';
+        : 'Klik Konfirmasi Tiba untuk mencatat penerimaan menggunakan Nama Operator Aktif';
 
       renderTransit();
       if (!isPengirim) renderHistory();
@@ -738,12 +1235,12 @@
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       if (!q) return state.records;
       return state.records.filter(r =>
-        r.id.toLowerCase().includes(q) ||
-        r.processOrder.toLowerCase().includes(q) ||
-        r.opPengirim.toLowerCase().includes(q) ||
-        r.opPenerima.toLowerCase().includes(q) ||
-        r.asal.toLowerCase().includes(q) ||
-        r.tujuan.toLowerCase().includes(q)
+        (r.id || '').toLowerCase().includes(q) ||
+        (r.processOrder || '').toLowerCase().includes(q) ||
+        (r.opPengirim || '').toLowerCase().includes(q) ||
+        (r.opPenerima || '').toLowerCase().includes(q) ||
+        (r.asal || '').toLowerCase().includes(q) ||
+        (r.tujuan || '').toLowerCase().includes(q)
       );
     }
 
@@ -774,35 +1271,45 @@
       }
 
       const showConfirm = state.role === 'penerima';
+      const activeOp = state.operator || 'Belum diisi';
 
       container.innerHTML = inTransit.map(item => `
         <div class="transit-card">
           <div class="transit-top">
-            <span class="po-code">PO ${escapeHtml(item.processOrder)}</span>
-            <span class="badge badge-transit">● Sedang Dikirim</span>
+            <span class="po-chip">PO ${escapeHtml(item.processOrder)}</span>
+            <span class="badge badge-transit">Sedang Dikirim</span>
           </div>
 
-          <div class="route-visual">
+          <div class="route-track">
             <span>${escapeHtml(item.asal)}</span>
-            <div class="route-line"></div>
+            <div class="track-line"></div>
             <span>${escapeHtml(item.tujuan)}</span>
           </div>
 
-          <div class="meta-row">
-            <span>🛒 Troli <strong>${item.troliKe}</strong> dari <strong>${item.totalTroli}</strong></span>
-            <span>👤 Pengirim: <strong>${escapeHtml(item.opPengirim)}</strong></span>
-          </div>
-
-          <div class="meta-row">
-            <span>🕒 Kirim: ${escapeHtml(item.waktuKirim)}</span>
-            <span>${escapeHtml(item.id)}</span>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-k">Batch Troli</span>
+              <span class="spec-v mono">Troli ${escapeHtml(item.troliKe)} / ${escapeHtml(item.totalTroli)}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">Operator Pengirim</span>
+              <span class="spec-v">${escapeHtml(item.opPengirim)}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">Waktu Kirim</span>
+              <span class="spec-v mono">${escapeHtml(item.waktuKirim)}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">Tracking ID</span>
+              <span class="spec-v mono">${escapeHtml(item.id)}</span>
+            </div>
           </div>
 
           ${showConfirm ? `
-            <div class="confirm-action-row">
-              <span>Penerima: <strong>${escapeHtml(state.operator || '(Belum diisi)')}</strong></span>
+            <div class="transit-foot">
+              <span>Penerima: <strong style="color:var(--ink);">${escapeHtml(activeOp)}</strong></span>
               <button type="button" class="btn btn-success" onclick="confirmArrival(${item.rowIndex}, '${escapeJs(item.id)}', this)">
-                ✓ Tiba
+                Konfirmasi Tiba
               </button>
             </div>
           ` : ''}
@@ -820,30 +1327,30 @@
       });
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:22px; color:var(--muted);">Belum ada data riwayat.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--muted);">Belum ada data riwayat yang sesuai.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = rows.map(r => {
         const isDone = r.status === 'Diterima';
         const statusBadge = isDone
-          ? `<span class="badge badge-done">✓ Diterima</span>`
-          : `<span class="badge badge-transit">● Sedang Dikirim</span>`;
+          ? `<span class="badge badge-done">Diterima</span>`
+          : `<span class="badge badge-transit">Sedang Dikirim</span>`;
 
         const actionBtn = isDone
           ? `<button type="button" class="btn btn-danger-soft" onclick="deleteRow(${r.rowIndex}, '${escapeJs(r.id)}', this)">Hapus</button>`
-          : `<span style="font-size:11.5px; color:var(--muted);">Terkunci</span>`;
+          : `<span style="font-size:11.5px; color:var(--muted); font-weight:600;">Terkunci</span>`;
 
         return `
           <tr>
-            <td>${escapeHtml(r.waktuKirim)}</td>
+            <td class="mono">${escapeHtml(r.waktuKirim)}</td>
             <td><strong>${escapeHtml(r.asal)}</strong> → <strong>${escapeHtml(r.tujuan)}</strong></td>
-            <td><span class="po-code">${escapeHtml(r.processOrder)}</span></td>
-            <td><strong>${r.troliKe}</strong> / ${r.totalTroli}</td>
-            <td>${escapeHtml(r.opPengirim)}</td>
+            <td><span class="po-chip">${escapeHtml(r.processOrder)}</span></td>
+            <td class="mono"><strong>${escapeHtml(r.troliKe)}</strong> / ${escapeHtml(r.totalTroli)}</td>
+            <td><strong>${escapeHtml(r.opPengirim)}</strong></td>
             <td>${statusBadge}</td>
             <td>${escapeHtml(r.opPenerima)}</td>
-            <td>${escapeHtml(r.waktuTerima)}</td>
+            <td class="mono">${escapeHtml(r.waktuTerima)}</td>
             <td>${actionBtn}</td>
           </tr>
         `;
@@ -857,24 +1364,27 @@
       renderPOSuggestions();
     }
 
-    async function loadData(showNotify = false) {
+    async function loadData(showNotify = false, silent = false) {
+      if (silent && isMutating) return;
       const btn = document.getElementById('btnRefresh');
-      if (btn) btn.disabled = true;
-      setBusy(true);
+      if (btn && !silent) btn.disabled = true;
+      if (!silent) setSyncStatus('busy', 'Menyinkronkan...');
 
       try {
         const res = await apiGet('dashboard');
         state.records = res.records || [];
         state.routes = res.routes || [];
         saveCache(res);
-        document.getElementById('lastSyncText').textContent = `Live: ${res.serverTime || '-'}`;
+        setSyncStatus('idle', `Live · ${res.serverTime || '-'}`);
         renderAll();
-        if (showNotify) showToast('Data tersinkronisasi.', 'info');
+        if (showNotify) showToast('Data tersinkronisasi dengan server.', 'info');
       } catch (err) {
-        showToast(err.message || 'Gagal sinkronisasi data.', 'error');
+        if (!silent) {
+          setSyncStatus('offline', 'Gagal sinkronisasi');
+          showToast(err.message || 'Gagal sinkronisasi data.', 'error');
+        }
       } finally {
-        setBusy(false);
-        if (btn) btn.disabled = false;
+        if (btn && !silent) btn.disabled = false;
       }
     }
 
@@ -882,7 +1392,7 @@
       e.preventDefault();
       const opNama = document.getElementById('operatorNameInput').value.trim();
       if (!opNama) {
-        showToast('Isi Nama Operator Aktif di kolom atas terlebih dahulu.', 'error');
+        showToast('Isi Nama Operator Aktif terlebih dahulu.', 'error');
         document.getElementById('operatorNameInput').focus();
         return;
       }
@@ -905,11 +1415,12 @@
         opPengirim: opNama
       };
 
+      isMutating = true;
       btn.disabled = true;
-      btn.textContent = 'Mengirim...';
-      setBusy(true);
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<span>Mengirim...</span>';
+      setSyncStatus('busy', 'Mengirim data...');
 
-      // Optimistic update agar langsung muncul cepat
       const tempItem = {
         rowIndex: (state.records.length ? Math.max(...state.records.map(x => x.rowIndex || 1)) + 1 : 2),
         id: 'PENDING',
@@ -943,26 +1454,27 @@
         showToast(err.message || 'Gagal mengirim troli.', 'error');
         await loadData(false);
       } finally {
-        setBusy(false);
+        isMutating = false;
         btn.disabled = false;
-        btn.textContent = '🚀 Kirim Troli Sekarang';
+        btn.innerHTML = origHtml;
       }
     }
 
     async function confirmArrival(rowIndex, id, btn) {
       const opPenerima = document.getElementById('operatorNameInput').value.trim();
       if (!opPenerima) {
-        showToast('Isi Nama Operator Aktif di kolom atas terlebih dahulu.', 'error');
+        showToast('Isi Nama Operator Aktif terlebih dahulu.', 'error');
         document.getElementById('operatorNameInput').focus();
         return;
       }
       saveOperatorName();
 
+      isMutating = true;
       btn.disabled = true;
-      btn.textContent = '...';
-      setBusy(true);
+      const prevText = btn.textContent;
+      btn.textContent = 'Memproses...';
+      setSyncStatus('busy', 'Konfirmasi tiba...');
 
-      // Optimistic update
       const target = state.records.find(r => r.rowIndex === rowIndex && r.id === id);
       if (target) {
         target.status = 'Diterima';
@@ -979,16 +1491,17 @@
         showToast(err.message || 'Gagal konfirmasi penerimaan.', 'error');
         await loadData(false);
       } finally {
-        setBusy(false);
+        isMutating = false;
         btn.disabled = false;
-        btn.textContent = '✓ Tiba';
+        btn.textContent = prevText;
       }
     }
 
     async function deleteRow(rowIndex, id, btn) {
       if (!confirm(`Hapus riwayat ${id}?`)) return;
+      isMutating = true;
       btn.disabled = true;
-      setBusy(true);
+      setSyncStatus('busy', 'Menghapus...');
 
       const prevRecords = [...state.records];
       state.records = state.records.filter(r => !(r.rowIndex === rowIndex && r.id === id));
@@ -1003,7 +1516,7 @@
         renderAll();
         showToast(err.message || 'Gagal menghapus data.', 'error');
       } finally {
-        setBusy(false);
+        isMutating = false;
         btn.disabled = false;
       }
     }
@@ -1018,11 +1531,24 @@
       return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedOperator();
       updateRouteBadge();
       loadCache();
       loadData(false);
+
+      setInterval(() => {
+        if (!document.hidden && !isMutating) {
+          loadData(false, true);
+        }
+      }, 30000);
     });
   </script>
 </body>
