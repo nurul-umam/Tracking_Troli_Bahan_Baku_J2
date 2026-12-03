@@ -115,7 +115,7 @@
       place-items: center;
     }
 
-    .live-badge {
+    .local-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -133,13 +133,6 @@
       height: 7px;
       border-radius: 999px;
       background: var(--emerald-line);
-    }
-    .dot.busy { background: #f59e0b; animation: blink 1s infinite; }
-    .dot.warn { background: #ef4444; }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
     }
 
     .topbar-right {
@@ -495,6 +488,13 @@
       color: var(--ink);
     }
 
+    .history-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     /* Card Nama Operator Lebih Kecil */
     .op-card {
       border: 1px solid var(--blue-tint);
@@ -790,9 +790,9 @@
           </svg>
         </span>
       </div>
-      <span class="live-badge">
-        <span class="dot" id="syncDot"></span>
-        <span id="lastSyncText">Realtime Sync</span>
+      <span class="local-badge">
+        <span class="dot"></span>
+        <span>Penyimpanan Perangkat</span>
       </span>
     </div>
 
@@ -887,7 +887,7 @@
         <div class="benefits-title">Manfaat Penggunaan LogiTrack</div>
         <div class="benefits-grid">
           <div class="benefit-item">
-            <div class="benefit-head">Pantauan Troli Real-Time</div>
+            <div class="benefit-head">Pantauan Troli Cepat</div>
             <p class="benefit-desc">Mengetahui posisi dan status setiap troli per Process Order secara langsung.</p>
           </div>
           <div class="benefit-item">
@@ -1017,11 +1017,16 @@
     <section class="panel" id="sectionHistory" style="display: none;">
       <div class="panel-head">
         <div class="panel-title">Riwayat Pengiriman</div>
-        <select id="filterStatus" style="width: auto; min-width: 145px;" onchange="renderHistory()">
-          <option value="ALL">Semua Status</option>
-          <option value="Sedang Dikirim">Sedang Dikirim</option>
-          <option value="Diterima">Diterima</option>
-        </select>
+        <div class="history-actions">
+          <select id="filterStatus" style="width: auto; min-width: 145px;" onchange="renderHistory()">
+            <option value="ALL">Semua Status</option>
+            <option value="Sedang Dikirim">Sedang Dikirim</option>
+            <option value="Diterima">Diterima</option>
+          </select>
+          <button type="button" class="btn btn-outline" style="padding: 7px 11px; font-size: 11.5px;" onclick="openClearReceivedModal()">
+            Bersihkan Diterima
+          </button>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -1068,48 +1073,24 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const FIREBASE_DB_URL = 'https://tracking-troli-bahan-baku-default-rtdb.asia-southeast1.firebasedatabase.app';
-    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbztkUhcUA-ucpiSN1q6xY2YIQjMRjf0I56Ef-u9XY-OuiA2tp0VwPIehzWDLT2Encpg/exec';
-
-    const STORE_KEY = 'troliflow_v5_records';
-    const OP_KIRIM_KEY = 'troliflow_v5_op_kirim';
-    const OP_TERIMA_KEY = 'troliflow_v5_op_terima';
+    const STORE_KEY = 'troliflow_local_records_v1';
+    const OP_KIRIM_KEY = 'troliflow_local_op_kirim_v1';
+    const OP_TERIMA_KEY = 'troliflow_local_op_terima_v1';
 
     let state = {
       page: 'home',
       opKirim: '',
       opTerima: '',
       records: [],
-      inflightKeys: new Set(),
       pendingModal: null
     };
-
-    let eventSource = null;
-    let pollTimer = null;
-
-    function hasFirebase() {
-      return /^https:\/\/.+/i.test(FIREBASE_DB_URL.trim());
-    }
-
-    function getFirebaseUrl(path = '') {
-      const base = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
-      const cleanPath = path.replace(/^\/+/, '');
-      return cleanPath ? `${base}/${cleanPath}.json` : `${base}/troliflow/records.json`;
-    }
-
-    function setSyncState(mode, text) {
-      const dot = document.getElementById('syncDot');
-      const lbl = document.getElementById('lastSyncText');
-      if (dot) dot.className = 'dot' + (mode === 'busy' ? ' busy' : mode === 'warn' ? ' warn' : '');
-      if (lbl && text) lbl.textContent = text;
-    }
 
     function showToast(msg, type = 'info') {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.className = 'toast show ' + type;
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 2800);
+      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 2600);
     }
 
     function nowWibString() {
@@ -1124,14 +1105,17 @@
       }
     }
 
-    function saveLocalRecords() {
+    function saveRecords() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state.records)); } catch (e) {}
     }
 
-    function loadLocalRecords() {
+    function loadRecords() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        if (raw) state.records = JSON.parse(raw) || [];
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.records = parsed;
+        }
       } catch (e) {
         state.records = [];
       }
@@ -1265,135 +1249,47 @@
       document.getElementById('actionModal').classList.add('open');
     }
 
+    function openClearReceivedModal() {
+      const doneCount = state.records.filter(r => r.status === 'Diterima').length;
+      if (!doneCount) {
+        showToast('Tidak ada data berstatus Diterima untuk dibersihkan.', 'info');
+        return;
+      }
+
+      state.pendingModal = { type: 'clearReceived', count: doneCount };
+
+      const icon = document.getElementById('modalIcon');
+      icon.className = 'modal-icon delete';
+      icon.textContent = '✕';
+
+      document.getElementById('modalTitle').textContent = 'Bersihkan Data Diterima';
+      document.getElementById('modalDesc').textContent = 'Seluruh troli yang sudah berstatus Diterima akan dihapus dari riwayat perangkat ini.';
+      document.getElementById('modalDetail').innerHTML =
+        `Jumlah data diterima yang akan dihapus: <strong>${doneCount}</strong> data`;
+
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.className = 'btn btn-danger';
+      confirmBtn.textContent = 'Ya, Bersihkan';
+
+      document.getElementById('actionModal').classList.add('open');
+    }
+
     function closeActionModal() {
       state.pendingModal = null;
       document.getElementById('actionModal').classList.remove('open');
     }
 
-    async function executeModalAction() {
+    function executeModalAction() {
       const current = state.pendingModal;
       closeActionModal();
       if (!current) return;
 
       if (current.type === 'arrive') {
-        await confirmArrival(current.recordKey);
+        confirmArrival(current.recordKey);
       } else if (current.type === 'delete') {
-        await deleteRecord(current.recordKey, current.id);
-      }
-    }
-
-    function normalizeFirebaseRecords(rawObj) {
-      if (!rawObj || typeof rawObj !== 'object') return [];
-      return Object.entries(rawObj)
-        .map(([key, val]) => ({
-          id: (val && val.id) || key,
-          recordKey: key,
-          processOrder: String((val && val.processOrder) || ''),
-          asal: String((val && val.asal) || ''),
-          tujuan: String((val && val.tujuan) || ''),
-          troliKe: Number((val && val.troliKe) || 1),
-          totalTroli: Number((val && val.totalTroli) || 1),
-          opPengirim: String((val && val.opPengirim) || '-'),
-          waktuKirim: String((val && val.waktuKirim) || '-'),
-          createdAt: Number((val && val.createdAt) || 0),
-          status: String((val && val.status) || 'Sedang Dikirim'),
-          opPenerima: String((val && val.opPenerima) || '-'),
-          waktuTerima: String((val && val.waktuTerima) || '-')
-        }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    }
-
-    async function fbPutRecord(record) {
-      const url = getFirebaseUrl(`troliflow/records/${encodeURIComponent(record.recordKey)}`);
-      const res = await fetch(url, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(record)
-      });
-      if (!res.ok) throw new Error(`Firebase HTTP ${res.status}`);
-      return res.json();
-    }
-
-    async function fbDeleteRecord(recordKey) {
-      const url = getFirebaseUrl(`troliflow/records/${encodeURIComponent(recordKey)}`);
-      const res = await fetch(url, { method: 'DELETE' });
-      if (!res.ok) throw new Error(`Firebase HTTP ${res.status}`);
-      return res.json();
-    }
-
-    async function fbFetchAll() {
-      const url = getFirebaseUrl('troliflow/records');
-      const res = await fetch(`${url}?_t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`Firebase HTTP ${res.status}`);
-      const json = await res.json();
-      return normalizeFirebaseRecords(json);
-    }
-
-    function mirrorToGas(payload) {
-      if (!GAS_API_URL) return;
-      fetch(GAS_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).catch(() => {});
-    }
-
-    function startRealtimeStream() {
-      if (!hasFirebase()) {
-        setSyncState('idle', 'Realtime Sync');
-        return;
-      }
-
-      syncNow(false, true);
-
-      try {
-        if (eventSource) eventSource.close();
-        const streamUrl = `${getFirebaseUrl('troliflow/records')}?accept=text/event-stream`;
-        eventSource = new EventSource(streamUrl);
-        eventSource.addEventListener('put', () => {
-          if (state.inflightKeys.size === 0) syncNow(false, true);
-        });
-        eventSource.addEventListener('patch', () => {
-          if (state.inflightKeys.size === 0) syncNow(false, true);
-        });
-        eventSource.onerror = () => {
-          setSyncState('warn', 'Reconnecting...');
-        };
-      } catch (e) {}
-
-      clearInterval(pollTimer);
-      pollTimer = setInterval(() => {
-        if (!document.hidden && state.inflightKeys.size === 0) {
-          syncNow(false, true);
-        }
-      }, 12000);
-    }
-
-    async function syncNow(notify = false, silent = false) {
-      if (!hasFirebase()) {
-        renderAll();
-        if (notify) showToast('Data tersinkronisasi.', 'info');
-        return;
-      }
-
-      if (!silent) setSyncState('busy', 'Realtime Sync');
-      try {
-        const remote = await fbFetchAll();
-        const activeInflight = state.records.filter(r => state.inflightKeys.has(r.recordKey));
-        const mergedMap = new Map();
-        remote.forEach(r => mergedMap.set(r.recordKey, r));
-        activeInflight.forEach(r => mergedMap.set(r.recordKey, r));
-
-        state.records = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        saveLocalRecords();
-        setSyncState('idle', 'Realtime Sync');
-        renderAll();
-        if (notify) showToast('Data diperbarui.', 'info');
-      } catch (err) {
-        if (!silent) {
-          setSyncState('warn', 'Mode Cache');
-          showToast('Menggunakan data cache lokal.', 'error');
-        }
+        deleteRecord(current.recordKey, current.id);
+      } else if (current.type === 'clearReceived') {
+        clearReceivedRecords();
       }
     }
 
@@ -1442,17 +1338,11 @@
       }
 
       tbody.innerHTML = rows.map(item => {
-        const isSaving = state.inflightKeys.has(item.recordKey);
-        const statusCell = isSaving
-          ? `<span class="badge badge-sync">Menyimpan...</span>`
-          : `<span class="badge badge-transit">Sedang Dikirim</span>`;
-
         const confirmCell = showConfirm
           ? `<td>
                <button
                  type="button"
                  class="btn btn-success"
-                 ${isSaving ? 'disabled' : ''}
                  onclick="openConfirmArrivalModal('${escapeJs(item.recordKey)}')"
                >✓ Tiba</button>
              </td>`
@@ -1466,7 +1356,7 @@
             <td class="mono"><strong>${escapeHtml(item.troliKe)}</strong> / ${escapeHtml(item.totalTroli)}</td>
             <td>${escapeHtml(item.opPengirim)}</td>
             <td class="mono">${escapeHtml(item.waktuKirim)}</td>
-            <td>${statusCell}</td>
+            <td><span class="badge badge-transit">Sedang Dikirim</span></td>
             ${confirmCell}
           </tr>
         `;
@@ -1486,12 +1376,11 @@
 
       tbody.innerHTML = rows.map(r => {
         const isDone = r.status === 'Diterima';
-        const isSaving = state.inflightKeys.has(r.recordKey);
         const badge = isDone
           ? `<span class="badge badge-done">✓ Diterima</span>`
           : `<span class="badge badge-transit">Sedang Dikirim</span>`;
 
-        const action = (isDone && !isSaving)
+        const action = isDone
           ? `<button type="button" class="btn btn-danger-soft" onclick="openDeleteModal('${escapeJs(r.recordKey)}', '${escapeJs(r.id)}')">Hapus</button>`
           : `<span style="font-size:11px; color:var(--muted); font-weight:600;">Terkunci</span>`;
 
@@ -1518,7 +1407,7 @@
       renderPOList();
     }
 
-    async function handleKirimSubmit(e) {
+    function handleKirimSubmit(e) {
       e.preventDefault();
       saveOpKirim();
       if (!state.opKirim) {
@@ -1553,13 +1442,8 @@
         waktuTerima: '-'
       };
 
-      const btn = document.getElementById('btnKirim');
-      btn.disabled = true;
-      state.inflightKeys.add(recordKey);
-      setSyncState('busy', 'Realtime Sync');
-
       state.records.unshift(record);
-      saveLocalRecords();
+      saveRecords();
       renderAll();
 
       document.getElementById('poInput').value = '';
@@ -1570,33 +1454,10 @@
         document.getElementById('totalTroliInput').value = 1;
       }
 
-      try {
-        if (hasFirebase()) {
-          await fbPutRecord(record);
-        }
-        mirrorToGas({
-          action: 'kirim',
-          id,
-          asal,
-          tujuan,
-          processOrder,
-          troliKe,
-          totalTroli,
-          opPengirim: state.opKirim
-        });
-        setSyncState('idle', 'Realtime Sync');
-        showToast(`Troli ${troliKe}/${totalTroli} dikirim.`, 'success');
-      } catch (err) {
-        setSyncState('warn', 'Mode Cache');
-        showToast('Tersimpan di cache lokal.', 'error');
-      } finally {
-        state.inflightKeys.delete(recordKey);
-        btn.disabled = false;
-        renderAll();
-      }
+      showToast(`Troli ${troliKe}/${totalTroli} dikirim.`, 'success');
     }
 
-    async function confirmArrival(recordKey) {
+    function confirmArrival(recordKey) {
       saveOpTerima();
       if (!state.opTerima) {
         showToast('Isi Nama Operator Penerima terlebih dahulu.', 'error');
@@ -1607,62 +1468,29 @@
       const target = state.records.find(r => r.recordKey === recordKey);
       if (!target) return;
 
-      const prev = { ...target };
       target.status = 'Diterima';
       target.opPenerima = state.opTerima;
       target.waktuTerima = nowWibString();
 
-      state.inflightKeys.add(recordKey);
-      setSyncState('busy', 'Realtime Sync');
-      saveLocalRecords();
+      saveRecords();
       renderAll();
-
-      try {
-        if (hasFirebase()) {
-          await fbPutRecord(target);
-        }
-        mirrorToGas({
-          action: 'terima',
-          id: target.id,
-          opPenerima: target.opPenerima
-        });
-        setSyncState('idle', 'Realtime Sync');
-        showToast(`Troli PO ${target.processOrder} diterima.`, 'success');
-      } catch (err) {
-        Object.assign(target, prev);
-        saveLocalRecords();
-        setSyncState('warn', 'Mode Cache');
-        showToast('Gagal konfirmasi tiba.', 'error');
-      } finally {
-        state.inflightKeys.delete(recordKey);
-        renderAll();
-      }
+      showToast(`Troli PO ${target.processOrder} diterima.`, 'success');
     }
 
-    async function deleteRecord(recordKey, id) {
-      const backup = [...state.records];
+    function deleteRecord(recordKey, id) {
       state.records = state.records.filter(r => r.recordKey !== recordKey);
-      state.inflightKeys.add(recordKey);
-      setSyncState('busy', 'Realtime Sync');
-      saveLocalRecords();
+      saveRecords();
       renderAll();
+      showToast(`Riwayat ${id} dihapus.`, 'success');
+    }
 
-      try {
-        if (hasFirebase()) {
-          await fbDeleteRecord(recordKey);
-        }
-        mirrorToGas({ action: 'hapus', id });
-        setSyncState('idle', 'Realtime Sync');
-        showToast(`Riwayat ${id} dihapus.`, 'success');
-      } catch (err) {
-        state.records = backup;
-        saveLocalRecords();
-        setSyncState('warn', 'Mode Cache');
-        showToast('Gagal menghapus data.', 'error');
-      } finally {
-        state.inflightKeys.delete(recordKey);
-        renderAll();
-      }
+    function clearReceivedRecords() {
+      const before = state.records.length;
+      state.records = state.records.filter(r => r.status !== 'Diterima');
+      const removed = before - state.records.length;
+      saveRecords();
+      renderAll();
+      showToast(`${removed} riwayat diterima dibersihkan.`, 'success');
     }
 
     function escapeHtml(str) {
@@ -1677,10 +1505,9 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadOperators();
-      loadLocalRecords();
+      loadRecords();
       updateRouteBadge();
       renderAll();
-      startRealtimeStream();
     });
   </script>
 </body>
