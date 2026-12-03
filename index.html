@@ -126,7 +126,7 @@
       align-items: center;
       gap: 8px;
       flex: 1 1 240px;
-      max-width: 440px;
+      max-width: 380px;
     }
 
     .search-box {
@@ -400,26 +400,26 @@
       color: var(--emerald);
     }
 
-    /* Manfaat LogiTrack di Bawah 2 Card */
+    /* Manfaat LogiTrack Lebih Ringkas & Kecil */
     .benefits-box {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
       box-shadow: var(--shadow-xs);
     }
 
     .benefits-title {
-      font-size: 15px;
+      font-size: 12.5px;
       font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 12px;
+      color: var(--ink-2);
+      margin-bottom: 8px;
     }
 
     .benefits-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 8px;
     }
 
     @media (max-width: 820px) {
@@ -429,20 +429,21 @@
     .benefit-item {
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
     }
 
     .benefit-head {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .benefit-desc {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
+      line-height: 1.35;
     }
 
     .panel {
@@ -470,13 +471,24 @@
       color: var(--ink);
     }
 
+    /* Card Nama Operator Lebih Kecil */
     .op-card {
       border: 1px solid var(--blue-tint);
       background: var(--blue-soft);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      max-width: 460px;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      max-width: 280px;
+    }
+
+    .op-card label {
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+
+    .op-card input {
+      padding: 6.5px 9px;
+      font-size: 12px;
     }
 
     label {
@@ -663,7 +675,7 @@
       <span class="brand-title">LogiTrack</span>
       <span class="live-badge">
         <span class="dot" id="syncDot"></span>
-        <span id="lastSyncText">Real-Time Ready</span>
+        <span id="lastSyncText">Realtime Sync</span>
       </span>
     </div>
 
@@ -674,7 +686,6 @@
         </svg>
         <input type="text" id="searchInput" placeholder="Cari PO, ID, operator..." oninput="renderAll()" />
       </div>
-      <button type="button" class="btn btn-outline" id="btnRefresh" onclick="syncNow(true)">↻ Sync</button>
     </div>
   </header>
 
@@ -756,19 +767,19 @@
       </section>
 
       <section class="benefits-box">
-        <h3 class="benefits-title">Manfaat Penggunaan LogiTrack</h3>
+        <div class="benefits-title">Manfaat LogiTrack untuk Operasional Produksi</div>
         <div class="benefits-grid">
           <div class="benefit-item">
-            <div class="benefit-head">Pantauan Troli Real-Time</div>
-            <p class="benefit-desc">Mengetahui posisi dan status setiap troli per Process Order secara langsung.</p>
+            <div class="benefit-head">Peningkatan Produktivitas</div>
+            <p class="benefit-desc">Mempercepat alur kirim-terima troli antar area agar antrean proses produksi lebih lancar.</p>
           </div>
           <div class="benefit-item">
-            <div class="benefit-head">Serah Terima Jelas</div>
-            <p class="benefit-desc">Mencatat operator pengirim, operator penerima, serta waktu kirim dan tiba.</p>
+            <div class="benefit-head">Kelancaran Suplai Material</div>
+            <p class="benefit-desc">Memastikan pasokan troli per Process Order terpantau tanpa hambatan jadwal kerja.</p>
           </div>
           <div class="benefit-item">
-            <div class="benefit-head">Cepat & Mudah di HP</div>
-            <p class="benefit-desc">Alur terpisah per peran dengan tampilan ringkas tanpa memakan ruang layar.</p>
+            <div class="benefit-head">Akurasi Serah Terima</div>
+            <p class="benefit-desc">Mencatat operator dan waktu kirim-tiba secara rapi untuk evaluasi operasional harian.</p>
           </div>
         </div>
       </section>
@@ -786,7 +797,7 @@
         <input
           type="text"
           id="opKirimInput"
-          placeholder="Nama operator pengirim..."
+          placeholder="Nama operator..."
           oninput="saveOpKirim()"
         />
       </div>
@@ -847,7 +858,7 @@
         <input
           type="text"
           id="opTerimaInput"
-          placeholder="Nama operator penerima..."
+          placeholder="Nama operator..."
           oninput="saveOpTerima()"
         />
       </div>
@@ -1122,7 +1133,7 @@
 
     function startRealtimeStream() {
       if (!hasFirebase()) {
-        setSyncState('idle', 'Lokal + Real-Time Ready');
+        setSyncState('idle', 'Realtime Sync');
         return;
       }
 
@@ -1158,7 +1169,7 @@
         return;
       }
 
-      if (!silent) setSyncState('busy', 'Sinkronisasi...');
+      if (!silent) setSyncState('busy', 'Realtime Sync');
       try {
         const remote = await fbFetchAll();
         const activeInflight = state.records.filter(r => state.inflightKeys.has(r.recordKey));
@@ -1168,7 +1179,7 @@
 
         state.records = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         saveLocalRecords();
-        setSyncState('idle', `Live · ${nowWibString()}`);
+        setSyncState('idle', 'Realtime Sync');
         renderAll();
         if (notify) showToast('Data diperbarui.', 'info');
       } catch (err) {
@@ -1338,7 +1349,7 @@
       const btn = document.getElementById('btnKirim');
       btn.disabled = true;
       state.inflightKeys.add(recordKey);
-      setSyncState('busy', 'Menyimpan...');
+      setSyncState('busy', 'Realtime Sync');
 
       state.records.unshift(record);
       saveLocalRecords();
@@ -1366,10 +1377,10 @@
           totalTroli,
           opPengirim: state.opKirim
         });
-        setSyncState('idle', `Live · ${nowWibString()}`);
+        setSyncState('idle', 'Realtime Sync');
         showToast(`Troli ${troliKe}/${totalTroli} dikirim.`, 'success');
       } catch (err) {
-        setSyncState('warn', 'Cache Lokal');
+        setSyncState('warn', 'Mode Cache');
         showToast('Tersimpan di cache lokal.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
@@ -1396,7 +1407,7 @@
 
       btn.disabled = true;
       state.inflightKeys.add(recordKey);
-      setSyncState('busy', 'Konfirmasi...');
+      setSyncState('busy', 'Realtime Sync');
       saveLocalRecords();
       renderAll();
 
@@ -1409,12 +1420,12 @@
           id: target.id,
           opPenerima: target.opPenerima
         });
-        setSyncState('idle', `Live · ${nowWibString()}`);
+        setSyncState('idle', 'Realtime Sync');
         showToast(`Troli PO ${target.processOrder} diterima.`, 'success');
       } catch (err) {
         Object.assign(target, prev);
         saveLocalRecords();
-        setSyncState('warn', 'Gagal simpan');
+        setSyncState('warn', 'Mode Cache');
         showToast('Gagal konfirmasi tiba.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
@@ -1429,7 +1440,7 @@
       state.records = state.records.filter(r => r.recordKey !== recordKey);
       state.inflightKeys.add(recordKey);
       btn.disabled = true;
-      setSyncState('busy', 'Menghapus...');
+      setSyncState('busy', 'Realtime Sync');
       saveLocalRecords();
       renderAll();
 
@@ -1438,12 +1449,12 @@
           await fbDeleteRecord(recordKey);
         }
         mirrorToGas({ action: 'hapus', id });
-        setSyncState('idle', `Live · ${nowWibString()}`);
+        setSyncState('idle', 'Realtime Sync');
         showToast(`Riwayat ${id} dihapus.`, 'success');
       } catch (err) {
         state.records = backup;
         saveLocalRecords();
-        setSyncState('warn', 'Gagal hapus');
+        setSyncState('warn', 'Mode Cache');
         showToast('Gagal menghapus data.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
