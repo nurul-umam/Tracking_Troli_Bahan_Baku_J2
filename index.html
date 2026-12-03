@@ -24,6 +24,7 @@
       --blue-tint: #dbeafe;
 
       --emerald: #059669;
+      --emerald-hover: #047857;
       --emerald-soft: #ecfdf5;
       --emerald-tint: #a7f3d0;
 
@@ -34,6 +35,8 @@
       --emerald-ink: #065f46;
       --emerald-line: #10b981;
 
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
       --danger-pill: #fee2e2;
       --danger-ink: #991b1b;
 
@@ -44,6 +47,7 @@
 
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-sm: 0 8px 20px -8px rgba(15, 23, 42, 0.08);
+      --shadow-modal: 0 20px 45px -12px rgba(15, 23, 42, 0.25);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -88,10 +92,27 @@
       flex-wrap: wrap;
     }
 
+    .brand-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
     .brand-title {
       font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-tint);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
     }
 
     .live-badge {
@@ -418,11 +439,14 @@
 
     .benefits-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 960px) {
+      .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
       .benefits-grid { grid-template-columns: 1fr; }
     }
 
@@ -579,8 +603,10 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
-    .btn-success { background: #059669; color: #fff; padding: 6px 10px; font-size: 11.5px; }
-    .btn-success:hover:not(:disabled) { background: #047857; }
+    .btn-success { background: var(--emerald); color: #fff; padding: 6px 10px; font-size: 11.5px; }
+    .btn-success:hover:not(:disabled) { background: var(--emerald-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-hover); }
     .btn-outline { background: var(--surface); color: var(--ink-2); border-color: var(--line-strong); }
     .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
     .btn-danger-soft { background: var(--danger-pill); color: var(--danger-ink); padding: 5px 9px; font-size: 11.5px; }
@@ -647,6 +673,90 @@
       white-space: normal;
     }
 
+    /* Custom Modal Pop-up */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .modal-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-icon.confirm {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-tint);
+    }
+
+    .modal-icon.delete {
+      background: var(--danger-pill);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .modal-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-detail {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .modal-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
     .toast {
       position: fixed;
       bottom: 14px;
@@ -672,7 +782,14 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <span class="brand-title">LogiTrack</span>
+      <div class="brand-group">
+        <span class="brand-title">LogiTrack</span>
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14v-5l-1.5-4.5h-11L5 12v5z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>
+          </svg>
+        </span>
+      </div>
       <span class="live-badge">
         <span class="dot" id="syncDot"></span>
         <span id="lastSyncText">Realtime Sync</span>
@@ -767,19 +884,23 @@
       </section>
 
       <section class="benefits-box">
-        <div class="benefits-title">Manfaat LogiTrack untuk Operasional Produksi</div>
+        <div class="benefits-title">Manfaat Penggunaan LogiTrack</div>
         <div class="benefits-grid">
           <div class="benefit-item">
+            <div class="benefit-head">Pantauan Troli Real-Time</div>
+            <p class="benefit-desc">Mengetahui posisi dan status setiap troli per Process Order secara langsung.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-head">Serah Terima Jelas</div>
+            <p class="benefit-desc">Mencatat operator pengirim, operator penerima, serta waktu kirim dan tiba.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-head">Cepat & Mudah di HP</div>
+            <p class="benefit-desc">Alur terpisah per peran dengan tampilan ringkas tanpa memakan ruang layar.</p>
+          </div>
+          <div class="benefit-item">
             <div class="benefit-head">Peningkatan Produktivitas</div>
-            <p class="benefit-desc">Mempercepat alur kirim-terima troli antar area agar antrean proses produksi lebih lancar.</p>
-          </div>
-          <div class="benefit-item">
-            <div class="benefit-head">Kelancaran Suplai Material</div>
-            <p class="benefit-desc">Memastikan pasokan troli per Process Order terpantau tanpa hambatan jadwal kerja.</p>
-          </div>
-          <div class="benefit-item">
-            <div class="benefit-head">Akurasi Serah Terima</div>
-            <p class="benefit-desc">Mencatat operator dan waktu kirim-tiba secara rapi untuk evaluasi operasional harian.</p>
+            <p class="benefit-desc">Mempercepat alur kirim-terima material agar proses produksi berjalan lebih lancar.</p>
           </div>
         </div>
       </section>
@@ -926,6 +1047,24 @@
     </section>
   </main>
 
+  <!-- Pop-up Konfirmasi Tiba & Hapus -->
+  <div class="modal-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-icon confirm" id="modalIcon">✓</div>
+        <div>
+          <h3 class="modal-title" id="modalTitle">Konfirmasi</h3>
+          <p class="modal-desc" id="modalDesc"></p>
+        </div>
+      </div>
+      <div class="modal-detail mono" id="modalDetail"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeActionModal()">Batal</button>
+        <button type="button" class="btn btn-success" id="modalConfirmBtn" onclick="executeModalAction()">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -941,7 +1080,8 @@
       opKirim: '',
       opTerima: '',
       records: [],
-      inflightKeys: new Set()
+      inflightKeys: new Set(),
+      pendingModal: null
     };
 
     let eventSource = null;
@@ -1073,6 +1213,73 @@
 
       renderTransit();
       if (!isKirim) renderHistory();
+    }
+
+    function openConfirmArrivalModal(recordKey) {
+      saveOpTerima();
+      if (!state.opTerima) {
+        showToast('Isi Nama Operator Penerima terlebih dahulu.', 'error');
+        document.getElementById('opTerimaInput').focus();
+        return;
+      }
+
+      const target = state.records.find(r => r.recordKey === recordKey);
+      if (!target) return;
+
+      state.pendingModal = { type: 'arrive', recordKey };
+
+      const icon = document.getElementById('modalIcon');
+      icon.className = 'modal-icon confirm';
+      icon.textContent = '✓';
+
+      document.getElementById('modalTitle').textContent = 'Konfirmasi Troli Tiba';
+      document.getElementById('modalDesc').textContent = 'Pastikan troli sudah tiba di lokasi tujuan sebelum dikonfirmasi.';
+      document.getElementById('modalDetail').innerHTML =
+        `PO: <strong>${escapeHtml(target.processOrder)}</strong> • Troli: <strong>${escapeHtml(target.troliKe)}/${escapeHtml(target.totalTroli)}</strong><br>Penerima: <strong>${escapeHtml(state.opTerima)}</strong>`;
+
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.className = 'btn btn-success';
+      confirmBtn.textContent = 'Ya, Konfirmasi';
+
+      document.getElementById('actionModal').classList.add('open');
+    }
+
+    function openDeleteModal(recordKey, id) {
+      const target = state.records.find(r => r.recordKey === recordKey);
+      state.pendingModal = { type: 'delete', recordKey, id };
+
+      const icon = document.getElementById('modalIcon');
+      icon.className = 'modal-icon delete';
+      icon.textContent = '✕';
+
+      document.getElementById('modalTitle').textContent = 'Hapus Riwayat';
+      document.getElementById('modalDesc').textContent = 'Data riwayat yang dihapus tidak dapat dikembalikan.';
+      document.getElementById('modalDetail').innerHTML = target
+        ? `ID: <strong>${escapeHtml(target.id)}</strong> • PO: <strong>${escapeHtml(target.processOrder)}</strong><br>Troli: <strong>${escapeHtml(target.troliKe)}/${escapeHtml(target.totalTroli)}</strong>`
+        : `ID: <strong>${escapeHtml(id)}</strong>`;
+
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.className = 'btn btn-danger';
+      confirmBtn.textContent = 'Ya, Hapus';
+
+      document.getElementById('actionModal').classList.add('open');
+    }
+
+    function closeActionModal() {
+      state.pendingModal = null;
+      document.getElementById('actionModal').classList.remove('open');
+    }
+
+    async function executeModalAction() {
+      const current = state.pendingModal;
+      closeActionModal();
+      if (!current) return;
+
+      if (current.type === 'arrive') {
+        await confirmArrival(current.recordKey);
+      } else if (current.type === 'delete') {
+        await deleteRecord(current.recordKey, current.id);
+      }
     }
 
     function normalizeFirebaseRecords(rawObj) {
@@ -1246,7 +1453,7 @@
                  type="button"
                  class="btn btn-success"
                  ${isSaving ? 'disabled' : ''}
-                 onclick="confirmArrival('${escapeJs(item.recordKey)}', this)"
+                 onclick="openConfirmArrivalModal('${escapeJs(item.recordKey)}')"
                >✓ Tiba</button>
              </td>`
           : '';
@@ -1285,7 +1492,7 @@
           : `<span class="badge badge-transit">Sedang Dikirim</span>`;
 
         const action = (isDone && !isSaving)
-          ? `<button type="button" class="btn btn-danger-soft" onclick="deleteRecord('${escapeJs(r.recordKey)}', '${escapeJs(r.id)}', this)">Hapus</button>`
+          ? `<button type="button" class="btn btn-danger-soft" onclick="openDeleteModal('${escapeJs(r.recordKey)}', '${escapeJs(r.id)}')">Hapus</button>`
           : `<span style="font-size:11px; color:var(--muted); font-weight:600;">Terkunci</span>`;
 
         return `
@@ -1389,7 +1596,7 @@
       }
     }
 
-    async function confirmArrival(recordKey, btn) {
+    async function confirmArrival(recordKey) {
       saveOpTerima();
       if (!state.opTerima) {
         showToast('Isi Nama Operator Penerima terlebih dahulu.', 'error');
@@ -1405,7 +1612,6 @@
       target.opPenerima = state.opTerima;
       target.waktuTerima = nowWibString();
 
-      btn.disabled = true;
       state.inflightKeys.add(recordKey);
       setSyncState('busy', 'Realtime Sync');
       saveLocalRecords();
@@ -1429,17 +1635,14 @@
         showToast('Gagal konfirmasi tiba.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
-        btn.disabled = false;
         renderAll();
       }
     }
 
-    async function deleteRecord(recordKey, id, btn) {
-      if (!confirm(`Hapus riwayat ${id}?`)) return;
+    async function deleteRecord(recordKey, id) {
       const backup = [...state.records];
       state.records = state.records.filter(r => r.recordKey !== recordKey);
       state.inflightKeys.add(recordKey);
-      btn.disabled = true;
       setSyncState('busy', 'Realtime Sync');
       saveLocalRecords();
       renderAll();
@@ -1458,7 +1661,6 @@
         showToast('Gagal menghapus data.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
-        btn.disabled = false;
         renderAll();
       }
     }
