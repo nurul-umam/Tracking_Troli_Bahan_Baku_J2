@@ -499,24 +499,31 @@
       gap: 8px;
     }
 
-    /* Card Nama Operator Lebih Kecil */
+    /* Card Nama Operator Ringkas & Rapi */
     .op-card {
       border: 1px solid var(--blue-tint);
       background: var(--blue-soft);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 7px 9px;
       margin-bottom: 12px;
-      max-width: 280px;
+      max-width: 245px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .op-card label {
-      font-size: 10px;
-      margin-bottom: 4px;
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      margin-bottom: 0;
+      color: var(--ink-2);
     }
 
     .op-card input {
-      padding: 6.5px 9px;
-      font-size: 12px;
+      padding: 5.5px 8.5px;
+      font-size: 11.5px;
+      border-radius: 6px;
+      background: var(--surface);
     }
 
     label {
@@ -589,26 +596,33 @@
     }
     .mini-btn:hover { text-decoration: underline; }
 
+    /* Tombol Scan Label Memanjang & Menonjol */
     .scan-trigger-btn {
+      width: 100%;
+      margin-top: 7px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-tint);
-      color: var(--blue);
+      justify-content: center;
+      gap: 7px;
+      background: var(--blue);
+      border: 1px solid var(--blue);
+      color: #ffffff;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      margin-bottom: 5px;
+      box-shadow: 0 4px 10px -3px rgba(29, 78, 216, 0.45);
       transition: all 0.15s ease;
     }
     .scan-trigger-btn:hover {
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+    .scan-trigger-btn:active {
+      transform: translateY(0);
     }
 
     .form-foot {
@@ -1059,17 +1073,15 @@
           </div>
 
           <div class="col-6">
-            <div class="label-flex">
-              <label for="poInput">Process Order</label>
-              <button type="button" class="scan-trigger-btn" onclick="openOcrScanner()">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
-                </svg>
-                Scan Label
-              </button>
-            </div>
+            <label for="poInput">Process Order</label>
             <input type="text" id="poInput" class="mono" list="poList" placeholder="Contoh: 210000086994" required />
             <datalist id="poList"></datalist>
+            <button type="button" class="scan-trigger-btn" onclick="openOcrScanner()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
+              </svg>
+              Scan Label Otomatis
+            </button>
           </div>
 
           <div class="col-3">
