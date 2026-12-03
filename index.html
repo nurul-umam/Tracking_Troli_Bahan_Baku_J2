@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TroliFlow Pro • Pengiriman & Penerimaan Troli</title>
+  <title>TroliFlow Pro • Kirim & Terima Troli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f3f5f8;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --ink: #0f172a;
@@ -56,16 +56,15 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Full Width Shell */
     .shell {
       display: flex;
       min-height: 100vh;
       width: 100%;
     }
 
-    /* Left Sidebar with Arrow Role Switchers */
+    /* Left Sidebar */
     .left-rail {
-      width: 74px;
+      width: 82px;
       background: var(--surface);
       border-right: 1px solid var(--line);
       display: flex;
@@ -95,15 +94,15 @@
     .rail-home:hover { background: var(--surface-2); color: var(--ink); }
 
     .rail-sep {
-      width: 34px;
+      width: 36px;
       height: 1px;
       background: var(--line);
       margin: 2px 0;
     }
 
-    .rail-arrow-btn {
-      width: 60px;
-      padding: 8px 4px;
+    .rail-btn {
+      width: 68px;
+      padding: 9px 4px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
@@ -112,29 +111,28 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
       transition: all 0.14s ease;
       font-family: inherit;
     }
 
-    .rail-arrow-btn:hover {
+    .rail-btn:hover {
       background: var(--surface-2);
       color: var(--ink);
     }
 
-    .rail-arrow-btn.active {
+    .rail-btn.active {
       background: var(--blue-soft);
       color: var(--blue);
       border-color: var(--blue-tint);
       font-weight: 800;
     }
 
-    .rail-arrow-label {
-      font-size: 9.5px;
+    .rail-label {
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.01em;
-      line-height: 1.1;
+      line-height: 1.15;
       text-align: center;
     }
 
@@ -146,7 +144,7 @@
       flex-direction: column;
     }
 
-    /* Topbar Full Width */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -207,7 +205,7 @@
       align-items: center;
       gap: 8px;
       flex: 1 1 280px;
-      max-width: 460px;
+      max-width: 440px;
     }
 
     .search-box {
@@ -240,7 +238,7 @@
       border-color: var(--blue);
     }
 
-    /* Full Width Content Container */
+    /* Full Width Content */
     .content {
       width: 100%;
       padding: 16px 20px 44px;
@@ -249,12 +247,11 @@
       gap: 14px;
     }
 
-    /* Header Card with Breadcrumb: Beranda > Operator Pengirim / Penerima */
     .header-box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 16px 20px;
+      padding: 15px 20px;
     }
 
     .breadcrumb {
@@ -293,8 +290,8 @@
     }
 
     .title-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 9px;
       background: var(--blue-soft);
       border: 1px solid var(--blue-tint);
@@ -307,11 +304,6 @@
       font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
-    }
-
-    .page-sub {
-      font-size: 12px;
-      color: var(--muted);
     }
 
     .kpi-row {
@@ -336,7 +328,6 @@
       color: var(--ink);
     }
 
-    /* Section Panel */
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -356,72 +347,28 @@
     }
 
     .panel-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--ink);
     }
 
-    .panel-desc {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Separate Operator Inputs */
-    .op-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 680px) {
-      .op-row { grid-template-columns: 1fr; }
-    }
-
-    .op-field {
-      border: 1px solid var(--line-strong);
-      background: var(--surface-2);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .op-field.active-op {
-      border-color: var(--blue);
+    .op-card {
+      border: 1px solid var(--blue-tint);
       background: var(--blue-soft);
-    }
-
-    .op-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      max-width: 460px;
     }
 
     label {
+      display: block;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--ink-2);
-    }
-
-    .pill-role {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      color: var(--ink-2);
-    }
-
-    .op-field.active-op .pill-role {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
+      margin-bottom: 6px;
     }
 
     input, select {
@@ -459,8 +406,6 @@
       .col-3, .col-6 { grid-column: span 12; }
     }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-
     .label-flex {
       display: flex;
       align-items: center;
@@ -474,6 +419,7 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      margin-bottom: 6px;
     }
     .mini-btn:hover { text-decoration: underline; }
 
@@ -482,10 +428,7 @@
       padding-top: 12px;
       border-top: 1px solid var(--line);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: flex-end;
     }
 
     .btn {
@@ -526,7 +469,6 @@
     .badge-sync { background: var(--blue-tint); color: var(--blue); }
     .badge-done { background: var(--emerald-pill); color: var(--emerald-ink); }
 
-    /* Text/Row List for Troli Dalam Perjalanan */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -590,13 +532,8 @@
     .toast.success { background: #064e3b; }
 
     @media (max-width: 640px) {
-      .left-rail {
-        width: 58px;
-        padding: 10px 4px;
-      }
-      .rail-arrow-btn {
-        width: 50px;
-      }
+      .left-rail { width: 64px; padding: 10px 4px; }
+      .rail-btn { width: 56px; }
       .topbar, .content { padding-left: 12px; padding-right: 12px; }
       .header-box, .panel { padding: 14px; }
     }
@@ -604,9 +541,9 @@
 </head>
 <body>
   <div class="shell">
-    <!-- Left Sidebar: Panah Atas = Operator Pengirim, Panah Bawah = Operator Penerima -->
-    <aside class="left-rail" aria-label="Pilih Operator Pengirim dan Penerima">
-      <button type="button" class="rail-home" id="railHome" title="Beranda" onclick="selectRole('pengirim')">
+    <!-- Left Rail: Kirim Troli (Atas) & Terima Troli (Bawah) -->
+    <aside class="left-rail" aria-label="Menu Kirim dan Terima Troli">
+      <button type="button" class="rail-home" title="Beranda" onclick="selectPage('kirim')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
         </svg>
@@ -615,35 +552,33 @@
 
       <button
         type="button"
-        class="rail-arrow-btn active"
-        id="railPengirim"
-        title="Operator Pengirim"
-        aria-label="Operator Pengirim"
-        onclick="selectRole('pengirim')"
+        class="rail-btn active"
+        id="btnPageKirim"
+        title="Kirim Troli"
+        onclick="selectPage('kirim')"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
         </svg>
-        <span class="rail-arrow-label">Kirim</span>
+        <span class="rail-label">Kirim Troli</span>
       </button>
 
       <button
         type="button"
-        class="rail-arrow-btn"
-        id="railPenerima"
-        title="Operator Penerima"
-        aria-label="Operator Penerima"
-        onclick="selectRole('penerima')"
+        class="rail-btn"
+        id="btnPageTerima"
+        title="Terima Troli"
+        onclick="selectPage('terima')"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
         </svg>
-        <span class="rail-arrow-label">Terima</span>
+        <span class="rail-label">Terima Troli</span>
       </button>
     </aside>
 
     <div class="main-col">
-      <!-- Top Bar -->
+      <!-- Topbar -->
       <header class="topbar">
         <div class="topbar-left">
           <span class="brand-title">TroliFlow Pro</span>
@@ -658,32 +593,29 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
             </svg>
-            <input type="text" id="searchInput" placeholder="Cari Process Order, ID, operator..." oninput="renderAll()" />
+            <input type="text" id="searchInput" placeholder="Cari PO, ID, operator..." oninput="renderAll()" />
           </div>
           <button type="button" class="btn btn-outline" id="btnRefresh" onclick="syncNow(true)">↻ Sync</button>
         </div>
       </header>
 
       <main class="content">
-        <!-- Header & Breadcrumb: Beranda > Operator Pengirim / Penerima -->
+        <!-- Breadcrumb & Title -->
         <section class="header-box">
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            <button type="button" class="crumb-btn" onclick="selectRole('pengirim')">Beranda</button>
+            <button type="button" class="crumb-btn" onclick="selectPage('kirim')">Beranda</button>
             <span>›</span>
-            <span class="crumb-active" id="crumbRole">Operator Pengirim</span>
+            <span class="crumb-active" id="crumbActive">Kirim Troli</span>
           </nav>
 
           <div class="title-strip">
             <div class="title-left">
-              <div class="title-icon" id="headerRoleIcon" aria-hidden="true">
+              <div class="title-icon" id="headerIcon" aria-hidden="true">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
                 </svg>
               </div>
-              <div>
-                <h1 class="page-h1" id="headingRole">Operator Pengirim</h1>
-                <p class="page-sub" id="subRole">Catat keberangkatan troli bahan baku & pantau troli dalam perjalanan</p>
-              </div>
+              <h1 class="page-h1" id="pageTitle">Kirim Troli</h1>
             </div>
 
             <div class="kpi-row">
@@ -694,115 +626,89 @@
           </div>
         </section>
 
-        <!-- Form Kirim (Operator Pengirim) -->
-        <section class="panel" id="panelPengirim">
+        <!-- HALAMAN KIRIM TROLI -->
+        <section class="panel" id="pageKirim">
           <div class="panel-head">
-            <div>
-              <div class="panel-title">Kirim Troli Bahan Baku</div>
-              <div class="panel-desc">Isi nama Operator Pengirim dan detail batch Process Order</div>
-            </div>
-            <span class="badge badge-sync" id="routeLabel">Jatake 6 → Jatake 2</span>
+            <div class="panel-title">Form Kirim Troli</div>
+            <span class="badge badge-sync" id="routeBadge">Jatake 6 → Jatake 2</span>
           </div>
 
-          <div class="op-row">
-            <div class="op-field active-op">
-              <div class="op-top">
-                <label for="opPengirimInput">Nama Operator Pengirim</label>
-                <span class="pill-role">PENGIRIM</span>
-              </div>
-              <input type="text" id="opPengirimInput" placeholder="Masukkan nama operator pengirim..." oninput="saveOpPengirim()" />
-            </div>
-
-            <div class="op-field">
-              <div class="op-top">
-                <label for="opPenerimaMirror">Nama Operator Penerima (Terpisah)</label>
-                <span class="pill-role">PENERIMA</span>
-              </div>
-              <input type="text" id="opPenerimaMirror" placeholder="Diisi di menu Operator Penerima..." oninput="saveOpPenerima(this.value)" />
-            </div>
+          <div class="op-card">
+            <label for="opKirimInput">Nama Operator Pengirim</label>
+            <input
+              type="text"
+              id="opKirimInput"
+              placeholder="Nama operator pengirim..."
+              oninput="saveOpKirim()"
+            />
           </div>
 
           <form id="formKirim" onsubmit="handleKirimSubmit(event)">
             <div class="form-grid">
-              <div class="field col-3">
+              <div class="col-3">
                 <div class="label-flex">
                   <label for="asalInput">Lokasi Asal</label>
                   <button type="button" class="mini-btn" onclick="swapRoute()">⇄ Tukar</button>
                 </div>
-                <select id="asalInput" onchange="updateRouteLabel()">
+                <select id="asalInput" onchange="updateRouteBadge()">
                   <option value="Jatake 6" selected>Jatake 6</option>
                   <option value="Jatake 2">Jatake 2</option>
                 </select>
               </div>
 
-              <div class="field col-3">
+              <div class="col-3">
                 <label for="tujuanInput">Lokasi Tujuan</label>
-                <select id="tujuanInput" onchange="updateRouteLabel()">
+                <select id="tujuanInput" onchange="updateRouteBadge()">
                   <option value="Jatake 2" selected>Jatake 2</option>
                   <option value="Jatake 6">Jatake 6</option>
                 </select>
               </div>
 
-              <div class="field col-6">
+              <div class="col-6">
                 <label for="poInput">Process Order</label>
                 <input type="text" id="poInput" class="mono" list="poList" placeholder="Contoh: 210000086994" required />
                 <datalist id="poList"></datalist>
               </div>
 
-              <div class="field col-3">
+              <div class="col-3">
                 <label for="troliKeInput">Troli Ke-</label>
                 <input type="number" id="troliKeInput" class="mono" min="1" value="1" required />
               </div>
 
-              <div class="field col-3">
+              <div class="col-3">
                 <label for="totalTroliInput">Dari Total Troli</label>
                 <input type="number" id="totalTroliInput" class="mono" min="1" value="1" required />
               </div>
             </div>
 
             <div class="form-foot">
-              <span class="panel-desc">Tersimpan langsung ke database real-time tanpa hilang saat sinkronisasi.</span>
-              <button type="submit" class="btn btn-primary" id="btnKirim">Kirim Troli Sekarang</button>
+              <button type="submit" class="btn btn-primary" id="btnKirim">Kirim Troli</button>
             </div>
           </form>
         </section>
 
-        <!-- Panel Operator Penerima -->
-        <section class="panel" id="panelPenerima" style="display: none;">
+        <!-- HALAMAN TERIMA TROLI -->
+        <section class="panel" id="pageTerima" style="display: none;">
           <div class="panel-head">
-            <div>
-              <div class="panel-title">Identitas Operator Penerima</div>
-              <div class="panel-desc">Nama ini digunakan saat menekan tombol <strong>✓ Tiba</strong></div>
-            </div>
-            <span class="badge badge-done">Mode Penerima</span>
+            <div class="panel-title">Konfirmasi Kedatangan Troli</div>
+            <span class="badge badge-done">Terima Troli</span>
           </div>
 
-          <div class="op-row" style="margin-bottom: 0;">
-            <div class="op-field active-op">
-              <div class="op-top">
-                <label for="opPenerimaInput">Nama Operator Penerima</label>
-                <span class="pill-role">PENERIMA</span>
-              </div>
-              <input type="text" id="opPenerimaInput" placeholder="Masukkan nama operator penerima..." oninput="saveOpPenerima(this.value)" />
-            </div>
-
-            <div class="op-field">
-              <div class="op-top">
-                <label for="opPengirimMirror">Nama Operator Pengirim (Terpisah)</label>
-                <span class="pill-role">PENGIRIM</span>
-              </div>
-              <input type="text" id="opPengirimMirror" placeholder="Nama operator pengirim..." oninput="syncPengirimMirror(this.value)" />
-            </div>
+          <div class="op-card" style="margin-bottom: 0;">
+            <label for="opTerimaInput">Nama Operator Penerima</label>
+            <input
+              type="text"
+              id="opTerimaInput"
+              placeholder="Nama operator penerima..."
+              oninput="saveOpTerima()"
+            />
           </div>
         </section>
 
-        <!-- Troli Dalam Perjalanan (Format Tulisan / Tabel Ringkas) -->
+        <!-- DAFTAR BARIS TROLI DALAM PERJALANAN -->
         <section class="panel">
           <div class="panel-head">
-            <div>
-              <div class="panel-title">Troli Dalam Perjalanan</div>
-              <div class="panel-desc" id="transitNote">Daftar baris troli aktif (ringkas untuk banyak pengiriman sekaligus)</div>
-            </div>
+            <div class="panel-title">Troli Dalam Perjalanan</div>
             <span class="badge badge-transit" id="transitBadge">0 Aktif</span>
           </div>
 
@@ -817,7 +723,7 @@
                   <th>Op. Pengirim</th>
                   <th>Waktu Kirim</th>
                   <th>Status</th>
-                  <th id="thConfirm" style="display: none;">Konfirmasi</th>
+                  <th id="thConfirm" style="display: none;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="transitRows">
@@ -827,14 +733,11 @@
           </div>
         </section>
 
-        <!-- Riwayat Pengiriman (Hanya di Operator Penerima) -->
-        <section class="panel" id="panelHistory" style="display: none;">
+        <!-- RIWAYAT PENGIRIMAN (HANYA DI HALAMAN TERIMA TROLI) -->
+        <section class="panel" id="pageHistory" style="display: none;">
           <div class="panel-head">
-            <div>
-              <div class="panel-title">Riwayat Pengiriman Troli</div>
-              <div class="panel-desc">Tombol Hapus hanya aktif untuk status <strong>Diterima</strong></div>
-            </div>
-            <select id="filterStatus" style="width: auto; min-width: 155px;" onchange="renderHistory()">
+            <div class="panel-title">Riwayat Pengiriman</div>
+            <select id="filterStatus" style="width: auto; min-width: 150px;" onchange="renderHistory()">
               <option value="ALL">Semua Status</option>
               <option value="Sedang Dikirim">Sedang Dikirim</option>
               <option value="Diterima">Diterima</option>
@@ -869,21 +772,21 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Isi URL Firebase Realtime Database Anda di bawah ini, contoh:
+    // Isi URL Firebase Realtime Database Anda jika ingin sync lintas perangkat real-time:
     // const FIREBASE_DB_URL = 'https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app';
     const FIREBASE_DB_URL = '';
 
-    // Opsional backup ke Google Apps Script
+    // Opsional mirror ke Google Apps Script
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbztkUhcUA-ucpiSN1q6xY2YIQjMRjf0I56Ef-u9XY-OuiA2tp0VwPIehzWDLT2Encpg/exec';
 
-    const STORE_KEY = 'troliflow_rt_records_v1';
-    const OP_SEND_KEY = 'troliflow_rt_op_send_v1';
-    const OP_RECV_KEY = 'troliflow_rt_op_recv_v1';
+    const STORE_KEY = 'troliflow_v4_records';
+    const OP_KIRIM_KEY = 'troliflow_v4_op_kirim';
+    const OP_TERIMA_KEY = 'troliflow_v4_op_terima';
 
     let state = {
-      role: 'pengirim',
-      opPengirim: '',
-      opPenerima: '',
+      page: 'kirim',
+      opKirim: '',
+      opTerima: '',
       records: [],
       inflightKeys: new Set()
     };
@@ -913,7 +816,7 @@
       el.textContent = msg;
       el.className = 'toast show ' + type;
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
+      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 2800);
     }
 
     function nowWibString() {
@@ -941,46 +844,29 @@
       }
     }
 
-    function saveOpPengirim() {
-      const val = document.getElementById('opPengirimInput').value.trim();
-      state.opPengirim = val;
-      const mirror = document.getElementById('opPengirimMirror');
-      if (mirror && mirror.value !== document.getElementById('opPengirimInput').value) {
-        mirror.value = document.getElementById('opPengirimInput').value;
-      }
-      try { localStorage.setItem(OP_SEND_KEY, val); } catch (e) {}
+    function saveOpKirim() {
+      state.opKirim = document.getElementById('opKirimInput').value.trim();
+      try { localStorage.setItem(OP_KIRIM_KEY, state.opKirim); } catch (e) {}
     }
 
-    function syncPengirimMirror(rawVal) {
-      document.getElementById('opPengirimInput').value = rawVal;
-      saveOpPengirim();
-    }
-
-    function saveOpPenerima(rawVal) {
-      const val = String(rawVal || '').trim();
-      state.opPenerima = val;
-      const a = document.getElementById('opPenerimaInput');
-      const b = document.getElementById('opPenerimaMirror');
-      if (a && a.value !== rawVal) a.value = rawVal;
-      if (b && b.value !== rawVal) b.value = rawVal;
-      try { localStorage.setItem(OP_RECV_KEY, val); } catch (e) {}
+    function saveOpTerima() {
+      state.opTerima = document.getElementById('opTerimaInput').value.trim();
+      try { localStorage.setItem(OP_TERIMA_KEY, state.opTerima); } catch (e) {}
     }
 
     function loadOperators() {
       try {
-        state.opPengirim = localStorage.getItem(OP_SEND_KEY) || '';
-        state.opPenerima = localStorage.getItem(OP_RECV_KEY) || '';
+        state.opKirim = localStorage.getItem(OP_KIRIM_KEY) || '';
+        state.opTerima = localStorage.getItem(OP_TERIMA_KEY) || '';
       } catch (e) {}
-      document.getElementById('opPengirimInput').value = state.opPengirim;
-      document.getElementById('opPengirimMirror').value = state.opPengirim;
-      document.getElementById('opPenerimaInput').value = state.opPenerima;
-      document.getElementById('opPenerimaMirror').value = state.opPenerima;
+      document.getElementById('opKirimInput').value = state.opKirim;
+      document.getElementById('opTerimaInput').value = state.opTerima;
     }
 
-    function updateRouteLabel() {
+    function updateRouteBadge() {
       const asal = document.getElementById('asalInput').value;
       const tujuan = document.getElementById('tujuanInput').value;
-      document.getElementById('routeLabel').textContent = `${asal} → ${tujuan}`;
+      document.getElementById('routeBadge').textContent = `${asal} → ${tujuan}`;
     }
 
     function swapRoute() {
@@ -989,53 +875,51 @@
       const tmp = a.value;
       a.value = b.value;
       b.value = tmp;
-      updateRouteLabel();
+      updateRouteBadge();
     }
 
-    function selectRole(role) {
-      state.role = role;
-      const isSend = role === 'pengirim';
+    function selectPage(page) {
+      state.page = page;
+      const isKirim = page === 'kirim';
 
-      document.getElementById('railPengirim').classList.toggle('active', isSend);
-      document.getElementById('railPenerima').classList.toggle('active', !isSend);
+      document.getElementById('btnPageKirim').classList.toggle('active', isKirim);
+      document.getElementById('btnPageTerima').classList.toggle('active', !isKirim);
 
-      document.getElementById('crumbRole').textContent = isSend ? 'Operator Pengirim' : 'Operator Penerima';
-      document.getElementById('headingRole').textContent = isSend ? 'Operator Pengirim' : 'Operator Penerima';
-      document.getElementById('subRole').textContent = isSend
-        ? 'Catat keberangkatan troli bahan baku & pantau troli dalam perjalanan'
-        : 'Konfirmasi kedatangan troli di lokasi tujuan & kelola riwayat penerimaan';
+      document.getElementById('crumbActive').textContent = isKirim ? 'Kirim Troli' : 'Terima Troli';
+      document.getElementById('pageTitle').textContent = isKirim ? 'Kirim Troli' : 'Terima Troli';
 
-      document.getElementById('headerRoleIcon').innerHTML = isSend
+      document.getElementById('headerIcon').innerHTML = isKirim
         ? `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>`
         : `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`;
 
-      document.getElementById('panelPengirim').style.display = isSend ? 'block' : 'none';
-      document.getElementById('panelPenerima').style.display = isSend ? 'none' : 'block';
-      document.getElementById('panelHistory').style.display = isSend ? 'none' : 'block';
-      document.getElementById('thConfirm').style.display = isSend ? 'none' : '';
+      document.getElementById('pageKirim').style.display = isKirim ? 'block' : 'none';
+      document.getElementById('pageTerima').style.display = isKirim ? 'none' : 'block';
+      document.getElementById('pageHistory').style.display = isKirim ? 'none' : 'block';
+      document.getElementById('thConfirm').style.display = isKirim ? 'none' : '';
 
       renderTransit();
-      if (!isSend) renderHistory();
+      if (!isKirim) renderHistory();
     }
 
     function normalizeFirebaseRecords(rawObj) {
       if (!rawObj || typeof rawObj !== 'object') return [];
-      const arr = Object.entries(rawObj).map(([key, val]) => ({
-        id: (val && val.id) || key,
-        recordKey: key,
-        processOrder: String((val && val.processOrder) || ''),
-        asal: String((val && val.asal) || ''),
-        tujuan: String((val && val.tujuan) || ''),
-        troliKe: Number((val && val.troliKe) || 1),
-        totalTroli: Number((val && val.totalTroli) || 1),
-        opPengirim: String((val && val.opPengirim) || '-'),
-        waktuKirim: String((val && val.waktuKirim) || '-'),
-        createdAt: Number((val && val.createdAt) || 0),
-        status: String((val && val.status) || 'Sedang Dikirim'),
-        opPenerima: String((val && val.opPenerima) || '-'),
-        waktuTerima: String((val && val.waktuTerima) || '-')
-      }));
-      return arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      return Object.entries(rawObj)
+        .map(([key, val]) => ({
+          id: (val && val.id) || key,
+          recordKey: key,
+          processOrder: String((val && val.processOrder) || ''),
+          asal: String((val && val.asal) || ''),
+          tujuan: String((val && val.tujuan) || ''),
+          troliKe: Number((val && val.troliKe) || 1),
+          totalTroli: Number((val && val.totalTroli) || 1),
+          opPengirim: String((val && val.opPengirim) || '-'),
+          waktuKirim: String((val && val.waktuKirim) || '-'),
+          createdAt: Number((val && val.createdAt) || 0),
+          status: String((val && val.status) || 'Sedang Dikirim'),
+          opPenerima: String((val && val.opPenerima) || '-'),
+          waktuTerima: String((val && val.waktuTerima) || '-')
+        }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
 
     async function fbPutRecord(record) {
@@ -1107,7 +991,7 @@
     async function syncNow(notify = false, silent = false) {
       if (!hasFirebase()) {
         renderAll();
-        if (notify) showToast('Data lokal tersinkronisasi.', 'info');
+        if (notify) showToast('Data tersinkronisasi.', 'info');
         return;
       }
 
@@ -1123,11 +1007,11 @@
         saveLocalRecords();
         setSyncState('idle', `Live · ${nowWibString()}`);
         renderAll();
-        if (notify) showToast('Data real-time diperbarui.', 'info');
+        if (notify) showToast('Data diperbarui.', 'info');
       } catch (err) {
         if (!silent) {
-          setSyncState('warn', 'Mode Offline/Cache');
-          showToast('Menggunakan data tersimpan sementara.', 'error');
+          setSyncState('warn', 'Mode Cache');
+          showToast('Menggunakan data cache lokal.', 'error');
         }
       }
     }
@@ -1163,7 +1047,7 @@
     function renderTransit() {
       const tbody = document.getElementById('transitRows');
       const badge = document.getElementById('transitBadge');
-      const showConfirm = state.role === 'penerima';
+      const showConfirm = state.page === 'terima';
       document.getElementById('thConfirm').style.display = showConfirm ? '' : 'none';
 
       const rows = getFiltered().filter(r => r.status === 'Sedang Dikirim');
@@ -1208,7 +1092,7 @@
     }
 
     function renderHistory() {
-      if (state.role !== 'penerima') return;
+      if (state.page !== 'terima') return;
       const tbody = document.getElementById('historyRows');
       const f = document.getElementById('filterStatus').value;
       const rows = getFiltered().filter(r => f === 'ALL' ? true : r.status === f);
@@ -1254,10 +1138,10 @@
 
     async function handleKirimSubmit(e) {
       e.preventDefault();
-      saveOpPengirim();
-      if (!state.opPengirim) {
+      saveOpKirim();
+      if (!state.opKirim) {
         showToast('Isi Nama Operator Pengirim terlebih dahulu.', 'error');
-        document.getElementById('opPengirimInput').focus();
+        document.getElementById('opKirimInput').focus();
         return;
       }
 
@@ -1279,7 +1163,7 @@
         tujuan,
         troliKe,
         totalTroli,
-        opPengirim: state.opPengirim,
+        opPengirim: state.opKirim,
         waktuKirim: nowWibString(),
         createdAt: ts,
         status: 'Sedang Dikirim',
@@ -1316,13 +1200,13 @@
           processOrder,
           troliKe,
           totalTroli,
-          opPengirim: state.opPengirim
+          opPengirim: state.opKirim
         });
         setSyncState('idle', `Live · ${nowWibString()}`);
-        showToast(`Troli ${troliKe}/${totalTroli} (PO ${processOrder}) terkirim.`, 'success');
+        showToast(`Troli ${troliKe}/${totalTroli} dikirim.`, 'success');
       } catch (err) {
-        setSyncState('warn', 'Tersimpan Lokal');
-        showToast('Tersimpan di cache lokal; sinkron ulang otomatis.', 'error');
+        setSyncState('warn', 'Cache Lokal');
+        showToast('Tersimpan di cache lokal.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
         btn.disabled = false;
@@ -1331,11 +1215,10 @@
     }
 
     async function confirmArrival(recordKey, btn) {
-      const recvInput = document.getElementById('opPenerimaInput').value;
-      saveOpPenerima(recvInput);
-      if (!state.opPenerima) {
+      saveOpTerima();
+      if (!state.opTerima) {
         showToast('Isi Nama Operator Penerima terlebih dahulu.', 'error');
-        document.getElementById('opPenerimaInput').focus();
+        document.getElementById('opTerimaInput').focus();
         return;
       }
 
@@ -1344,12 +1227,12 @@
 
       const prev = { ...target };
       target.status = 'Diterima';
-      target.opPenerima = state.opPenerima;
+      target.opPenerima = state.opTerima;
       target.waktuTerima = nowWibString();
 
       btn.disabled = true;
       state.inflightKeys.add(recordKey);
-      setSyncState('busy', 'Konfirmasi tiba...');
+      setSyncState('busy', 'Konfirmasi...');
       saveLocalRecords();
       renderAll();
 
@@ -1363,12 +1246,12 @@
           opPenerima: target.opPenerima
         });
         setSyncState('idle', `Live · ${nowWibString()}`);
-        showToast(`PO ${target.processOrder} dikonfirmasi diterima.`, 'success');
+        showToast(`Troli PO ${target.processOrder} diterima.`, 'success');
       } catch (err) {
         Object.assign(target, prev);
         saveLocalRecords();
-        setSyncState('warn', 'Gagal konfirmasi');
-        showToast('Gagal menyimpan konfirmasi tiba.', 'error');
+        setSyncState('warn', 'Gagal simpan');
+        showToast('Gagal konfirmasi tiba.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
         btn.disabled = false;
@@ -1418,7 +1301,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadOperators();
       loadLocalRecords();
-      updateRouteLabel();
+      updateRouteBadge();
       renderAll();
       startRealtimeStream();
     });
