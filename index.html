@@ -23,6 +23,10 @@
       --blue-soft: #eff6ff;
       --blue-tint: #dbeafe;
 
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-tint: #a7f3d0;
+
       --amber-pill: #fef3c7;
       --amber-ink: #92400e;
 
@@ -33,9 +37,13 @@
       --danger-pill: #fee2e2;
       --danger-ink: #991b1b;
 
+      --radius-xl: 14px;
       --radius-lg: 12px;
       --radius-md: 9px;
       --radius-sm: 7px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 8px 20px -8px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,7 +64,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Full Width Topbar (No Left Sidebar) */
+    /* Topbar Full Width */
     .topbar {
       position: sticky;
       top: 0;
@@ -152,7 +160,7 @@
       border-color: var(--blue);
     }
 
-    /* Full Width Content */
+    /* Content */
     .content {
       width: 100%;
       padding: 14px 16px 44px;
@@ -164,8 +172,9 @@
     .header-box {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
     }
 
     .breadcrumb-row {
@@ -206,7 +215,7 @@
     }
 
     .page-h1 {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -233,78 +242,131 @@
       color: var(--ink);
     }
 
-    /* Beranda Choices (Pengirim / Penerima) */
-    .home-choices {
+    /* 2 Card Besar Beranda */
+    .big-card-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
-    @media (max-width: 560px) {
-      .home-choices { grid-template-columns: 1fr; }
+    @media (max-width: 680px) {
+      .big-card-grid { grid-template-columns: 1fr; }
     }
 
-    .choice-btn {
+    .big-role-card {
       background: var(--surface);
-      border: 1.5px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      padding: 18px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 24px 22px;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      text-align: left;
+      font-family: inherit;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.16s ease;
+    }
+
+    .big-role-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .big-role-card.sender-card:hover {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    }
+
+    .big-role-card.receiver-card:hover {
+      border-color: #6ee7b7;
+      background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 100%);
+    }
+
+    .card-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      text-align: left;
-      font-family: inherit;
-      transition: all 0.14s ease;
     }
 
-    .choice-btn:hover {
-      border-color: var(--blue);
-      background: var(--blue-soft);
-    }
-
-    .choice-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .choice-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--blue);
-      color: #fff;
+    .role-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .choice-title {
-      font-size: 15px;
+    .role-emblem.blue {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-tint);
+      color: var(--blue);
+    }
+
+    .role-emblem.emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-tint);
+      color: var(--emerald);
+    }
+
+    .card-pill-tag {
+      font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+
+    .big-role-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    .choice-sub {
-      font-size: 12px;
+    .big-role-sub {
+      font-size: 12.5px;
       color: var(--muted);
-      font-weight: 600;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
-    .choice-arrow {
-      font-size: 16px;
-      font-weight: 800;
+    .card-bottom-row {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .enter-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       color: var(--blue);
+      font-weight: 800;
+    }
+
+    .receiver-card .enter-action {
+      color: var(--emerald);
     }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
     }
 
     .panel-head {
@@ -319,7 +381,7 @@
     }
 
     .panel-title {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--ink);
     }
@@ -512,7 +574,6 @@
   </style>
 </head>
 <body>
-  <!-- Topbar Full Width (Tanpa Sidebar Kiri) -->
   <header class="topbar">
     <div class="topbar-left">
       <span class="brand-title">TroliFlow Pro</span>
@@ -534,7 +595,6 @@
   </header>
 
   <main class="content">
-    <!-- Breadcrumb & Title -->
     <section class="header-box">
       <div class="breadcrumb-row">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -557,36 +617,50 @@
       </div>
     </section>
 
-    <!-- BERANDA AWAL: PILIHAN PENGIRIM & PENERIMA -->
-    <section class="home-choices" id="viewHome">
-      <button type="button" class="choice-btn" onclick="openPage('kirim')">
-        <div class="choice-left">
-          <div class="choice-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
-            </svg>
+    <!-- BERANDA AWAL: 2 CARD BESAR PENGIRIM & PENERIMA -->
+    <section class="big-card-grid" id="viewHome">
+      <button type="button" class="big-role-card sender-card" onclick="openPage('kirim')">
+        <div>
+          <div class="card-top-row">
+            <div class="role-emblem blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 17h14v-5l-1.5-4.5h-11L5 12v5z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M12 3v4"/><path d="m9.5 5.5 2.5-2.5 2.5 2.5"/>
+              </svg>
+            </div>
+            <span class="card-pill-tag">Outbound</span>
           </div>
-          <div>
-            <div class="choice-title">Pengirim</div>
-            <div class="choice-sub" id="homeSubKirim">Operator: -</div>
+          <div style="margin-top: 14px;">
+            <div class="big-role-title">Pengirim</div>
+            <div class="big-role-sub">Input keberangkatan troli & pantau troli dalam perjalanan</div>
           </div>
         </div>
-        <span class="choice-arrow">→</span>
+
+        <div class="card-bottom-row">
+          <span id="homeSubKirim">Operator: -</span>
+          <span class="enter-action">Buka Pengirim →</span>
+        </div>
       </button>
 
-      <button type="button" class="choice-btn" onclick="openPage('terima')">
-        <div class="choice-left">
-          <div class="choice-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
-            </svg>
+      <button type="button" class="big-role-card receiver-card" onclick="openPage('terima')">
+        <div>
+          <div class="card-top-row">
+            <div class="role-emblem emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+              </svg>
+            </div>
+            <span class="card-pill-tag">Inbound</span>
           </div>
-          <div>
-            <div class="choice-title">Penerima</div>
-            <div class="choice-sub" id="homeSubTerima">Operator: -</div>
+          <div style="margin-top: 14px;">
+            <div class="big-role-title">Penerima</div>
+            <div class="big-role-sub">Konfirmasi troli tiba di lokasi tujuan & kelola riwayat</div>
           </div>
         </div>
-        <span class="choice-arrow">→</span>
+
+        <div class="card-bottom-row">
+          <span id="homeSubTerima">Operator: -</span>
+          <span class="enter-action">Buka Penerima →</span>
+        </div>
       </button>
     </section>
 
@@ -734,11 +808,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Isi URL Firebase Realtime Database Anda jika ingin sync lintas perangkat real-time:
-    // const FIREBASE_DB_URL = 'https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app';
     const FIREBASE_DB_URL = '';
-
-    // Opsional mirror ke Google Apps Script
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbztkUhcUA-ucpiSN1q6xY2YIQjMRjf0I56Ef-u9XY-OuiA2tp0VwPIehzWDLT2Encpg/exec';
 
     const STORE_KEY = 'troliflow_v5_records';
@@ -746,7 +816,7 @@
     const OP_TERIMA_KEY = 'troliflow_v5_op_terima';
 
     let state = {
-      page: 'home', // 'home' | 'kirim' | 'terima'
+      page: 'home',
       opKirim: '',
       opTerima: '',
       records: [],
