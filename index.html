@@ -536,6 +536,11 @@
       margin-bottom: 6px;
     }
 
+    .po-label-below {
+      margin-top: 7px;
+      margin-bottom: 5px;
+    }
+
     input, select {
       width: 100%;
       padding: 9px 11px;
@@ -596,10 +601,9 @@
     }
     .mini-btn:hover { text-decoration: underline; }
 
-    /* Tombol Scan Label Memanjang & Menonjol di Atas Input PO */
+    /* Tombol Scan Label Memanjang & Menonjol */
     .scan-trigger-btn {
       width: 100%;
-      margin-bottom: 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -651,6 +655,16 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
+    .btn-home-highlight {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+      box-shadow: 0 3px 8px -2px rgba(29, 78, 216, 0.4);
+    }
+    .btn-home-highlight:hover:not(:disabled) {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+    }
     .btn-success { background: var(--emerald); color: #fff; padding: 6px 10px; font-size: 11.5px; }
     .btn-success:hover:not(:disabled) { background: var(--emerald-hover); }
     .btn-danger { background: var(--danger); color: #fff; }
@@ -882,26 +896,26 @@
       justify-content: space-between;
     }
 
+    /* Toast Kecil & Cepat Hilang */
     .toast {
       position: fixed;
-      bottom: 14px;
-      right: 14px;
-      left: 14px;
+      bottom: 12px;
+      right: 12px;
       z-index: 99;
-      margin: 0 auto;
-      max-width: 360px;
+      max-width: 250px;
       background: var(--ink);
       color: #fff;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
       display: none;
       text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
     }
     .toast.show { display: block; }
-    .toast.error { background: #7f1d1d; }
-    .toast.success { background: #064e3b; }
+    .toast.error { background: #991b1b; }
+    .toast.success { background: #065f46; }
   </style>
 </head>
 <body>
@@ -939,7 +953,7 @@
           <span id="crumbSep" style="display:none;">›</span>
           <span class="crumb-active" id="crumbActive" style="display:none;"></span>
         </nav>
-        <button type="button" class="btn btn-outline" id="btnBackHome" style="display:none; padding:5px 10px; font-size:11.5px;" onclick="goHome()">
+        <button type="button" class="btn btn-home-highlight" id="btnBackHome" style="display:none; padding:5px 11px; font-size:11.5px;" onclick="goHome()">
           ← Beranda
         </button>
       </div>
@@ -1073,13 +1087,13 @@
           </div>
 
           <div class="col-6">
-            <label for="poInput">Process Order</label>
             <button type="button" class="scan-trigger-btn" onclick="openOcrScanner()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
               </svg>
               Scan Label Otomatis
             </button>
+            <label for="poInput" class="po-label-below">Process Order</label>
             <input type="text" id="poInput" class="mono" list="poList" placeholder="Contoh: 210000086994" required />
             <datalist id="poList"></datalist>
           </div>
@@ -1322,7 +1336,7 @@
         runOcrLoop();
       } catch (err) {
         document.getElementById('ocrStatusText').textContent = 'Kamera tidak tersedia / izin ditolak.';
-        showToast('Gagal mengakses kamera HP. Pastikan izin kamera aktif.', 'error');
+        showToast('Gagal mengakses kamera.', 'error');
       }
     }
 
@@ -1436,7 +1450,7 @@
         const msgParts = [];
         if (detectedPo) msgParts.push(`PO ${detectedPo}`);
         if (detectedTroliKe) msgParts.push(`Troli ${detectedTroliKe}/${detectedTotalTroli}`);
-        showToast(`Terbaca otomatis: ${msgParts.join(' • ')}`, 'success');
+        showToast(`Terbaca: ${msgParts.join(' • ')}`, 'success');
       }
     }
 
@@ -1499,7 +1513,7 @@
           applyDetectedValuesAndFinish();
         } else {
           document.getElementById('ocrStatusText').textContent = 'Teks belum jelas, dekatkan kamera ke label.';
-          showToast('Angka belum terbaca jelas, coba dekatkan kamera.', 'error');
+          showToast('Belum terbaca jelas.', 'error');
         }
       } finally {
         btn.disabled = false;
@@ -1527,7 +1541,7 @@
       el.textContent = msg;
       el.className = 'toast show ' + type;
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 2800);
+      window.__toastTimer = setTimeout(() => { el.className = 'toast'; }, 1300);
     }
 
     function nowWibString() {
@@ -1639,7 +1653,7 @@
     function openConfirmArrivalModal(recordKey) {
       saveOpTerima();
       if (!state.opTerima) {
-        showToast('Isi Nama Operator Penerima terlebih dahulu.', 'error');
+        showToast('Isi operator penerima dulu.', 'error');
         document.getElementById('opTerimaInput').focus();
         return;
       }
@@ -1689,7 +1703,7 @@
     function openClearReceivedModal() {
       const doneList = state.records.filter(r => r.status === 'Diterima');
       if (!doneList.length) {
-        showToast('Tidak ada data berstatus Diterima untuk dibersihkan.', 'info');
+        showToast('Tidak ada data Diterima.', 'info');
         return;
       }
 
@@ -1820,7 +1834,7 @@
       } catch (err) {
         if (!silent) {
           setSyncState('warn', 'Offline');
-          showToast('Koneksi terganggu, memakai data sementara.', 'error');
+          showToast('Koneksi terganggu.', 'error');
         }
       }
     }
@@ -1950,7 +1964,7 @@
       e.preventDefault();
       saveOpKirim();
       if (!state.opKirim) {
-        showToast('Isi Nama Operator Pengirim terlebih dahulu.', 'error');
+        showToast('Isi operator pengirim dulu.', 'error');
         document.getElementById('opKirimInput').focus();
         return;
       }
@@ -2001,10 +2015,10 @@
       try {
         await fbPutRecord(record);
         setSyncState('idle', 'Realtime Sync');
-        showToast(`Troli ${troliKe}/${totalTroli} dikirim.`, 'success');
+        showToast(`Troli ${troliKe}/${totalTroli} dikirim`, 'success');
       } catch (err) {
         setSyncState('warn', 'Offline');
-        showToast('Gagal kirim ke server, cek koneksi.', 'error');
+        showToast('Gagal kirim ke server.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
         btn.disabled = false;
@@ -2015,7 +2029,7 @@
     async function confirmArrival(recordKey) {
       saveOpTerima();
       if (!state.opTerima) {
-        showToast('Isi Nama Operator Penerima terlebih dahulu.', 'error');
+        showToast('Isi operator penerima dulu.', 'error');
         document.getElementById('opTerimaInput').focus();
         return;
       }
@@ -2036,12 +2050,12 @@
       try {
         await fbPutRecord(target);
         setSyncState('idle', 'Realtime Sync');
-        showToast(`Troli PO ${target.processOrder} diterima.`, 'success');
+        showToast(`PO ${target.processOrder} diterima`, 'success');
       } catch (err) {
         Object.assign(target, prev);
         saveLocalRecords();
         setSyncState('warn', 'Offline');
-        showToast('Gagal konfirmasi tiba.', 'error');
+        showToast('Gagal konfirmasi.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
         renderAll();
@@ -2059,12 +2073,12 @@
       try {
         await fbDeleteRecord(recordKey);
         setSyncState('idle', 'Realtime Sync');
-        showToast(`Riwayat ${id} dihapus.`, 'success');
+        showToast(`${id} dihapus`, 'success');
       } catch (err) {
         state.records = backup;
         saveLocalRecords();
         setSyncState('warn', 'Offline');
-        showToast('Gagal menghapus data.', 'error');
+        showToast('Gagal hapus data.', 'error');
       } finally {
         state.inflightKeys.delete(recordKey);
         renderAll();
@@ -2085,12 +2099,12 @@
       try {
         await Promise.all(toRemove.map(r => fbDeleteRecord(r.recordKey)));
         setSyncState('idle', 'Realtime Sync');
-        showToast(`${toRemove.length} riwayat diterima dibersihkan.`, 'success');
+        showToast(`${toRemove.length} data dibersihkan`, 'success');
       } catch (err) {
         state.records = backup;
         saveLocalRecords();
         setSyncState('warn', 'Offline');
-        showToast('Gagal membersihkan sebagian data.', 'error');
+        showToast('Gagal bersihkan data.', 'error');
       } finally {
         toRemove.forEach(r => state.inflightKeys.delete(r.recordKey));
         renderAll();
