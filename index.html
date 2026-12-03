@@ -180,14 +180,14 @@
       padding: 14px 16px 44px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .header-box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-xl);
-      padding: 16px 18px;
+      padding: 14px 18px;
       box-shadow: var(--shadow-xs);
     }
 
@@ -196,7 +196,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
@@ -260,45 +260,37 @@
     .home-wrap {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .welcome-box {
-      background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-xs);
+    /* Strip Sapaan Ringkas (Bukan Card Besar) */
+    .greeting-strip {
+      background: var(--surface-2);
+      border-left: 3.5px solid var(--blue);
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
     }
 
-    .welcome-tag {
-      display: inline-block;
-      font-size: 11px;
+    .greeting-main {
+      font-size: 13px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--blue);
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-tint);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .welcome-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    .welcome-sub {
-      font-size: 13px;
+    .greeting-sub {
+      font-size: 11.5px;
       color: var(--muted);
-      margin-top: 4px;
     }
 
-    /* 2 Card Besar Beranda */
+    /* 2 Card Besar Utama Beranda */
     .big-card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -414,53 +406,60 @@
       color: var(--emerald);
     }
 
-    /* Manfaat LogiTrack Lebih Ringkas & Kecil */
-    .benefits-box {
+    /* Blok Manfaat Kecil & Ringkas (Bukan Card Besar) */
+    .benefits-compact {
+      background: transparent;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .benefits-compact-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .benefits-compact-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+    }
+
+    @media (max-width: 680px) {
+      .benefits-compact-list { grid-template-columns: 1fr; }
+    }
+
+    .benefit-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .benefits-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--ink-2);
-      margin-bottom: 8px;
-    }
-
-    .benefits-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    @media (max-width: 960px) {
-      .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 540px) {
-      .benefits-grid { grid-template-columns: 1fr; }
-    }
-
-    .benefit-item {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
       border-radius: var(--radius-sm);
-      padding: 9px 11px;
-    }
-
-    .benefit-head {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .benefit-desc {
+      padding: 7px 10px;
       font-size: 11px;
-      color: var(--muted);
       line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .benefit-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-radius: 5px;
+      padding: 1px 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .benefit-row strong {
+      color: var(--ink);
+      font-weight: 700;
     }
 
     .panel {
@@ -829,13 +828,12 @@
       </div>
     </section>
 
-    <!-- BERANDA AWAL: UCAPAN SELAMAT DATANG + 2 CARD BESAR + MANFAAT LOGITRACK -->
+    <!-- BERANDA AWAL: STRIP SAPAAN RINGKAS + 2 CARD UTAMA + MANFAAT KOMPAK -->
     <div class="home-wrap" id="viewHome">
-      <section class="welcome-box">
-        <span class="welcome-tag">Selamat Datang di LogiTrack</span>
-        <h2 class="welcome-title">Sistem Pemantauan Pengiriman Troli</h2>
-        <p class="welcome-sub">Pilih peran operasional di bawah untuk memulai pengiriman atau konfirmasi penerimaan troli.</p>
-      </section>
+      <div class="greeting-strip">
+        <span class="greeting-main">Selamat Datang di LogiTrack • Pemantauan Pengiriman Troli</span>
+        <span class="greeting-sub">Pilih peran operasional di bawah untuk memulai pengiriman atau konfirmasi penerimaan.</span>
+      </div>
 
       <section class="big-card-grid">
         <button type="button" class="big-role-card sender-card" onclick="openPage('kirim')">
@@ -883,27 +881,31 @@
         </button>
       </section>
 
-      <section class="benefits-box">
-        <div class="benefits-title">Manfaat Penggunaan LogiTrack</div>
-        <div class="benefits-grid">
-          <div class="benefit-item">
-            <div class="benefit-head">Pantauan Troli Cepat</div>
-            <p class="benefit-desc">Mengetahui posisi dan status setiap troli per Process Order secara langsung.</p>
+      <div class="benefits-compact">
+        <div class="benefits-compact-title">Manfaat Penggunaan LogiTrack</div>
+        <div class="benefits-compact-list">
+          <div class="benefit-row">
+            <span class="benefit-num">01</span>
+            <div><strong>Pantau Real-Time:</strong> Status troli (siap kirim, jalan, diterima) langsung terlihat tanpa perlu tanya-tanya lewat chat/HT.</div>
           </div>
-          <div class="benefit-item">
-            <div class="benefit-head">Serah Terima Jelas</div>
-            <p class="benefit-desc">Mencatat operator pengirim, operator penerima, serta waktu kirim dan tiba.</p>
+          <div class="benefit-row">
+            <span class="benefit-num">02</span>
+            <div><strong>Data Akurat & Traceable:</strong> Waktu kirim/terima tercatat otomatis dan menggantikan catatan kertas yang rawan hilang.</div>
           </div>
-          <div class="benefit-item">
-            <div class="benefit-head">Cepat & Mudah di HP</div>
-            <p class="benefit-desc">Alur terpisah per peran dengan tampilan ringkas tanpa memakan ruang layar.</p>
+          <div class="benefit-row">
+            <span class="benefit-num">03</span>
+            <div><strong>Alur Lebih Cepat:</strong> Prioritas pengiriman lebih jelas sehingga mengurangi risiko antrean atau downtime mesin.</div>
           </div>
-          <div class="benefit-item">
-            <div class="benefit-head">Peningkatan Produktivitas</div>
-            <p class="benefit-desc">Mempercepat alur kirim-terima material agar proses produksi berjalan lebih lancar.</p>
+          <div class="benefit-row">
+            <span class="benefit-num">04</span>
+            <div><strong>Mudah Dievaluasi:</strong> Data lead time siap dianalisis untuk laporan harian dan perbaikan (Kaizen/5R).</div>
+          </div>
+          <div class="benefit-row">
+            <span class="benefit-num">05</span>
+            <div><strong>Praktis Diakses:</strong> Cukup buka lewat browser di HP atau laptop tanpa instalasi aplikasi tambahan.</div>
           </div>
         </div>
-      </section>
+      </div>
     </div>
 
     <!-- HALAMAN PENGIRIM -->
