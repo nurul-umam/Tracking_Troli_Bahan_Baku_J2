@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Tesseract.js untuk OCR Scan Teks Otomatis -->
+  <!-- Tesseract.js untuk OCR Deteksi Angka Otomatis -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -400,7 +400,6 @@
       gap: 12px;
     }
 
-    /* Sambutan: banner pengantar bernuansa gradasi lembut */
     .greeting-strip {
       background: linear-gradient(120deg, #eff6ff 0%, #f8fafc 55%, #ecfdf5 100%);
       border: 1px solid #dbeafe;
@@ -567,7 +566,6 @@
       color: var(--emerald);
     }
 
-    /* Manfaat: blok catatan/ringkasan bernuansa surface-2 */
     .benefits-compact {
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -1006,10 +1004,10 @@
 
     .scanner-guide {
       position: absolute;
-      inset: 14% 10%;
-      border: 2px dashed rgba(56, 189, 248, 0.9);
+      inset: 22% 8%;
+      border: 2px dashed rgba(56, 189, 248, 0.92);
       border-radius: 10px;
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.42);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.45);
       pointer-events: none;
     }
 
@@ -1020,12 +1018,12 @@
       height: 2px;
       background: #10b981;
       box-shadow: 0 0 8px #10b981;
-      animation: scanSweep 2.2s ease-in-out infinite;
+      animation: scanSweep 1.6s ease-in-out infinite;
     }
 
     @keyframes scanSweep {
-      0%, 100% { top: 8%; }
-      50% { top: 90%; }
+      0%, 100% { top: 10%; }
+      50% { top: 88%; }
     }
 
     .scanner-status-bar {
@@ -1428,7 +1426,7 @@
     </main>
   </div>
 
-  <!-- Pop-up Kamera OCR Scan Label -->
+  <!-- Pop-up Kamera OCR Deteksi Angka -->
   <div class="modal-backdrop" id="ocrModal" role="dialog" aria-modal="true" aria-labelledby="ocrModalTitle">
     <div class="modal-card">
       <div class="modal-top">
@@ -1438,8 +1436,8 @@
           </svg>
         </div>
         <div>
-          <h3 class="modal-title" id="ocrModalTitle">Scan Label Troli Otomatis</h3>
-          <p class="modal-desc">Arahkan kamera ke area <strong>Process Order</strong> & <strong>Troli (X/Y)</strong> pada label.</p>
+          <h3 class="modal-title" id="ocrModalTitle">Deteksi Angka Label Otomatis</h3>
+          <p class="modal-desc">Arahkan kamera ke angka <strong>Process Order</strong> & <strong>Troli (X/Y)</strong> pada label.</p>
         </div>
       </div>
 
@@ -1461,8 +1459,9 @@
       </div>
 
       <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="btnToggleTorch" onclick="toggleOcrTorch()" style="display:none;">⚡ Lampu</button>
         <button type="button" class="btn btn-outline" onclick="closeOcrScanner()">Tutup</button>
-        <button type="button" class="btn btn-primary" id="btnManualSnap" onclick="triggerManualSnap()">Ambil Foto Sekarang</button>
+        <button type="button" class="btn btn-primary" id="btnManualSnap" onclick="triggerManualSnap()">Scan Sekarang</button>
       </div>
     </div>
   </div>
@@ -1734,6 +1733,8 @@
         updateRouteBadge();
         renderAll();
         startRealtimeStream();
+        // Pre-warm OCR engine di latar belakang agar saat tombol ditekan langsung siap
+        ensureOcrWorker().catch(() => {});
       } else {
         renderAll();
         startRealtimeStream();
@@ -1810,7 +1811,7 @@
     }
 
     /* ============================================================
-       FITUR OCR KAMERA OTOMATIS (PROCESS ORDER & TROLI X/Y)
+       FITUR OCR DETEKSI ANGKA OTOMATIS (PROCESS ORDER & TROLI X/Y)
        ============================================================ */
     let state = {
       page: 'home',
@@ -1825,12 +1826,21 @@
     let pollTimer = null;
 
     let ocrStream = null;
+    let ocrTrack = null;
+    let ocrTorchOn = false;
     let ocrWorker = null;
     let ocrLoopActive = false;
+    let ocrBusy = false;
     let ocrScanStep = 0;
+
     let detectedPo = null;
     let detectedTroliKe = null;
     let detectedTotalTroli = null;
+
+    let poCandidate = null;
+    let poHits = 0;
+    let troliCandidate = null;
+    let troliHits = 0;
 
     async function ensureOcrWorker() {
       if (ocrWorker) return ocrWorker;
@@ -1841,7 +1851,8 @@
         logger: () => {}
       });
       await ocrWorker.setParameters({
-        tessedit_char_whitelist: '0123456789/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.:- '
+        tessedit_char_whitelist: '0123456789/:- ',
+        tessedit_pageseg_mode: Tesseract.PSM.SINGLE_BLOCK
       });
       return ocrWorker;
     }
@@ -1850,7 +1861,12 @@
       detectedPo = null;
       detectedTroliKe = null;
       detectedTotalTroli = null;
+      poCandidate = null;
+      poHits = 0;
+      troliCandidate = null;
+      troliHits = 0;
       ocrScanStep = 0;
+      ocrTorchOn = false;
 
       document.getElementById('detectedPoPreview').textContent = '-';
       document.getElementById('detectedTroliPreview').textContent = '-';
@@ -1861,8 +1877,9 @@
         ocrStream = await navigator.mediaDevices.getUserMedia({
           video: {
             facingMode: { ideal: 'environment' },
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
+            width: { ideal: 1280, max: 1920 },
+            height: { ideal: 720, max: 1080 },
+            advanced: [{ focusMode: 'continuous' }]
           },
           audio: false
         });
@@ -1871,20 +1888,49 @@
         video.srcObject = ocrStream;
         await video.play();
 
-        document.getElementById('ocrStatusText').textContent = 'Memuat mesin pembaca teks...';
-        await ensureOcrWorker();
+        const tracks = ocrStream.getVideoTracks();
+        ocrTrack = tracks[0] || null;
+        const caps = ocrTrack && ocrTrack.getCapabilities ? ocrTrack.getCapabilities() : {};
+        const torchBtn = document.getElementById('btnToggleTorch');
+        if (torchBtn) {
+          torchBtn.style.display = caps.torch ? 'inline-flex' : 'none';
+          torchBtn.textContent = '⚡ Lampu';
+        }
+
+        if (!ocrWorker) {
+          document.getElementById('ocrStatusText').textContent = 'Memuat mesin deteksi angka...';
+          await ensureOcrWorker();
+        }
 
         ocrLoopActive = true;
-        document.getElementById('ocrStatusText').textContent = 'Mendeteksi PO & Troli otomatis...';
-        runOcrLoop();
+        document.getElementById('ocrStatusText').textContent = 'Mendeteksi angka otomatis...';
+        runFastNumberScanLoop();
       } catch (err) {
         document.getElementById('ocrStatusText').textContent = 'Kamera tidak tersedia / izin ditolak.';
         showToast('Gagal mengakses kamera.', 'error');
       }
     }
 
+    async function toggleOcrTorch() {
+      if (!ocrTrack) return;
+      try {
+        ocrTorchOn = !ocrTorchOn;
+        await ocrTrack.applyConstraints({ advanced: [{ torch: ocrTorchOn }] });
+        const btn = document.getElementById('btnToggleTorch');
+        if (btn) btn.textContent = ocrTorchOn ? '⚡ Matikan' : '⚡ Lampu';
+      } catch (e) {
+        showToast('Lampu tidak didukung.', 'info');
+      }
+    }
+
     function closeOcrScanner() {
       ocrLoopActive = false;
+      if (ocrTrack && ocrTorchOn) {
+        ocrTrack.applyConstraints({ advanced: [{ torch: false }] }).catch(() => {});
+      }
+      ocrTrack = null;
+      ocrTorchOn = false;
+
       document.getElementById('ocrModal').classList.remove('open');
       if (ocrStream) {
         ocrStream.getTracks().forEach(t => t.stop());
@@ -1894,24 +1940,32 @@
       if (video) video.srcObject = null;
     }
 
-    function captureFrameCanvas(video, rotateDeg = 0) {
+    function captureFrameCanvas(video, rotateDeg = 0, maxWidth = 960) {
       const vw = video.videoWidth || 640;
       const vh = video.videoHeight || 480;
 
-      const cropW = Math.floor(vw * 0.8);
-      const cropH = Math.floor(vh * 0.76);
+      const cropW = Math.floor(vw * 0.84);
+      const cropH = Math.floor(vh * 0.56);
       const sx = Math.floor((vw - cropW) / 2);
       const sy = Math.floor((vh - cropH) / 2);
 
+      let outW = cropW;
+      let outH = cropH;
+      if (outW > maxWidth) {
+        const ratio = maxWidth / outW;
+        outW = Math.round(outW * ratio);
+        outH = Math.round(outH * ratio);
+      }
+
       const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
       if (rotateDeg === 90 || rotateDeg === 270) {
-        canvas.width = cropH;
-        canvas.height = cropW;
+        canvas.width = outH;
+        canvas.height = outW;
       } else {
-        canvas.width = cropW;
-        canvas.height = cropH;
+        canvas.width = outW;
+        canvas.height = outH;
       }
 
       ctx.save();
@@ -1923,34 +1977,42 @@
         ctx.rotate(-Math.PI / 2);
       }
 
-      ctx.filter = 'grayscale(100%) contrast(155%)';
-      ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, cropW, cropH);
+      ctx.filter = 'grayscale(100%) contrast(175%) brightness(105%)';
+      ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, outW, outH);
       ctx.restore();
 
       return canvas;
     }
 
-    function extractLabelFields(rawText) {
-      const cleaned = rawText.replace(/\s+/g, ' ').trim();
+    function normalizeNumberText(rawText) {
+      return String(rawText || '')
+        .replace(/[Oo]/g, '0')
+        .replace(/[Il|!]/g, '1')
+        .replace(/[Ss]/g, '5')
+        .replace(/[Bb]/g, '8')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
 
+    function extractLabelFields(rawText) {
+      const cleaned = normalizeNumberText(rawText);
+
+      // Prioritas PO 12 digit diawali 2 (contoh: 210000086994), fallback 10-12 digit angka
       let poMatch = cleaned.match(/\b(2\d{11})\b/);
       if (!poMatch) {
-        poMatch = cleaned.match(/\b(\d{10,12})\b/);
+        const digitsOnly = cleaned.replace(/[^0-9]/g, ' ');
+        poMatch = digitsOnly.match(/\b(2\d{11})\b/) || digitsOnly.match(/\b(\d{10,12})\b/);
       }
 
+      // Deteksi pola angka rasio troli X/Y (contoh: 1/3, 2/4)
       let troliMatch = null;
-      const nearTroli = cleaned.match(/TROLI[^0-9]{0,12}(\d{1,2})\s*\/\s*(\d{1,2})/i);
-      if (nearTroli) {
-        troliMatch = [nearTroli[0], nearTroli[1], nearTroli[2]];
-      } else {
-        const allSlashes = [...cleaned.matchAll(/\b([1-9]|[12]\d)\s*\/\s*([1-9]|[12]\d)\b/g)];
-        for (const m of allSlashes) {
-          const ke = parseInt(m[1], 10);
-          const tot = parseInt(m[2], 10);
-          if (ke >= 1 && tot >= ke && tot <= 30) {
-            troliMatch = m;
-            break;
-          }
+      const allSlashes = [...cleaned.matchAll(/\b([1-9]|[12]\d)\s*\/\s*([1-9]|[12]\d)\b/g)];
+      for (const m of allSlashes) {
+        const ke = parseInt(m[1], 10);
+        const tot = parseInt(m[2], 10);
+        if (ke >= 1 && tot >= ke && tot <= 30) {
+          troliMatch = m;
+          break;
         }
       }
 
@@ -1961,19 +2023,51 @@
       };
     }
 
-    function applyDetectedValuesAndFinish() {
-      let updated = false;
+    function recordPoHit(po) {
+      if (!po) return;
+      if (po === poCandidate) {
+        poHits += 1;
+      } else {
+        poCandidate = po;
+        poHits = 1;
+      }
+      if (poHits >= 2 && !detectedPo) {
+        detectedPo = po;
+        document.getElementById('detectedPoPreview').textContent = detectedPo;
+      }
+    }
 
-      if (detectedPo) {
+    function recordTroliHit(ke, tot) {
+      if (!ke || !tot) return;
+      const key = `${ke}/${tot}`;
+      if (key === troliCandidate) {
+        troliHits += 1;
+      } else {
+        troliCandidate = key;
+        troliHits = 1;
+      }
+      if (troliHits >= 2 && !detectedTroliKe) {
+        detectedTroliKe = ke;
+        detectedTotalTroli = tot;
+        document.getElementById('detectedTroliPreview').textContent = `${detectedTroliKe}/${detectedTotalTroli}`;
+      }
+    }
+
+    function applyDetectedValuesAndFinish(force = false) {
+      const hasPo = Boolean(detectedPo);
+      const hasTroli = Boolean(detectedTroliKe && detectedTotalTroli);
+
+      if (!force && !hasPo && !hasTroli) return false;
+
+      if (hasPo) {
         const poEl = document.getElementById('poInput');
         poEl.value = detectedPo;
         poEl.classList.remove('scan-filled');
         void poEl.offsetWidth;
         poEl.classList.add('scan-filled');
-        updated = true;
       }
 
-      if (detectedTroliKe && detectedTotalTroli) {
+      if (hasTroli) {
         const keEl = document.getElementById('troliKeInput');
         const totEl = document.getElementById('totalTroliInput');
         keEl.value = detectedTroliKe;
@@ -1984,78 +2078,96 @@
         void keEl.offsetWidth;
         keEl.classList.add('scan-filled');
         totEl.classList.add('scan-filled');
-        updated = true;
       }
 
-      if (updated) {
-        if (navigator.vibrate) navigator.vibrate(90);
-        closeOcrScanner();
-        const msgParts = [];
-        if (detectedPo) msgParts.push(`PO ${detectedPo}`);
-        if (detectedTroliKe) msgParts.push(`Troli ${detectedTroliKe}/${detectedTotalTroli}`);
-        showToast(`Terbaca: ${msgParts.join(' • ')}`, 'success');
-      }
+      if (navigator.vibrate) navigator.vibrate([70, 40, 70]);
+      closeOcrScanner();
+
+      const parts = [];
+      if (hasPo) parts.push(`PO ${detectedPo}`);
+      if (hasTroli) parts.push(`Troli ${detectedTroliKe}/${detectedTotalTroli}`);
+      showToast(`Terscan: ${parts.join(' • ')}`, 'success');
+      return true;
     }
 
-    async function processSingleFrame(angle) {
+    async function processSingleFrame(angle, requireDoubleHit = true) {
       const video = document.getElementById('ocrVideo');
       if (!video || video.readyState < 2 || !ocrWorker) return;
 
       document.getElementById('ocrAngleTag').textContent = `${angle}°`;
-      const canvas = captureFrameCanvas(video, angle);
+      const canvas = captureFrameCanvas(video, angle, 960);
       const { data } = await ocrWorker.recognize(canvas);
       const parsed = extractLabelFields(data.text || '');
 
-      if (parsed.po && !detectedPo) {
-        detectedPo = parsed.po;
-        document.getElementById('detectedPoPreview').textContent = detectedPo;
+      if (parsed.po) {
+        if (!requireDoubleHit) {
+          detectedPo = parsed.po;
+          document.getElementById('detectedPoPreview').textContent = detectedPo;
+        } else {
+          recordPoHit(parsed.po);
+        }
       }
-      if (parsed.troliKe && parsed.totalTroli && !detectedTroliKe) {
-        detectedTroliKe = parsed.troliKe;
-        detectedTotalTroli = parsed.totalTroli;
-        document.getElementById('detectedTroliPreview').textContent = `${detectedTroliKe}/${detectedTotalTroli}`;
+
+      if (parsed.troliKe && parsed.totalTroli) {
+        if (!requireDoubleHit) {
+          detectedTroliKe = parsed.troliKe;
+          detectedTotalTroli = parsed.totalTroli;
+          document.getElementById('detectedTroliPreview').textContent = `${detectedTroliKe}/${detectedTotalTroli}`;
+        } else {
+          recordTroliHit(parsed.troliKe, parsed.totalTroli);
+        }
       }
     }
 
-    async function runOcrLoop() {
-      const angles = [0, 90, 270];
+    async function runFastNumberScanLoop() {
+      const angleCycle = [0, 0, 90, 270];
+
       while (ocrLoopActive) {
-        try {
-          const angle = angles[ocrScanStep % angles.length];
-          ocrScanStep++;
-          await processSingleFrame(angle);
+        if (!ocrBusy) {
+          ocrBusy = true;
+          try {
+            const angle = angleCycle[ocrScanStep % angleCycle.length];
+            ocrScanStep++;
+            await processSingleFrame(angle, true);
 
-          if (detectedPo && detectedTroliKe && detectedTotalTroli) {
-            applyDetectedValuesAndFinish();
-            return;
+            if (detectedPo && detectedTroliKe && detectedTotalTroli) {
+              applyDetectedValuesAndFinish(false);
+              return;
+            }
+
+            if (detectedPo && !detectedTroliKe && ocrScanStep >= 6) {
+              applyDetectedValuesAndFinish(false);
+              return;
+            }
+
+            if (detectedPo && !detectedTroliKe) {
+              document.getElementById('ocrStatusText').textContent = `PO ${detectedPo} terbaca — cari angka Troli...`;
+            } else if (!detectedPo && detectedTroliKe) {
+              document.getElementById('ocrStatusText').textContent = `Troli ${detectedTroliKe}/${detectedTotalTroli} terbaca — cari angka PO...`;
+            }
+          } catch (e) {}
+          finally {
+            ocrBusy = false;
           }
+        }
 
-          if (detectedPo && !detectedTroliKe) {
-            document.getElementById('ocrStatusText').textContent = 'PO terbaca! Arahkan ke angka Troli (1/1)...';
-          } else if (!detectedPo && detectedTroliKe) {
-            document.getElementById('ocrStatusText').textContent = 'Troli terbaca! Arahkan ke Process Order...';
-          }
-        } catch (e) {}
-
-        await new Promise(r => setTimeout(r, 250));
+        await new Promise(r => setTimeout(r, 80));
       }
     }
 
     async function triggerManualSnap() {
       const btn = document.getElementById('btnManualSnap');
       btn.disabled = true;
-      document.getElementById('ocrStatusText').textContent = 'Memindai foto di semua sudut...';
+      document.getElementById('ocrStatusText').textContent = 'Memindai angka di semua sudut...';
 
       try {
         for (const angle of [0, 90, 270]) {
+          await processSingleFrame(angle, false);
           if (detectedPo && detectedTroliKe) break;
-          await processSingleFrame(angle);
         }
 
-        if (detectedPo || detectedTroliKe) {
-          applyDetectedValuesAndFinish();
-        } else {
-          document.getElementById('ocrStatusText').textContent = 'Teks belum jelas, dekatkan kamera ke label.';
+        if (!applyDetectedValuesAndFinish(true)) {
+          document.getElementById('ocrStatusText').textContent = 'Angka belum jelas, dekatkan kamera ke label.';
           showToast('Belum terbaca jelas.', 'error');
         }
       } finally {
