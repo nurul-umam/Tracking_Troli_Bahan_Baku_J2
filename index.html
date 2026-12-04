@@ -400,28 +400,56 @@
       gap: 12px;
     }
 
+    /* Sambutan: banner pengantar bernuansa gradasi lembut */
     .greeting-strip {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
+      background: linear-gradient(120deg, #eff6ff 0%, #f8fafc 55%, #ecfdf5 100%);
+      border: 1px solid #dbeafe;
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-lg);
       padding: 12px 16px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .greeting-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue);
+      background: #ffffff;
+      border: 1px solid var(--blue-tint);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .greeting-main {
       font-size: 13.5px;
       font-weight: 800;
       color: var(--ink);
+      display: block;
     }
 
     .greeting-sub {
       font-size: 11.5px;
-      color: var(--muted);
+      color: var(--ink-2);
+      margin-top: 2px;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .greeting-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     .big-card-grid {
@@ -539,25 +567,31 @@
       color: var(--emerald);
     }
 
+    /* Manfaat: blok catatan/ringkasan bernuansa surface-2 */
     .benefits-compact {
-      background: transparent;
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-top: 2px;
     }
 
     .benefits-compact-title {
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 7px;
+      letter-spacing: 0.05em;
+      color: var(--ink-2);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .benefits-compact-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 10px;
+      gap: 7px 10px;
     }
 
     @media (max-width: 680px) {
@@ -567,13 +601,14 @@
     .benefit-row {
       display: flex;
       align-items: flex-start;
-      gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 7px 10px;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      border-left: 2px solid var(--line-strong);
+      border-radius: 0;
+      padding: 3px 8px;
       font-size: 11px;
-      line-height: 1.35;
+      line-height: 1.38;
       color: var(--muted);
     }
 
@@ -581,8 +616,9 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       font-weight: 700;
-      color: var(--blue);
-      background: var(--blue-soft);
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-tint);
       border-radius: 5px;
       padding: 1px 5px;
       flex-shrink: 0;
@@ -1159,8 +1195,11 @@
       <!-- BERANDA AWAL -->
       <div class="home-wrap" id="viewHome">
         <div class="greeting-strip">
-          <span class="greeting-main">Selamat Datang di LogiTrack • Pemantauan Pengiriman Troli</span>
-          <span class="greeting-sub">Pilih peran operasional di bawah untuk memulai pengiriman atau konfirmasi penerimaan.</span>
+          <div>
+            <span class="greeting-main">Selamat Datang di LogiTrack • Pemantauan Pengiriman Troli</span>
+            <span class="greeting-sub">Pilih peran operasional di bawah untuk memulai pengiriman atau konfirmasi penerimaan.</span>
+          </div>
+          <span class="greeting-badge">Mode Operasional</span>
         </div>
 
         <section class="big-card-grid">
@@ -1461,9 +1500,9 @@
     const AUTH_SESSION_KEY = 'troliflow_auth_session_v1';
     const AUTH_LOCK_KEY = 'troliflow_auth_lock_v1';
     const AUTH_SALT = 'LogiTrack_BB_2026_Salt!';
-    const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 jam
+    const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
     const MAX_FAILED_ATTEMPTS = 5;
-    const LOCKOUT_DURATION_MS = 30 * 1000; // 30 detik
+    const LOCKOUT_DURATION_MS = 30 * 1000;
 
     let EXPECTED_CRED_HASH = null;
     let lockCountdownInterval = null;
